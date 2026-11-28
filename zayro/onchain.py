@@ -15,6 +15,7 @@ import time
 from datetime import datetime, timezone
 from decimal import Decimal
 
+import requests
 from eth_account.messages import encode_typed_data
 from web3 import Web3
 
@@ -211,6 +212,55 @@ class ZayroChain:
             self.sleep(every)
         return None
 
+    def _ours(self, pos: dict, st: dict) -> bool:
+        """Posisi yang dibuka skrip ini: id tercatat, atau open yang hasilnya belum
+        sempat diketahui (timeout) dengan ukuran persis milik skrip."""
+        if str(pos.get("id")) in st.get("open_ids", []):
+            return True
+        since = st.get("pending_since")
+        return bool(
+            since
+            and int(pos.get("leverage", 0)) == TRADE_LEVERAGE
+            and int(pos.get("margin", 0)) == TRADE_MARGIN * 10**USDC_DEC
+            and int(pos.get("openedAt") or 0) >= since - 60_000
+        )
+
+    def _forget(self, pos_id: str | None = None, clear_pending: bool = False) -> None:
+        st = _state()
+        if pos_id is not None:
+            st["open_ids"] = [i for i in st.get("open_ids", []) if i != str(pos_id)]
+        if clear_pending:
+            st.pop("pending_since", None)
+        _save_state(st)
+
+    def _close(self, pos_id: str) -> tuple[str, dict | None]:
+        """Kirim close lalu tunggu masuk history. ('ok'|'pending'|alasan gagal, entri history)."""
+        res = self.z._post("/close", self.close_intent(int(pos_id)))
+        if not res.get("ok") and not res.get("pending"):
+            return str(res.get("reason")), None
+        done = self._wait(lambda: next((h for h in self.account().get("history", []) if h["id"] == pos_id), None))
+        if done:
+            self._forget(pos_id)
+            return "ok", done
+        return "pending", None
+
+    def close_leftovers(self) -> list[str]:
+        """Tutup posisi milik skrip yang tertinggal (mis. koneksi putus di tengah trade).
+        Posisi yang dibuka manual di web tidak disentuh."""
+        st = _state()
+        if not st.get("open_ids") and not st.get("pending_since"):
+            return []
+        lines = []
+        for pos in self.account().get("positions", []):
+            if self._ours(pos, st):
+                status, _ = self._close(str(pos["id"]))
+                lines.append(f"✓ tutup posisi sisa #{pos['id']}" if status == "ok" else f"… tutup posisi sisa #{pos['id']}: {status}")
+        if not lines:  # tidak ada yang tertinggal: bersihkan catatan lama
+            st = _state()
+            st["open_ids"], _ = [], st.pop("pending_since", None)
+            _save_state(st)
+        return lines
+
     def trade_once(self, coin: str = "BTC") -> list[str]:
         health = self.z.health()
         market = next((m for m in health.get("markets", []) if m["coin"] == coin), None)
@@ -219,19 +269,24 @@ class ZayroChain:
         before = {p["id"] for p in self.account().get("positions", [])}
         is_long = secrets.randbits(1) == 1
         side = "long" if is_long else "short"
+        st = _state()
+        st["pending_since"] = int(time.time() * 1000)
+        _save_state(st)  # dicatat sebelum kirim: kalau putus, putaran berikutnya bisa menutupnya
         res = self.z._post("/open", self.open_intent(market["instrumentId"], is_long, TRADE_MARGIN, TRADE_LEVERAGE))
         if not res.get("ok") and not res.get("pending"):
+            self._forget(clear_pending=True)
             return [f"✗ buka {coin} {side}: {res.get('reason')}"]
         pos = self._wait(lambda: next((p for p in self.account().get("positions", []) if p["id"] not in before), None))
         if not pos:
-            return [f"… buka {coin} {side} {TRADE_LEVERAGE}× belum terisi; margin dikembalikan kalau gagal"]
+            return [f"… buka {coin} {side} {TRADE_LEVERAGE}× belum terisi; kalau terisi, ditutup di putaran berikutnya"]
+        st = _state()
+        st["open_ids"] = st.get("open_ids", []) + [str(pos["id"])]
+        st.pop("pending_since", None)
+        _save_state(st)
         self.sleep(TRADE_HOLD_S)
-        res = self.z._post("/close", self.close_intent(int(pos["id"])))
-        if not res.get("ok") and not res.get("pending"):
-            return [f"✗ tutup posisi #{pos['id']}: {res.get('reason')} (tutup manual di web)"]
-        done = self._wait(lambda: next((h for h in self.account().get("history", []) if h["id"] == pos["id"]), None))
-        if not done:
-            return [f"… posisi #{pos['id']} sedang ditutup"]
+        status, done = self._close(str(pos["id"]))
+        if status != "ok":
+            return [f"… posisi #{pos['id']} belum tertutup ({status}); dicoba lagi di putaran berikutnya"]
         pnl = Decimal(done["pnl"]) / Decimal(10**USDC_DEC)
         minted = Decimal(done.get("minted") or 0) / Decimal(10**18)
         extra = f", +{minted:,.0f} ZAYRO" if minted > 0 else ""
@@ -244,17 +299,33 @@ class ZayroChain:
             lines += self.swap_available()
         except PolicyError as e:
             lines.append(f"✗ swap ditolak guard: {e}")
+        lines += self.close_leftovers()
         st = _state()
         if st.get("trade_day") != _today():
-            st = {"trade_day": _today(), "trades": 0}
+            st["trade_day"], st["trades"] = _today(), 0
         if st["trades"] < trades_per_day() and self.usdc_balance() >= TRADE_MARGIN:
             st["trades"] += 1
             _save_state(st)  # catat dulu: jatah harian tetap terhitung walau trade error
-            lines += self.trade_once()
+            try:
+                lines += self.trade_once()
+            except requests.RequestException as e:
+                lines.append(f"… koneksi ke zayro putus di tengah trade ({type(e).__name__}); posisi yang tertinggal ditutup di putaran berikutnya")
         return lines
 
+    def adopt_script_sized(self) -> int:
+        """Tandai semua posisi berukuran persis milik skrip ($10 x 50) sebagai milik skrip,
+        supaya close_leftovers menutupnya. Untuk posisi tertinggal dari versi lama."""
+        ids = [str(p["id"]) for p in self.account().get("positions", [])
+               if int(p.get("leverage", 0)) == TRADE_LEVERAGE and int(p.get("margin", 0)) == TRADE_MARGIN * 10**USDC_DEC]
+        st = _state()
+        st["open_ids"] = sorted(set(st.get("open_ids", [])) | set(ids))
+        _save_state(st)
+        return len(ids)
+
     def summary(self) -> str:
-        return f"On-chain: {self.eth_balance():.4f} ETH | {self.usdc_balance():,.2f} test USDC di exchange"
+        n = len(self.account().get("positions", []))
+        return (f"On-chain: {self.eth_balance():.4f} ETH | {self.usdc_balance():,.2f} test USDC di exchange"
+                f" | posisi terbuka: {n}")
 
 
 __all__ = ["ZayroChain", "ZayroError"]

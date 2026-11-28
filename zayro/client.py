@@ -100,14 +100,21 @@ class Zayro:
         self.http = http or requests.Session()
 
     # HTTP
-    def _get(self, route: str) -> dict:
-        r = self.http.get(self.api + route, timeout=30)
-        r.raise_for_status()
-        return r.json()
+    def _get(self, route: str, tries: int = 3) -> dict:
+        # GET aman diulang: server zayro kadang lambat (timeout) sesaat.
+        for i in range(tries):
+            try:
+                r = self.http.get(self.api + route, timeout=45)
+                r.raise_for_status()
+                return r.json()
+            except (requests.Timeout, requests.ConnectionError):
+                if i == tries - 1:
+                    raise
+                time.sleep(5)
 
     def _post(self, route: str, body: dict, tries: int = 4) -> dict:
         for i in range(tries):
-            r = self.http.post(self.api + route, json=body, timeout=30)
+            r = self.http.post(self.api + route, json=body, timeout=45)
             try:
                 data = r.json()
             except ValueError:

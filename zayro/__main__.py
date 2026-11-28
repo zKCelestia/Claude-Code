@@ -10,6 +10,7 @@
     python -m zayro claim ID ALAMAT_BASE|EMAIL LINK_REPLY_X
     python -m zayro wallet                       # saldo ETH & test USDC
     python -m zayro trade [BTC|ETH|SOL|XRP]      # satu trade kecil sekarang
+    python -m zayro cleanup                      # tutup posisi skrip yang tertinggal
 
 `daily` membaca ZAYRO_REF / ZAYRO_NAME / ZAYRO_ONCHAIN dari .env, membuat wallet sendiri kalau belum ada,
 dan dengan --notify hanya mengirim pesan kalau ada yang diklaim atau ada error baru.
@@ -121,6 +122,16 @@ def cmd_wallet(_):
     z = Zayro()
     print("Wallet:", z.address)
     print(ZayroChain(z).summary())
+
+
+def cmd_cleanup(_):
+    from .onchain import ZayroChain
+
+    ch = ZayroChain(Zayro())
+    n = ch.adopt_script_sized()
+    print(f"Posisi ukuran skrip ($10 x 50) yang masih terbuka: {n}")
+    for line in ch.close_leftovers() or ["Tidak ada yang perlu ditutup."]:
+        print(line)
 
 
 def cmd_trade(a):
@@ -263,6 +274,7 @@ def main() -> None:
     mi.add_argument("url", nargs="?")
     mi.set_defaults(fn=cmd_mission)
     sub.add_parser("wallet", help="saldo ETH & test USDC").set_defaults(fn=cmd_wallet)
+    sub.add_parser("cleanup", help="tutup posisi ukuran skrip yang tertinggal").set_defaults(fn=cmd_cleanup)
     tr = sub.add_parser("trade", help="satu trade kecil sekarang (gasless)")
     tr.add_argument("coin", nargs="?", default="BTC")
     tr.add_argument("-y", "--yes", action="store_true")

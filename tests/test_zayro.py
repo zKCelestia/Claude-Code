@@ -257,3 +257,51 @@ def test_trades_per_day_limit(chain, monkeypatch):
     assert len(calls) == 2
     monkeypatch.setenv("ZAYRO_TRADES_PER_DAY", "999")
     assert zo.trades_per_day() == 24
+
+
+def test_open_timeout_leaves_position_closed_next_run(chain, monkeypatch):
+    import requests as rq
+
+    monkeypatch.setattr(chain, "swap_available", lambda: [])
+    monkeypatch.setattr(chain, "usdc_balance", lambda: 900)
+    monkeypatch.setattr(chain.z, "health", lambda: {"markets": [{"coin": "BTC", "instrumentId": 0, "retired": False, "opensPaused": False}]})
+    real_post = chain.z._post
+
+    def post_timeout(route, body, tries=4):
+        if route == "/open":
+            raise rq.ReadTimeout("read timed out")
+        return real_post(route, body, tries)
+
+    monkeypatch.setattr(chain.z, "_post", post_timeout)
+    monkeypatch.setattr(chain, "account", lambda: {"positions": [], "history": []})
+    lines = chain.autorun()
+    assert "putus" in lines[-1] and "pending_since" in zo._state()
+
+    # putaran berikutnya: posisi skrip (ukuran $10 x 50) tertinggal, posisi manual (lain ukuran) dibiarkan
+    now = int(__import__("time").time() * 1000)
+    ours = {"id": "9", "leverage": 50, "margin": "10000000", "openedAt": now}
+    manual = {"id": "8", "leverage": 10, "margin": "50000000", "openedAt": now}
+    state = {"closed": False}
+
+    def account():
+        hist = [{"id": "9", "pnl": "0"}] if state["closed"] else []
+        return {"positions": [manual] + ([] if state["closed"] else [ours]), "history": hist}
+
+    def post(route, body, tries=4):
+        if route == "/close":
+            assert body["intent"]["positionId"] == "9"
+            state["closed"] = True
+        return {"ok": True}
+
+    monkeypatch.setattr(chain, "account", account)
+    monkeypatch.setattr(chain.z, "_post", post)
+    monkeypatch.setenv("ZAYRO_TRADES_PER_DAY", "1")
+    lines = chain.close_leftovers()
+    assert lines == ["✓ tutup posisi sisa #9"]
+    assert chain.close_leftovers() == [] and "pending_since" not in zo._state()
+
+
+def test_cleanup_adopts_only_script_sized_positions(chain, monkeypatch):
+    positions = [{"id": "1", "leverage": 50, "margin": "10000000"}, {"id": "2", "leverage": 50, "margin": "20000000"}]
+    monkeypatch.setattr(chain, "account", lambda: {"positions": positions, "history": []})
+    assert chain.adopt_script_sized() == 1 and zo._state()["open_ids"] == ["1"]
