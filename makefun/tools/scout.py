@@ -52,28 +52,37 @@ def main():
     args = ap.parse_args()
     now = dt.datetime.now(dt.timezone.utc)
     since = (now - dt.timedelta(hours=args.hours)).isoformat()
+    seen = []
     if os.path.exists(STATE):
         with open(STATE, encoding="utf8") as f:
-            since = json.load(f).get("last_seen", since)
+            state = json.load(f)
+        since, seen = state.get("last_seen", since), state.get("seen", [])
     data = get("/api/competitions?status=open&limit=200")
     comps = data.get("competitions") or data.get("items") or data
-    fresh = [c for c in comps if c.get("publishedAt", "") > since and c.get("deadline", "") > now.isoformat()
+    fresh = [c for c in comps if c.get("publishedAt", "") > since and c["slug"] not in seen and c.get("deadline", "") > now.isoformat()
              and float(c.get("rewardAmount") or 0) >= args.min_reward]
     fresh.sort(key=lambda c: -float(c.get("rewardAmount") or 0))
     print(f"new bounties since {since[:16]}Z: {len(fresh)}")
     for c in fresh:
         try:
+            detail = get(f"/api/competitions/{c['slug']}")
+            detail = detail.get("competition", detail)
+            opens = (detail.get("phase") or {}).get("starts_at") or detail.get("opensAt") or ""
+        except Exception:
+            opens = ""
+        try:
             q = get(f"/api/competitions/{c['slug']}/quota")
-            quota = "can submit" if q.get("can_submit") else "NO QUOTA"
+            quota = "can submit" if q.get("can_submit") else (f"opens {opens[:16]}Z" if opens > now.isoformat() else "NO QUOTA")
         except Exception:
             quota = "quota ?"
         print(f"- ${c.get('rewardAmount')} {c['slug']} | {c.get('title', '')[:60]} | closes {c.get('deadline', '')[:16]}Z | "
               f"{c.get('harnessKind')} | {quota} {' '.join(flags(c))}".rstrip())
-    newest = max([c.get("publishedAt", "") for c in comps] + [since])
+    # never move past now: a bounty listed with a future opening must not hide ones published before it
+    newest = min(max([c.get("publishedAt", "") for c in comps] + [since]), now.isoformat())
     if not args.dry_run:
         os.makedirs(os.path.dirname(STATE), exist_ok=True)
         with open(STATE, "w", encoding="utf8") as f:
-            json.dump({"last_seen": newest, "checked_at": now.isoformat()}, f)
+            json.dump({"last_seen": newest, "seen": sorted(set(seen) | {c["slug"] for c in fresh})[-500:], "checked_at": now.isoformat()}, f)
 
 
 if __name__ == "__main__":
