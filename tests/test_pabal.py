@@ -463,3 +463,21 @@ def test_spurs_follow_stamina_level():
     assert PabalRider.full_power(st, {"stats": {"stamina": 0}}) == 30
     assert PabalRider.full_power(st, {"stats": {"stamina": 4}}) == 42
     assert PabalRider.full_power({}, {}) == 30
+
+
+def test_gas_failure_is_retried_hourly_until_it_works(rider):
+    r, b, c, clock = rider()
+    real = b.run_tool
+    b.run_tool = lambda name, args: (
+        ("DITOLAK oleh guard: Simulasi gagal (insufficient funds)", {"rejected": True, "reason": "Simulasi gagal"})
+        if args["to"] == TANK else real(name, args)
+    )
+    msgs, _ = r.tick()
+    assert r.day["gas"] == "retry" and any("dicoba lagi tiap jam" in m for m in msgs)
+    clock.t += 600
+    r.tick()
+    assert r.day["gas"] == "retry"  # belum sejam
+    b.run_tool = real  # faucet sudah diklaim
+    clock.t += 3600
+    msgs, _ = r.tick()
+    assert r.day["gas"] == "sent" and any("isi gas tank" in m for m in msgs)

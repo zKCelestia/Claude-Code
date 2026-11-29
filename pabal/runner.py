@@ -150,7 +150,10 @@ class PabalRider:
             try:
                 if not self.day["checkin"] and self.day["checkin_tries"] < 3:
                     msgs += self._checkin()
-                if self.day["gas"] in (None, "needs_x"):  # X bisa ditautkan lewat situs kapan saja
+                gas_state = self.day["gas"]
+                # needs_x: X bisa ditautkan lewat situs kapan saja. retry: mis. saldo kurang, coba tiap jam.
+                if gas_state in (None, "needs_x") or (gas_state == "retry" and now - self.day.get("gas_at", 0) >= 3600):
+                    self.day["gas_at"] = now
                     msgs += self._gas(cfg)
                 me = self._api(self.client.race_me)
                 self.last_me = me
@@ -227,7 +230,10 @@ class PabalRider:
                 f"Kalau benar, tambahkan ke allowed_contracts '{cfg['chain']}' di burner_policy.json. "
                 "Sampai itu, gas tank dilewati.",
             )
-        return self._notice_once("gas_err", f"⛽ Pabal: isi gas tank gagal: {text}")
+        self.day["gas"] = "retry"  # mis. saldo kurang: dicoba lagi tiap jam sampai hari berganti
+        return self._notice_once(
+            "gas_err", f"⛽ Pabal: isi gas tank gagal, dicoba lagi tiap jam (cek saldo/faucet): {text}"
+        )
 
     def _train(self, horse: dict, st: dict, cfg: dict) -> list[str]:
         """Naikkan stat kuda dengan hay, urut `upgrade_order`, selama hay cukup.
