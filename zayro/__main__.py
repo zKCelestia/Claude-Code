@@ -5,7 +5,7 @@
     python -m zayro daily [--notify]             # garap (untuk cron); --notify = lapor ke Telegram
     python -m zayro status                       # poin & misi
     python -m zayro bug "apa yang rusak + cara mengulanginya" [https://link]
-    python -m zayro mission follow               # misi X: follow | post|quote|reply|story|content URL
+    python -m zayro mission follow               # misi X: follow | notify | post|quote|reply|story|content URL
     python -m zayro spin                         # putar roulette sekali (manual, konfirmasi)
     python -m zayro claim ID ALAMAT_BASE|EMAIL LINK_REPLY_X
     python -m zayro wallet                       # saldo ETH & test USDC
@@ -212,6 +212,7 @@ def cmd_claim(a):
 
 MISSION_HELP = {
     "follow": "follow @zayrotrade di X dulu, baru klaim (tanpa link)",
+    "notify": "nyalakan lonceng notifikasi di profil @zayrotrade di X dulu, baru klaim (tanpa link)",
     "post": "link post X-mu hari ini tentang zayro",
     "quote": "link quote X-mu atas post terbaru @zayrotrade",
     "reply": "link reply X-mu di post terbaru @zayrotrade",
@@ -269,7 +270,7 @@ def main() -> None:
     b.add_argument("url", nargs="?", help="link screenshot/post (opsional, https://)")
     b.add_argument("-y", "--yes", action="store_true", help="kirim tanpa konfirmasi")
     b.set_defaults(fn=cmd_bug)
-    mi = sub.add_parser("mission", help="klaim misi X: follow | post URL | quote URL | reply URL | story URL | content URL")
+    mi = sub.add_parser("mission", help="klaim misi X: follow | notify | post URL | quote URL | reply URL | story URL | content URL")
     mi.add_argument("kind")
     mi.add_argument("url", nargs="?")
     mi.set_defaults(fn=cmd_mission)

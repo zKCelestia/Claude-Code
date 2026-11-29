@@ -8,7 +8,7 @@
 #   bash deploy/zayro.sh run         # garap sekarang (wallet dibuat otomatis kalau belum ada)
 #
 #   bash deploy/zayro.sh bug "apa yang rusak + cara mengulanginya" [https://link-screenshot]
-#   bash deploy/zayro.sh mission follow                # misi X: follow | post|quote|reply URL
+#   bash deploy/zayro.sh mission follow                # misi X: follow | notify | post|quote|reply URL
 #   bash deploy/zayro.sh wallet | trade [BTC] | cleanup # saldo & posisi, satu trade, tutup posisi sisa
 #   bash deploy/zayro.sh spin                          # putar roulette sekali (bayar 500 poin)
 #   bash deploy/zayro.sh claim ID ALAMAT_BASE|EMAIL LINK_REPLY_X
