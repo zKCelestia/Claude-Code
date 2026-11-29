@@ -52,7 +52,7 @@ Paste the prompt below. When it is committed: `/exit`, then in another window
 `node cli/makefun.mjs record --stop --competition make-minecraft-01`, send Liz the 4 screenshots
 (SFTP `~/makefun/batu-kunci/screenshots/`) for the mock judge, and submit with BOTH recordings:
 ```
-node cli/makefun.mjs submit --competition make-minecraft-01 --recording 01a22516-37e2-766b-9e2d-9894d61eff6f,<NEW ID> --source ~/makefun/batu-kunci --commit $(git -C ~/makefun/batu-kunci rev-parse HEAD) --title "Batu Kunci: raise a dry-stone temple that survives six quakes — thin towers fall, stepped tiers hold" --keypair wallet.json --harness freebuff --harness-version $(freebuff --version) --provider deepseek --model deepseek/deepseek-v4-flash --effort default --mcp none --instructions none
+node cli/makefun.mjs submit --competition make-minecraft-01 --recording 01a22516-37e2-766b-9e2d-9894d61eff6f,<NEW ID> --source ~/makefun/batu-kunci --commit $(git -C ~/makefun/batu-kunci rev-parse HEAD) --title "KEYSTONE: raise a dry-stone temple that survives six quakes — thin towers fall, stepped tiers hold" --keypair wallet.json --harness freebuff --harness-version $(freebuff --version) --provider deepseek --model deepseek/deepseek-v4-flash --effort default --mcp none --instructions none
 ```
 
 
