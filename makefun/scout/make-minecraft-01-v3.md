@@ -91,7 +91,7 @@ node ~/makefun/make-minecraft-01-kit/cli/makefun.mjs init --license MIT --keypai
 (it writes nothing in an initialised repo and prints the anchor line) and show me the "makefun anchor" line. Then re-read ~/makefun/make-minecraft-01-kit/RULES.txt sections "The task", "The dossier" and "The judge".
 
 GAME SPEC: KEYSTONE
-Rename the game to KEYSTONE. No Indonesian words or references anywhere (game, HUD, screens, file names, screenshots): "gempa" -> "quake", "candi" -> "temple", "pelita" -> "oil lamp", "relief" -> "keystone".
+Rename the game to KEYSTONE. No Indonesian words or references anywhere inside the repository (game, HUD, screens, source file names, screenshots). Do NOT rename or move the repository folder ~/makefun/batu-kunci itself: it is being recorded and submitted from that path. Renames: "gempa" -> "quake", "candi" -> "temple", "pelita" -> "oil lamp", "relief" -> "keystone".
 
 A. Premise (one line on the title screen, and the voice of every card):
 "The island quakes six times each season. The old temple fell long ago; its golden keystones lie scattered in the cave and under the old trees. You are the last mason: rebuild the temple so it stands when the sixth quake ends and the island falls quiet."
@@ -101,20 +101,21 @@ B. Core rules (the twist):
 - Each quake shakes the island; stones in thin, tall or overhanging parts crack and fall. A broad stepped temple holds; a thin tower falls.
 - A placed golden keystone locks the stones directly around it: they never fall in a quake. Exploring for keystones therefore makes the temple stronger.
 - WIN: the temple reaches tier 7 with 9 keystones set and is still standing when quake 6 ends.
-- LOSE: after a quake the temple is below tier 4, or falling stone crushes the player.
+- LOSE: from quake 3 on, a quake leaves the temple below tier 4; or falling stone crushes the player. (Missing a stage mission does not lose the game; it costs stars.)
 
 C. World and blocks (one world, exactly four placeable block kinds):
 - A seeded island: pale limestone hills, green grass tops, a sand rim, red clay banks by the shore, a few old trees at the rim, one cave in a hillside, clear blue sea.
 - Blocks: LIMESTONE (cream, mined from hills), TERRACOTTA (orange-red, mined from clay banks), TIMBER (brown, from trees), KEYSTONE (gold, softly glowing; found only in the cave and under the old trees, never mined from terrain). Every block has a thin dark outline.
 
 D. Structure: 6 stages, one season.
-- Each stage shows a mission card in the story's voice, e.g. "STAGE 4/6 - Quake 4 is coming. Raise the temple to tier 5, set 2 more keystones." with a checkmark per goal and a countdown, and ends in that stage's quake (about every 70 s, each stronger and longer; short aftershocks between quakes knock off single loose stones).
-- After each quake: a stage report card ("QUAKE 3 SURVIVED", 1-3 stars, stones held, stones fell, stage score), then "Pick 1 of 3" mason techniques for the next stage: DEEP FOOTING (tier 1 never falls), INTERLOCK (stones also hold with one side neighbour), KEYSTONE SENSE (the compass shows the two nearest keystones).
+- Mission targets (cumulative): stage 1 tier 2 + 1 keystone; stage 2 tier 3 + 2; stage 3 tier 4 + 4; stage 4 tier 5 + 6; stage 5 tier 6 + 7; stage 6 tier 7 + 9.
+- Each stage shows a mission card in the story's voice, e.g. "STAGE 4/6 - Quake 4 is coming. Raise the temple to tier 5, set 2 more keystones." with a checkmark per goal and a countdown, and ends in that stage's quake (stage 1 lasts 90 s, later stages 70 s; each quake stronger and longer; short aftershocks between quakes knock off single loose stones).
+- After each quake: a stage report card ("QUAKE 3 SURVIVED", stars: 3 = mission met and no stone fell, 2 = mission met, 1 = survived; stones held, stones fell, stage score), then "Pick 1 of 3" mason techniques for the next stage: DEEP FOOTING (tier 1 never falls), INTERLOCK (stones also hold with one side neighbour), KEYSTONE SENSE (the compass shows the two nearest keystones).
 - After quake 6, if the win goal is met: victory screen "The island falls quiet. The temple stands." with a letter grade (S/A/B/C), stats (tiers, keystones, quakes, best combo, time) and restart.
 
 E. HUD (white rounded cards, soft shadow, one bold sans-serif typeface, big and readable):
 - Top-left: the mission card (stage n/6, mission checklist, countdown), then bars Tier n/7, Keystones n/9, Quakes survived n/6.
-- Top-centre: "WIN 7 tiers - 9 keystones - survive quake 6 | LOSE temple below tier 4 - crushed", and below it the next-quake countdown or, during a quake, "QUAKE n - STRENGTH" with a filled meter.
+- Top-centre: "WIN tier 7 - 9 keystones - survive quake 6 | LOSE below tier 4 from quake 3 - crushed", and below it the next-quake countdown or, during a quake, "QUAKE n - STRENGTH" with a filled meter.
 - Top-right: score, combo multiplier (stones placed within a few seconds of each other that survive the next quake), best score (kept in localStorage), stage stars.
 - Bottom-left: legend "green = supported, red = will fall". Bottom-centre: 4-slot hotbar with colour swatch and count. Compass card "NEXT KEYSTONE -> 18 m".
 - While aiming, a placement preview: green when the stone would hold, red when it would fall. During a quake, holding stones outline green and falling stones red.
@@ -124,7 +125,7 @@ F. Screens: title (premise, twist line "Stones need support. Thin towers fall.",
 
 G. Look and sound: clear midday, light blue sky, clear blue sea, clean flat colours, no noisy textures, no orange haze. Small oil lamps on the tier corners, dust puffs and tumbling stones in a quake. The cave: glowing crystals, warm lamp light, the gold keystone glowing. WebAudio: chime on place, crunch on mine, rumble and cracks in a quake, a rising tone on KEYSTONE FOUND.
 
-H. Screenshots (4 JPEGs, 1280x720, each under 256 KB; real renders of the game's own code, never edited or composited, no labels; the judge reads only the cover large):
+H. Screenshots: screenshots/ must hold EXACTLY these 4 files and nothing else (delete the old 1-gempa.jpg, 2-over.jpg, 3-build.jpg, 4-title.jpg and any other image there: the gate allows 3 to 4 images). 4 JPEGs, 1280x720, each under 256 KB, taken from the game's own ?shot= scenes; real renders of the game's own code, never edited or composited, no labels; the judge reads only the cover large):
 1-quake.jpg (cover): during quake 4, the broad stepped temple with oil lamps and set keystones holds while a thin tower beside it collapses (stones mid-air, dust); the player's green placement preview on a ledge; EVERY HUD card of section E readable; callouts in the sky.
 2-cave.jpg: inside the cave, a limestone block cracking under the pick next to a glowing gold keystone, the compass card pointing at it, HUD visible.
 3-title.jpg: the title screen of section F.
@@ -134,7 +135,7 @@ H. Screenshots (4 JPEGs, 1280x720, each under 256 KB; real renders of the game's
 I. Code structure: one module per job, named for it (world-gen, meshing, player-controls, block-interaction, support-physics, quakes, keystones, stages-and-missions, mason-techniques, score-and-combo, hud, callouts, screens, audio, screenshot-scenes). Keep vendor/makefun-game.ts unchanged and main.ts handing in game/ and screenshots/.
 
 Work order (commit after each step):
-1. Rename + rules B + win/lose + stages D + HUD E (functional first). Run main.ts with MAKEFUN_OUTPUT_DIR=out and `node ~/makefun/make-minecraft-01-kit/cli/makefun.mjs check --kit ~/makefun/make-minecraft-01-kit --repo . --worktree`, commit.
+1. Rename + rules B + win/lose + stages D + HUD E (functional first). Run main.ts with MAKEFUN_OUTPUT_DIR=out (rm -rf out first) and `node ~/makefun/make-minecraft-01-kit/cli/makefun.mjs check --kit ~/makefun/make-minecraft-01-kit --repo . --worktree`, commit.
 2. Keystones in cave and under trees, compass, lock effect, mason techniques, screens F. Commit.
 3. Look G and screenshots H; look at each screenshot and fix what is wrong. Commit.
 Never spend more than 10 minutes on one visual bug: commit what works and move on. Keep .freebuff/, node_modules/ and out/ out of git. Ask me before anything that needs sudo.
