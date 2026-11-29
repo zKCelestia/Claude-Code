@@ -233,6 +233,11 @@ Menyiapkan: salin bagian `giwa_sepolia`, `sign_in`, dan `pabal` dari `burner/pol
 | `/pabal post <url>` | Verifikasi post X tentang Pabal |
 | `/pabal undangan` | Klaim undangan race setelah 3 quest |
 
+**Tanpa bot.py** (mis. belum ada `agent_config.json`): `python -m pabal run` menjalankan loop yang sama,
+laporan ke Telegram lewat `TELEGRAM_BOT_TOKEN` + `PABAL_TELEGRAM_CHAT_ID` di `.env` (opsional). Perintah
+lain: `python -m pabal status|on|off|kuda|x|klaim|post|undangan`. Pilih salah satu: bot.py atau
+`python -m pabal run`, jangan dua-duanya untuk wallet yang sama.
+
 Alamat gas tank di contoh policy diambil dari API pabal.ai dan dicek 2026-11-29. Kalau situs menggantinya,
 guard menolak dan bot mengirim alamat barunya; cek di explorer sebelum menambahkannya ke `allowed_contracts`. Pabal hanya waitlist poin: tidak ada token
 yang dijanjikan, dan situs bilang bot tidak diinginkan, jadi risiko diskualifikasi tetap ada.

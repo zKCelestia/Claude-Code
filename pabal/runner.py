@@ -63,10 +63,8 @@ class PabalRider:
         self.sleep = sleep
         self.lock = threading.RLock()
         self.address = burner.evm.address
-        self.store = json.loads(state_path.read_text()) if state_path.exists() else {}
-        self.store.setdefault("off", False)
-        self.store.setdefault("day", {})
         self.last_me: dict = {}
+        self._load()
 
     # ---------- util ----------
     @property
@@ -75,6 +73,12 @@ class PabalRider:
 
     def cfg(self) -> dict:
         return {**DEFAULTS, **(self.burner.guard.policy.get("pabal") or {})}
+
+    def _load(self) -> None:
+        """Baca ulang state dari disk (bisa diubah proses lain, mis. perintah CLI)."""
+        self.store = json.loads(self.state_path.read_text()) if self.state_path.exists() else {}
+        self.store.setdefault("off", False)
+        self.store.setdefault("day", {})
 
     def _save(self) -> None:
         tmp = self.state_path.with_suffix(".tmp")
@@ -128,6 +132,7 @@ class PabalRider:
     def tick(self) -> tuple[list[str], float]:
         """Kerjakan yang jatuh tempo. Return (pesan untuk pemilik, detik sampai tick berikutnya)."""
         with self.lock:
+            self._load()
             self.burner.guard.reload()
             cfg = self.cfg()
             if not cfg["enabled"] or self.store["off"] or self.burner.guard.paused:
@@ -296,6 +301,7 @@ class PabalRider:
     # ---------- perintah dari pemilik ----------
     def set_off(self, off: bool) -> None:
         with self.lock:
+            self._load()
             self.store["off"] = off
             self._save()
 
@@ -336,6 +342,7 @@ class PabalRider:
         if not name or len(name.encode()) > 20:
             return "Nama kuda 1-20 byte."
         with self.lock:
+            self._load()
             st = self.client.state()
             ok, text, tx = self._send(st["address"], "0", enter_calldata(name, COATS[coat.lower()]), "pabal: bikin kuda")
             if ok and "no_horse" in self.day.get("notices", []):
