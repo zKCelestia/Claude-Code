@@ -176,3 +176,7 @@ playbook: what to do in order, and what we learned the hard way in the first ses
 - 2026-11-29 theme test: a clean bright structured mockup (daylight, 4 outlined block colours, white HUD
   cards, 6 staged missions) scored 0.72 mean vs 5 ranked opponents (40 calls) where the real v2 scored
   0.62 vs the same five. Test with several opponents x 2 games, not one pairing.
+- 2026-11-30 morning: stats site v2 screened out of the final heat (0.589, unranked, no prize);
+  printer final #164 (0.635; #1 0.782); excuse "zero bugs" final 0.606 and rate-my-human
+  "final_v7_REAL_final.py" 0.538, both outside the top 1,200 shown, no prize (their old lines were
+  0.356 and 0.444, so the round-robin pick helped but the fields were huge).
