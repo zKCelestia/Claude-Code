@@ -215,6 +215,9 @@ setiap ID di `ALLOWED_USER_IDS`. Autopilot berhenti saat `/stop`.
   Sengaja tidak ikut semua 144 ronde supaya polanya mirip pemain biasa.
 - **Isi gas tank** sekali sehari (default 0,005 ETH testnet = batas harian, 1.000 PT) untuk quest
   "Fuel the race" dan streak 3/7 hari. Butuh X tertaut. Kalau faucet pelit, turunkan `gas_eth_per_day` (minimal 0,001).
+- **Latih kuda otomatis** pakai hay (bukan transaksi), urut `upgrade_order` (default stamina, speed, grit),
+  dicek tiap 30 menit selama hay cukup. Jumlah spur per ronde ikut naik dengan stamina (30 + 3 per level).
+  Matikan dengan `"auto_upgrade": false`.
 - Laporan harian jam 23 KST dan peringatan saldo tipis ke Telegram.
 
 Yang tetap **manual**: klaim faucet di https://faucet.giwa.io (dijaga anti-bot) dan quest X

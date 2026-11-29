@@ -96,6 +96,10 @@ class PabalClient:
     def race_me(self) -> dict:
         return self._call("/api/race/me")
 
+    def upgrade(self, stat: str) -> dict:
+        """Latih stat kuda ('speed', 'stamina', 'grit') pakai hay. Bisa gagal (success=False)."""
+        return self._call("/api/race/upgrade", {"stat": stat})
+
     def gear(self, quest: str) -> dict:
         """Hay bonus untuk follow/repost (setelah benar-benar dilakukan di X)."""
         return self._call("/api/race/gear", {"quest": quest})

@@ -65,6 +65,12 @@
     "races_per_day": 16,
     "prime_races": 6,
     "spurs_per_race": 30,
+    "auto_upgrade": true,
+    "upgrade_order": [
+      "stamina",
+      "speed",
+      "grit"
+    ],
     "active_hours_kst": [
       8,
       24

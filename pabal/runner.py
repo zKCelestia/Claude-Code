@@ -33,7 +33,9 @@ DEFAULTS = {
     "chain": "giwa_sepolia",
     "races_per_day": 16,
     "prime_races": 6,
-    "spurs_per_race": 30,
+    "spurs_per_race": 30,  # minimal; ikut naik dengan level stamina (30 + 3/level)
+    "auto_upgrade": True,  # latih kuda pakai hay (tanpa transaksi)
+    "upgrade_order": ["stamina", "speed", "grit"],
     "active_hours_kst": [8, 24],
     "gas_eth_per_day": "0.005",  # 0.005 ETH = batas harian gas quest (1.000 PT)
     "report_hour_kst": 23,
@@ -160,7 +162,10 @@ class PabalRider:
                         "🐎 Pabal: burner belum punya kuda. Bikin dulu: /pabal kuda <nama> <ember|ivory|jade|ruby>",
                     )
                 else:
-                    m, wait = self._race(st, now, cfg)
+                    if cfg["auto_upgrade"] and now - self.day.get("train_at", 0) >= 1800:
+                        self.day["train_at"] = now
+                        msgs += self._train(horse, st, cfg)
+                    m, wait = self._race(st, now, cfg, horse)
                     msgs += m
                 msgs += self._maybe_report(now, cfg, horse)
             except PabalError as e:
@@ -224,7 +229,44 @@ class PabalRider:
             )
         return self._notice_once("gas_err", f"⛽ Pabal: isi gas tank gagal: {text}")
 
-    def _race(self, st: dict, now: float, cfg: dict) -> tuple[list[str], float]:
+    def _train(self, horse: dict, st: dict, cfg: dict) -> list[str]:
+        """Naikkan stat kuda dengan hay, urut `upgrade_order`, selama hay cukup.
+
+        Gagal tetap memakan hay, tapi peluang berikutnya naik. Hari "Free training"
+        (rotasi mingguan situs) mengembalikan hay percobaan pertama.
+        """
+        maxes = {k: int(v.get("max", 10)) for k, v in ((st.get("rules") or {}).get("stats") or {}).items()}
+        results: list[str] = []
+        for _ in range(5):
+            stats, costs = horse.get("stats") or {}, horse.get("statCosts") or {}
+            hay = int(horse.get("hay") or 0)
+            stat = next(
+                (
+                    k
+                    for k in cfg["upgrade_order"]
+                    if k in costs and int(stats.get(k, 0)) < maxes.get(k, 10) and int(costs[k]) <= hay
+                ),
+                None,
+            )
+            if stat is None:
+                break
+            before = int(stats.get(stat, 0))
+            try:
+                res = self._api(self.client.upgrade, stat)
+            except PabalError as e:
+                results.append(f"{stat} ditolak: {e}")
+                break
+            horse.update(res.get("horse") or {})
+            after = int((res.get("stats") or horse.get("stats") or {}).get(stat, before))
+            if res.get("success"):
+                results.append(f"{stat.capitalize()} {before}→{after} ✅")
+            else:
+                results.append(f"{stat.capitalize()} gagal (peluang berikutnya {res.get('nextChance', '?')}%)")
+        if not results:
+            return []
+        return [f"💪 Pabal latihan: {', '.join(results)}. Hay sisa {horse.get('hay', '?')}."]
+
+    def _race(self, st: dict, now: float, cfg: dict, horse: dict | None = None) -> tuple[list[str], float]:
         dur = int(st["rules"]["roundDuration"])
         ridden = self.day["ridden"]
         pending = [
@@ -236,10 +278,19 @@ class PabalRider:
         start, stop = plan.spur_window(st, r, self.address)
         if r != int(st["round"]["number"]) or now < start:
             return [], start - now
-        return self._ride(st, r, stop, cfg), 5
+        return self._ride(st, r, stop, cfg, horse or {}), 5
 
-    def _ride(self, st: dict, number: int, stop: float, cfg: dict) -> list[str]:
-        want = plan.spur_count(self.address, number, int(cfg["spurs_per_race"]))
+    @staticmethod
+    def full_power(st: dict, horse: dict) -> int:
+        """Spur bertenaga penuh per ronde: stamina.full + level stamina x perLevel (30 + 3/level)."""
+        rules = st.get("rules") or {}
+        base = int((rules.get("stamina") or {}).get("full", 30))
+        per = int(((rules.get("stats") or {}).get("stamina") or {}).get("perLevel", 3))
+        return base + int((horse.get("stats") or {}).get("stamina", 0)) * per
+
+    def _ride(self, st: dict, number: int, stop: float, cfg: dict, horse: dict | None = None) -> list[str]:
+        base = max(int(cfg["spurs_per_race"]), self.full_power(st, horse or {}))
+        want = plan.spur_count(self.address, number, base)
         offset = self.clock() - float(st.get("now") or self.clock())  # jam lokal vs server
         sent, error = 0, ""
         while sent < want and self.clock() - offset < stop:
@@ -294,6 +345,9 @@ class PabalRider:
                 f"Kuda {horse.get('name', '?')}: {horse.get('points', '?')} PT minggu ini, "
                 f"total {horse.get('totalPoints', '?')}, tier {horse.get('tier', '?')}, hay {horse.get('hay', '?')}"
             )
+            stats = horse.get("stats") or {}
+            if stats:
+                lines.append("Stat: " + ", ".join(f"{k} {v}/10" for k, v in stats.items()))
         else:
             lines.append("Kuda: belum ada")
         if balance is not None:

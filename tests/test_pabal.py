@@ -410,3 +410,56 @@ def test_x_linked_on_website_is_picked_up_same_day(rider):
     msgs, _ = r.tick()
     assert r.day["gas"] == "sent" and len([x for x in b.calls if x["to"] == TANK]) == 1
     assert not any("/pabal x" in m for m in msgs)
+
+
+def horse_with(stats, hay, costs=None):
+    return {
+        "exists": True, "name": "Bori", "points": 1, "totalPoints": 1, "tier": "bronze",
+        "stats": dict(stats), "hay": hay, "statCosts": costs or {"speed": 30, "stamina": 40, "grit": 30},
+    }
+
+
+def test_training_spends_hay_in_priority_order(rider):
+    r, b, c, _ = rider()
+    horse = horse_with({"speed": 0, "stamina": 0, "grit": 0}, hay=100)
+    c.race_me = lambda: {"horse": horse}
+    tries = []
+
+    def upgrade(stat):
+        tries.append(stat)
+        ok = len(tries) != 2  # percobaan kedua gagal
+        h = dict(horse)
+        h["hay"] = horse["hay"] - h["statCosts"][stat]
+        h["stats"] = dict(horse["stats"])
+        if ok:
+            h["stats"][stat] += 1
+        return {"success": ok, "horse": h, "stats": h["stats"], "nextChance": 70}
+
+    c.upgrade = upgrade
+    msgs, _ = r.tick()
+    # 100 hay: stamina 40 (naik), stamina 40 (gagal), sisa 20 < semua biaya -> berhenti
+    assert tries == ["stamina", "stamina"]
+    assert any("Stamina 0→1 ✅" in m and "gagal (peluang berikutnya 70%)" in m and "Hay sisa 20" in m for m in msgs)
+    r.tick()
+    assert tries == ["stamina", "stamina"]  # paling cepat 30 menit lagi
+
+
+def test_training_skips_maxed_stat_and_can_be_disabled(rider):
+    r, b, c, _ = rider(cfg={"auto_upgrade": False})
+    horse = horse_with({"speed": 0, "stamina": 10, "grit": 0}, hay=100)
+    c.race_me = lambda: {"horse": horse}
+    c.upgrade = lambda stat: (_ for _ in ()).throw(AssertionError("tidak boleh latihan"))
+    r.tick()
+    r2, _, c2, _ = rider(cfg={"upgrade_order": ["stamina", "speed"]})
+    c2.race_me = lambda: {"horse": horse_with({"speed": 0, "stamina": 10, "grit": 0}, hay=35)}
+    picked = []
+    c2.upgrade = lambda stat: picked.append(stat) or {"success": True, "horse": {"hay": 5}, "stats": {stat: 1}}
+    r2.tick()
+    assert picked == ["speed"]
+
+
+def test_spurs_follow_stamina_level():
+    st = {"rules": {"stamina": {"full": 30}, "stats": {"stamina": {"perLevel": 3}}}}
+    assert PabalRider.full_power(st, {"stats": {"stamina": 0}}) == 30
+    assert PabalRider.full_power(st, {"stats": {"stamina": 4}}) == 42
+    assert PabalRider.full_power({}, {}) == 30
