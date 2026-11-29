@@ -399,3 +399,14 @@ def test_owner_commands_join_farm_first(rider):
 
     c.link_handle = link
     assert "tertaut" in r.link_x("arsya") and c.joined
+
+
+def test_x_linked_on_website_is_picked_up_same_day(rider):
+    r, b, c, clock = rider(handle=None)
+    r.tick()
+    assert r.day["gas"] == "needs_x"
+    c.handle = "bos"  # ditautkan lewat pabal.ai, bukan lewat bot
+    clock.t += 300
+    msgs, _ = r.tick()
+    assert r.day["gas"] == "sent" and len([x for x in b.calls if x["to"] == TANK]) == 1
+    assert not any("/pabal x" in m for m in msgs)

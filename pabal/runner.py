@@ -148,7 +148,7 @@ class PabalRider:
             try:
                 if not self.day["checkin"] and self.day["checkin_tries"] < 3:
                     msgs += self._checkin()
-                if self.day["gas"] is None:
+                if self.day["gas"] in (None, "needs_x"):  # X bisa ditautkan lewat situs kapan saja
                     msgs += self._gas(cfg)
                 me = self._api(self.client.race_me)
                 self.last_me = me
