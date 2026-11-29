@@ -40,6 +40,7 @@ screenshots must show what the code does).
 
 ```
 tmux new -s v3
+cd ~/makefun && curl -sSL https://make.fun/c/make-minecraft-01/kit | tar xz   # refresh the kit; wallet.json stays
 cd ~/makefun/make-minecraft-01-kit
 node cli/makefun.mjs record --competition make-minecraft-01 --source ~/makefun/batu-kunci
 ```
