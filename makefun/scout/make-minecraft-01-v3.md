@@ -1,4 +1,4 @@
-# Make Minecraft v3: Batu Kunci into the top 50 (`make-minecraft-01`)
+# Make Minecraft v3: KEYSTONE (was Batu Kunci) into the top 50 (`make-minecraft-01`)
 
 Closes **30 Nov 21:00 UTC (1 Dec 04:00 WIB)**. Round 3 cutoff **30 Nov 03:00 UTC (10:00 WIB)**: submit
 v3 before it to get a rank before the final. 50 paid places ($1,000).
@@ -31,7 +31,7 @@ with combo and best, lists of upgrades/relics/incoming threats, and big event ca
 upgrade screen, and a victory screen with a letter grade (S) and stats.
 
 Test with the real judge: the SAME Batu Kunci cover with a dense HUD pasted on (WIN/LOSE bar, Tier/Relief/
-Gempa bars, score + combo + best, next gempa + strength meter, "THIN TOWER FALLS! / TIERS HOLD +240")
+Quake bars, score + combo + best, next quake + strength meter, "THIN TOWER FALLS! / TIERS HOLD +240")
 went from 0.40 to **0.75** against Skyfall Isles (round-1 #82), 4 calls each. The concept is fine; the
 presentation and visible systems decide. So v3 keeps Batu Kunci and BUILDS those systems for real (the
 screenshots must show what the code does).
@@ -52,13 +52,20 @@ Paste the prompt below. When it is committed: `/exit`, then in another window
 `node cli/makefun.mjs record --stop --competition make-minecraft-01`, send Liz the 4 screenshots
 (SFTP `~/makefun/batu-kunci/screenshots/`) for the mock judge, and submit with BOTH recordings:
 ```
-node cli/makefun.mjs submit --competition make-minecraft-01 --recording 01a22516-37e2-766b-9e2d-9894d61eff6f,<NEW ID> --source ~/makefun/batu-kunci --commit $(git -C ~/makefun/batu-kunci rev-parse HEAD) --title "Batu Kunci: raise a 7-tier dry-stone temple that survives six gempa" --keypair wallet.json --harness freebuff --harness-version $(freebuff --version) --provider deepseek --model deepseek/deepseek-v4-flash --effort default --mcp none --instructions none
+node cli/makefun.mjs submit --competition make-minecraft-01 --recording 01a22516-37e2-766b-9e2d-9894d61eff6f,<NEW ID> --source ~/makefun/batu-kunci --commit $(git -C ~/makefun/batu-kunci rev-parse HEAD) --title "Batu Kunci: raise a dry-stone temple that survives six quakes — thin towers fall, stepped tiers hold" --keypair wallet.json --harness freebuff --harness-version $(freebuff --version) --provider deepseek --model deepseek/deepseek-v4-flash --effort default --mcp none --instructions none
 ```
+
+
+## Rename (bos, 29 Nov): no Indonesian anywhere
+
+The game becomes **KEYSTONE**: no Indonesian words or theme in the game, the HUD, the screenshots or the
+title. "gempa" -> "quake", "pelita" -> "oil lamps", "candi" -> "temple", "Batu Kunci" -> "KEYSTONE".
+Submit title: `KEYSTONE: raise a dry-stone temple that survives six quakes — thin towers fall, stepped tiers hold`.
 
 ## Prompt for Freebuff
 
 ```
-This repository (~/makefun/batu-kunci) is our make.fun "Make Minecraft (with a twist!)" entry "Batu Kunci". Improve it; do not start over.
+This repository (~/makefun/batu-kunci) is our make.fun "Make Minecraft (with a twist!)" entry, so far called "Batu Kunci". Improve it; do not start over. Rename the game to KEYSTONE and remove every Indonesian word and reference from the game, HUD, title screen, files and screenshots: "gempa" becomes "quake", "candi" becomes "temple", "pelita" becomes "oil lamp". Keep the dry-stone temple and the earthquake twist.
 
 FIRST, before editing any file, run exactly:
 node ~/makefun/make-minecraft-01-kit/cli/makefun.mjs init --license MIT --keypair ~/makefun/make-minecraft-01-kit/wallet.json
@@ -66,17 +73,17 @@ node ~/makefun/make-minecraft-01-kit/cli/makefun.mjs init --license MIT --keypai
 
 Then read ~/makefun/make-minecraft-01-kit/RULES.txt section "The judge" again. The judge ranks: 1 fun (a world that generates, mining and building, a reason to explore, a challenge that builds, a score or goal worth chasing), 2 the twist, 3 polish, 4 complete. It sees mostly the 4 screenshots. Our entry loses on 1: the goal, the exploration and the progress are not visible. Fix exactly that:
 
-1. A goal worth chasing: WIN by raising the temple to 7 tiers with 9 carved reliefs set and surviving the 6th gempa. Add a victory screen ("The temple stands") with the score breakdown and restart. Keep the existing lose rules.
-2. Progress you can read: the HUD shows bars or counters "Tier 4/7", "Reliefs 5/9", "Gempa 3/6", the countdown to the next gempa, and the rising gempa strength. A short toast for each milestone.
+1. A goal worth chasing: WIN by raising the temple to 7 tiers with 9 carved reliefs set and surviving the 6th quake. Add a victory screen ("The temple stands") with the score breakdown and restart. Keep the existing lose rules.
+2. Progress you can read: the HUD shows bars or counters "Tier 4/7", "Reliefs 5/9", "Quake 3/6", the countdown to the next quake, and the rising quake strength. A short toast for each milestone.
 3. A reason to explore: carved reliefs are only found in the cave and under the old banyan trees; they glow softly (emissive) and the HUD shows an arrow and distance to the nearest unfound relief. Make the cave worth seeing: glowing crystals, hanging roots, warm lantern light.
-4. A challenge that builds: each gempa is stronger and longer; between them, short aftershock tremors knock off single loose stones.
-5. Look: richer and more alive, still our own: frangipani and banyan trees, small oil lamps (pelita) on the temple tiers at dusk, incense smoke, dust and falling-stone particles in a gempa. Keep the warm sunset palette.
-6. Title screen: the twist in one line, then 4 numbered rules (mine andesite and find reliefs; stones need support or they fall; a gempa every ~70 s, each stronger; WIN: 7 tiers, 9 reliefs, survive the 6th gempa), controls, start button.
+4. A challenge that builds: each quake is stronger and longer; between them, short aftershock tremors knock off single loose stones.
+5. Look: richer and more alive, still our own: flowering and banyan trees, small oil lamps on the temple tiers at dusk, incense smoke, dust and falling-stone particles in a quake. Keep the warm sunset palette.
+6. Title screen: the twist in one line, then 4 numbered rules (mine andesite and find reliefs; stones need support or they fall; a quake every ~70 s, each stronger; WIN: 7 tiers, 9 reliefs, survive the 6th quake), controls, start button.
 
-7. Real systems the HUD shows, implemented in the game (not painted on): a WIN/LOSE bar at the top of the screen ("WIN 7 tiers - 9 reliefs - survive gempa 6 | LOSE temple under 4 tiers - crushed"); a score with a combo multiplier (stones placed in quick succession that survive the next gempa) and the best score kept in localStorage; a gempa strength meter and countdown; big event callouts in the world ("THIN TOWER FALLS!", "TIERS HOLD +240", "RELIEF FOUND +500"); between gempa a "Pick 1 of 3" blessing (e.g. Keystone: stones lock to one neighbour; Deep Footing: the first tier never falls; Relief Compass: the arrow shows two reliefs) that changes the next build; a victory screen with a letter grade (S/A/B/C) and stats (tiers, reliefs, gempa, combo, time).
+7. Real systems the HUD shows, implemented in the game (not painted on): a WIN/LOSE bar at the top of the screen ("WIN 7 tiers - 9 reliefs - survive quake 6 | LOSE temple under 4 tiers - crushed"); a score with a combo multiplier (stones placed in quick succession that survive the next quake) and the best score kept in localStorage; a quake strength meter and countdown; big event callouts in the world ("THIN TOWER FALLS!", "TIERS HOLD +240", "RELIEF FOUND +500"); between quake a "Pick 1 of 3" blessing (e.g. Keystone: stones lock to one neighbour; Deep Footing: the first tier never falls; Relief Compass: the arrow shows two reliefs) that changes the next build; a victory screen with a letter grade (S/A/B/C) and stats (tiers, reliefs, quake, combo, time).
 
 Screenshots (4 JPEGs, 1280x720, each under 256 KB, cover first; the judge reads only the cover large, so the cover must be DENSE and readable: every HUD panel above on screen, bright, big type):
-1-gempa.jpg (the cover, the only image the judge sees large): during a gempa, the broad stepped temple with pelita lamps holds while a thin tower beside it collapses (stones mid-air, dust), the player placing a stone with the green/red support preview, and EVERY HUD panel readable in big type: the WIN/LOSE bar, Tier/Relief/Gempa progress, score with combo and best, gempa strength and countdown, a callout ("THIN TOWER FALLS!" / "TIERS HOLD +240").
+1-quake.jpg (the cover, the only image the judge sees large): during a quake, the broad stepped temple with oil lamps holds while a thin tower beside it collapses (stones mid-air, dust), the player placing a stone with the green/red support preview, and EVERY HUD panel readable in big type: the WIN/LOSE bar, Tier/Relief/Quake progress, score with combo and best, quake strength and countdown, a callout ("THIN TOWER FALLS!" / "TIERS HOLD +240").
 2-cave.jpg: inside the glowing cave, mining (a cracking block) next to a carved relief stone glowing on the wall, the HUD arrow pointing at it.
 3-title.jpg: the title screen with the twist in one line, the 4 numbered rules, the win condition and controls.
 4-fell.jpg: the lose screen "The temple fell" with the letter grade, stats, best score and restart.
