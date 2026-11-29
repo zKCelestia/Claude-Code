@@ -84,34 +84,58 @@ quiet. The temple stands.", defeat = "The temple fell."
 ## Prompt for Freebuff
 
 ```
-This repository (~/makefun/batu-kunci) is our make.fun "Make Minecraft (with a twist!)" entry, so far called "Batu Kunci". Improve it; do not start over. Rename the game to KEYSTONE and remove every Indonesian word and reference from the game, HUD, title screen, files and screenshots: "gempa" becomes "quake", "candi" becomes "temple", "pelita" becomes "oil lamp". Keep the dry-stone temple and the earthquake twist.
+This repository (~/makefun/batu-kunci) is our make.fun "Make Minecraft (with a twist!)" entry, so far called "Batu Kunci". Improve it into the game specified below; reuse what works (world, meshing, controls, support-and-collapse physics, quakes, screenshot scenes), do not start over.
 
 FIRST, before editing any file, run exactly:
 node ~/makefun/make-minecraft-01-kit/cli/makefun.mjs init --license MIT --keypair ~/makefun/make-minecraft-01-kit/wallet.json
-(it writes nothing in an initialised repo and prints the anchor line) and show me the "makefun anchor" line.
+(it writes nothing in an initialised repo and prints the anchor line) and show me the "makefun anchor" line. Then re-read ~/makefun/make-minecraft-01-kit/RULES.txt sections "The task", "The dossier" and "The judge".
 
-Then read ~/makefun/make-minecraft-01-kit/RULES.txt section "The judge" again. The judge ranks: 1 fun (a world that generates, mining and building, a reason to explore, a challenge that builds, a score or goal worth chasing), 2 the twist, 3 polish, 4 complete. It sees mostly the 4 screenshots. Our entry loses on 1: the goal, the exploration and the progress are not visible. Fix exactly that:
+GAME SPEC: KEYSTONE
+Rename the game to KEYSTONE. No Indonesian words or references anywhere (game, HUD, screens, file names, screenshots): "gempa" -> "quake", "candi" -> "temple", "pelita" -> "oil lamp", "relief" -> "keystone".
 
-1. A goal worth chasing (shown on every mission card): WIN by raising the temple to 7 tiers with 9 carved keystones set and surviving the 6th quake. Add a victory screen ("The temple stands") with the score breakdown and restart. Keep the existing lose rules.
-2. Progress you can read: the HUD shows bars or counters "Tier 4/7", "Keystones 5/9", "Quake 3/6", the countdown to the next quake, and the rising quake strength. A short toast for each milestone.
-3. A reason to explore: carved keystones are only found in the cave and under the old banyan trees; they glow softly (emissive) and the HUD shows an arrow and distance to the nearest unfound keystone. Make the cave worth seeing: glowing crystals, hanging roots, warm lantern light.
-4. A challenge that builds: each quake is stronger and longer; between them, short aftershock tremors knock off single loose stones.
-5. Look: a CLEAN, BRIGHT, readable theme. Change the time of day to a clear midday: light blue sky, clear blue sea, a pale limestone island with green grass tops and a sand rim. Exactly four block kinds with very different colours and a thin dark outline on every block: pale limestone (cream), terracotta (orange-red), timber (brown) and the carved keystone (gold, softly glowing). Only a few simple trees, at the rim, so the temple is always the centre of the picture. During a quake every block that will hold gets a green outline and every block that will fall a red outline, so the twist reads at a glance. Small oil lamps on the tier corners, dust puffs and tumbling stones in a quake. No noisy textures, no dark or orange haze.
-5b. Structure: the game is 6 stages. Each stage has a mission card (e.g. "STAGE 4/6 - raise the temple to tier 5, set 2 more keystones, survive quake 4" with checkmarks and a timer) and ends in that stage's quake, each stronger. After each quake: a stage report card ("QUAKE 3 SURVIVED", 1-3 stars, stones held, stones fell, stage score) and then the "Pick 1 of 3" blessing for the next stage. After quake 6: the victory screen with the letter grade.
-5c. HUD style: white rounded cards with a soft shadow and one bold sans-serif typeface, big and readable: mission card top-left (mission checklist, then Tier / Keystones / Quakes bars), the WIN/LOSE bar and quake strength top-centre, score / combo / best / stars top-right, the green/red legend bottom-left, a 4-slot hotbar with colour swatch and count bottom-centre. Callouts in big bold type with a white outline, placed in the sky, never over the temple.
-6. Story, one premise behind every system: "The island quakes six times each season. The old temple fell long ago; its golden keystones lie scattered in the cave and under the old trees. You are the last mason: rebuild the temple so it stands when the sixth quake ends and the island falls quiet." The carved relief stones already in the game ARE these golden keystones: rename them "keystones" everywhere (code, HUD, screens), and make each placed keystone lock the stones around it (its neighbours never fall in a quake), so exploring directly makes the temple stronger. Mission cards speak in the story ("Quake 4 is coming. Raise tier 5 and set 2 keystones."), the "Pick 1 of 3" choices are mason techniques learned after each quake (Deep Footing, Interlock, Keystone Sense), the victory screen says "The island falls quiet. The temple stands." and the lose screen "The temple fell."
-6a. Title screen: the premise in one line, the twist in one line, then 4 numbered rules (mine andesite and find keystones; stones need support or they fall; a quake every ~70 s, each stronger; WIN: 7 tiers, 9 keystones, survive the 6th quake), controls, start button.
+A. Premise (one line on the title screen, and the voice of every card):
+"The island quakes six times each season. The old temple fell long ago; its golden keystones lie scattered in the cave and under the old trees. You are the last mason: rebuild the temple so it stands when the sixth quake ends and the island falls quiet."
 
-7. Real systems the HUD shows, implemented in the game (not painted on): a WIN/LOSE bar at the top of the screen ("WIN 7 tiers - 9 keystones - survive quake 6 | LOSE temple under 4 tiers - crushed"); a score with a combo multiplier (stones placed in quick succession that survive the next quake) and the best score kept in localStorage; a quake strength meter and countdown; big event callouts in the world ("THIN TOWER FALLS!", "TIERS HOLD +240", "KEYSTONE FOUND +500"); between quake a "Pick 1 of 3" blessing (e.g. Keystone: stones lock to one neighbour; Deep Footing: the first tier never falls; Relief Compass: the arrow shows two keystones) that changes the next build; a victory screen with a letter grade (S/A/B/C) and stats (tiers, keystones, quake, combo, time).
+B. Core rules (the twist):
+- Blocks cannot float: a placed stone stays only if it rests on a block below or is held between two side neighbours; otherwise it falls.
+- Each quake shakes the island; stones in thin, tall or overhanging parts crack and fall. A broad stepped temple holds; a thin tower falls.
+- A placed golden keystone locks the stones directly around it: they never fall in a quake. Exploring for keystones therefore makes the temple stronger.
+- WIN: the temple reaches tier 7 with 9 keystones set and is still standing when quake 6 ends.
+- LOSE: after a quake the temple is below tier 4, or falling stone crushes the player.
 
-Screenshots (4 JPEGs, 1280x720, each under 256 KB, cover first; the judge reads only the cover large, so the cover must be DENSE and readable: every HUD panel above on screen, bright, big type):
-1-quake.jpg (the cover, the only image the judge sees large): during a quake, the broad stepped temple with oil lamps holds while a thin tower beside it collapses (stones mid-air, dust), the player placing a stone with the green/red support preview, and EVERY HUD panel readable in big type: the WIN/LOSE bar, Tier/Relief/Quake progress, score with combo and best, quake strength and countdown, a callout ("THIN TOWER FALLS!" / "TIERS HOLD +240").
-2-cave.jpg: inside the glowing cave, mining (a cracking block) next to a carved keystone stone glowing on the wall, the HUD arrow pointing at it.
-3-title.jpg: the title screen with the twist in one line, the 4 numbered rules, the win condition and controls.
-4-fell.jpg: the lose screen "The temple fell" with the letter grade, stats, best score and restart.
-(RULES, The dossier: screenshots should show the world, blocks broken and placed, the twist at work, the title screen, the HUD with its goal or score, and a way to lose. The "Pick 1 of 3" and victory screens stay in the game, not in the screenshots. Every screenshot is a real render of the game's own code, never edited or composited.)
+C. World and blocks (one world, exactly four placeable block kinds):
+- A seeded island: pale limestone hills, green grass tops, a sand rim, red clay banks by the shore, a few old trees at the rim, one cave in a hillside, clear blue sea.
+- Blocks: LIMESTONE (cream, mined from hills), TERRACOTTA (orange-red, mined from clay banks), TIMBER (brown, from trees), KEYSTONE (gold, softly glowing; found only in the cave and under the old trees, never mined from terrain). Every block has a thin dark outline.
 
-Code structure (the judge's outline shows file and function names): put each new system in its own module named for its job (goal-and-victory, hud-progress, combo-score, quake-strength, blessings, keystone-compass, callouts), and keep one world and the four block kinds.
+D. Structure: 6 stages, one season.
+- Each stage shows a mission card in the story's voice, e.g. "STAGE 4/6 - Quake 4 is coming. Raise the temple to tier 5, set 2 more keystones." with a checkmark per goal and a countdown, and ends in that stage's quake (about every 70 s, each stronger and longer; short aftershocks between quakes knock off single loose stones).
+- After each quake: a stage report card ("QUAKE 3 SURVIVED", 1-3 stars, stones held, stones fell, stage score), then "Pick 1 of 3" mason techniques for the next stage: DEEP FOOTING (tier 1 never falls), INTERLOCK (stones also hold with one side neighbour), KEYSTONE SENSE (the compass shows the two nearest keystones).
+- After quake 6, if the win goal is met: victory screen "The island falls quiet. The temple stands." with a letter grade (S/A/B/C), stats (tiers, keystones, quakes, best combo, time) and restart.
 
-Work order: implement the goal, HUD progress and victory screen first, run main.ts with MAKEFUN_OUTPUT_DIR=out and `node ~/makefun/make-minecraft-01-kit/cli/makefun.mjs check --kit ~/makefun/make-minecraft-01-kit --repo . --worktree`, git commit. Then the cave and keystone hunt, commit. Then the look and the screenshots, commit after each step. Never spend more than 10 minutes on one visual bug. Keep .freebuff/, node_modules/ and out/ out of git. Ask me before anything that needs sudo.
+E. HUD (white rounded cards, soft shadow, one bold sans-serif typeface, big and readable):
+- Top-left: the mission card (stage n/6, mission checklist, countdown), then bars Tier n/7, Keystones n/9, Quakes survived n/6.
+- Top-centre: "WIN 7 tiers - 9 keystones - survive quake 6 | LOSE temple below tier 4 - crushed", and below it the next-quake countdown or, during a quake, "QUAKE n - STRENGTH" with a filled meter.
+- Top-right: score, combo multiplier (stones placed within a few seconds of each other that survive the next quake), best score (kept in localStorage), stage stars.
+- Bottom-left: legend "green = supported, red = will fall". Bottom-centre: 4-slot hotbar with colour swatch and count. Compass card "NEXT KEYSTONE -> 18 m".
+- While aiming, a placement preview: green when the stone would hold, red when it would fall. During a quake, holding stones outline green and falling stones red.
+- Callouts in big bold type with a white outline, in the sky, never over the temple: "THIN TOWER FALLS!", "TIERS HOLD +240", "KEYSTONE FOUND +500", "STAGE COMPLETE".
+
+F. Screens: title (premise, twist line "Stones need support. Thin towers fall.", 4 numbered rules: 1 mine limestone, terracotta and timber, and find golden keystones; 2 stones need support or they fall, keystones lock their neighbours; 3 six stages, each ending in a stronger quake; 4 WIN: tier 7, 9 keystones, survive quake 6; then controls, START STAGE 1, best score and grade), stage report + Pick 1 of 3, victory, lose ("The temple fell." with the reason, grade, stats, best, REBUILD (R)), pause.
+
+G. Look and sound: clear midday, light blue sky, clear blue sea, clean flat colours, no noisy textures, no orange haze. Small oil lamps on the tier corners, dust puffs and tumbling stones in a quake. The cave: glowing crystals, warm lamp light, the gold keystone glowing. WebAudio: chime on place, crunch on mine, rumble and cracks in a quake, a rising tone on KEYSTONE FOUND.
+
+H. Screenshots (4 JPEGs, 1280x720, each under 256 KB; real renders of the game's own code, never edited or composited, no labels; the judge reads only the cover large):
+1-quake.jpg (cover): during quake 4, the broad stepped temple with oil lamps and set keystones holds while a thin tower beside it collapses (stones mid-air, dust); the player's green placement preview on a ledge; EVERY HUD card of section E readable; callouts in the sky.
+2-cave.jpg: inside the cave, a limestone block cracking under the pick next to a glowing gold keystone, the compass card pointing at it, HUD visible.
+3-title.jpg: the title screen of section F.
+4-fell.jpg: the lose screen "The temple fell." with reason, grade, stats, best and REBUILD.
+(These show what RULES asks: the world, blocks broken and placed, the twist at work, the title screen, the HUD with goal and score, and a way to lose. Stage report, Pick 1 of 3 and victory stay in the game.)
+
+I. Code structure: one module per job, named for it (world-gen, meshing, player-controls, block-interaction, support-physics, quakes, keystones, stages-and-missions, mason-techniques, score-and-combo, hud, callouts, screens, audio, screenshot-scenes). Keep vendor/makefun-game.ts unchanged and main.ts handing in game/ and screenshots/.
+
+Work order (commit after each step):
+1. Rename + rules B + win/lose + stages D + HUD E (functional first). Run main.ts with MAKEFUN_OUTPUT_DIR=out and `node ~/makefun/make-minecraft-01-kit/cli/makefun.mjs check --kit ~/makefun/make-minecraft-01-kit --repo . --worktree`, commit.
+2. Keystones in cave and under trees, compass, lock effect, mason techniques, screens F. Commit.
+3. Look G and screenshots H; look at each screenshot and fix what is wrong. Commit.
+Never spend more than 10 minutes on one visual bug: commit what works and move on. Keep .freebuff/, node_modules/ and out/ out of git. Ask me before anything that needs sudo.
 ```
