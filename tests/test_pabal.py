@@ -387,3 +387,15 @@ def test_linking_x_later_retries_gas_same_day(rider):
     assert "tertaut" in r.link_x("bos")
     r.tick()
     assert len([x for x in b.calls if x["to"] == TANK]) == 1
+
+
+def test_owner_commands_join_farm_first(rider):
+    r, b, c, _ = rider()
+
+    def link(h):
+        if not c.joined:
+            raise PabalError("Connect your wallet and join the farm first.", 400)
+        return {"profile": {"handle": h}}
+
+    c.link_handle = link
+    assert "tertaut" in r.link_x("arsya") and c.joined

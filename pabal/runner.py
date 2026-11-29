@@ -171,11 +171,14 @@ class PabalRider:
             return msgs, max(5.0, min(wait, 300.0))
 
     # ---------- bagian-bagian ----------
+    def _ensure_farm(self) -> None:
+        """Daftar waitlist (join farm) kalau belum. Situs mewajibkannya sebelum check-in/quest/X."""
+        if not self._api(self.client.farm).get("farm"):
+            self._api(self.client.join, None)
+
     def _checkin(self) -> list[str]:
         self.day["checkin_tries"] += 1
-        data = self._api(self.client.farm)
-        if not data.get("farm"):
-            self._api(self.client.join, None)
+        self._ensure_farm()
         res = self._api(self.client.claim, "checkin")
         self.day["checkin"] = True
         self.day["checkin_points"] = res.get("points", 0)
@@ -308,6 +311,7 @@ class PabalRider:
     def link_x(self, handle: str) -> str:
         with self.lock:
             self._load()
+            self._ensure_farm()
             res = self._api(self.client.link_handle, handle)
             if self.day.get("gas") == "needs_x":  # gas tank dicoba lagi hari ini juga
                 self.day["gas"] = None
@@ -320,6 +324,7 @@ class PabalRider:
         if quest not in X_QUESTS:
             return f"Quest harus salah satu: {', '.join(X_QUESTS)}"
         with self.lock:
+            self._ensure_farm()
             res = self._api(self.client.claim, quest)
             note = ""
             if quest in ("follow", "repost"):
@@ -332,11 +337,13 @@ class PabalRider:
 
     def submit_post(self, url: str) -> str:
         with self.lock:
+            self._ensure_farm()
             res = self._api(self.client.submit_post, url)
             return f"Post terverifikasi: +{res.get('points', 0)} PT"
 
     def claim_invitation(self) -> str:
         with self.lock:
+            self._ensure_farm()
             res = self._api(self.client.claim_invitation)
             return "Undangan race diklaim." + (" Akun aktif." if res.get("account") else "")
 
