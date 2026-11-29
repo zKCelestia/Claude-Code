@@ -74,7 +74,10 @@ def cmd_daily(a):
         lines = z.autorun(ref, name)
         if os.environ.get("ZAYRO_ONCHAIN", "").strip() in ("1", "true", "yes"):
             lines += _onchain(z)
-        summary = z.summary()
+        try:
+            summary = z.summary()
+        except Exception as e:  # ringkasan gagal jangan sampai menghapus laporan kerja
+            summary = f"(ringkasan poin belum bisa diambil: {type(e).__name__})"
     except Exception as e:  # jaringan, relayer, RPC
         msg = f"⚠️ zayro gagal: {e}"
         old = LAST_ERROR.read_text() if LAST_ERROR.exists() else ""

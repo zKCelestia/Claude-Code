@@ -54,6 +54,7 @@ TRADE_MARGIN = 10
 TRADE_LEVERAGE = 50
 TRADE_HOLD_S = 30
 GAS_RESERVE_ETH = Decimal("0.002")
+CLOSE_ATTEMPTS = 4  # x (4 percobaan internal _post) saat relayer sibuk
 
 EXCHANGE_ABI = [
     {"name": "balances", "type": "function", "stateMutability": "view",
@@ -235,7 +236,13 @@ class ZayroChain:
 
     def _close(self, pos_id: str) -> tuple[str, dict | None]:
         """Kirim close lalu tunggu masuk history. ('ok'|'pending'|alasan gagal, entri history)."""
-        res = self.z._post("/close", self.close_intent(int(pos_id)))
+        # Close lebih sabar dari request lain (~2 menit): posisi yang tertinggal terus kena risiko harga.
+        # Tiap percobaan memakai intent baru (nonce baru), dan relayer menolak close ganda.
+        for attempt in range(CLOSE_ATTEMPTS):
+            res = self.z._post("/close", self.close_intent(int(pos_id)))
+            if res.get("ok") or res.get("pending") or "busy" not in str(res.get("reason", "")).lower():
+                break
+            self.sleep(15)
         if not res.get("ok") and not res.get("pending"):
             return str(res.get("reason")), None
         done = self._wait(lambda: next((h for h in self.account().get("history", []) if h["id"] == pos_id), None))

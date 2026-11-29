@@ -100,17 +100,20 @@ class Zayro:
         self.http = http or requests.Session()
 
     # HTTP
-    def _get(self, route: str, tries: int = 3) -> dict:
-        # GET aman diulang: server zayro kadang lambat (timeout) sesaat.
+    def _get(self, route: str, tries: int = 4) -> dict:
+        # GET aman diulang: server zayro kadang lambat (timeout) atau 502/503/504 sesaat.
         for i in range(tries):
             try:
                 r = self.http.get(self.api + route, timeout=45)
+                if r.status_code in (502, 503, 504) and i < tries - 1:
+                    time.sleep(10)
+                    continue
                 r.raise_for_status()
                 return r.json()
             except (requests.Timeout, requests.ConnectionError):
                 if i == tries - 1:
                     raise
-                time.sleep(5)
+                time.sleep(10)
 
     def _post(self, route: str, body: dict, tries: int = 4) -> dict:
         for i in range(tries):

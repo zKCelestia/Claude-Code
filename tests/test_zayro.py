@@ -305,3 +305,18 @@ def test_cleanup_adopts_only_script_sized_positions(chain, monkeypatch):
     positions = [{"id": "1", "leverage": 50, "margin": "10000000"}, {"id": "2", "leverage": 50, "margin": "20000000"}]
     monkeypatch.setattr(chain, "account", lambda: {"positions": positions, "history": []})
     assert chain.adopt_script_sized() == 1 and zo._state()["open_ids"] == ["1"]
+
+
+def test_get_retries_bad_gateway(z, monkeypatch):
+    monkeypatch.setattr(zc.time, "sleep", lambda s: None)
+    replies = iter([Resp({}, 502), Resp({}, 503), Resp({"points": 5})])
+    z.http.get = lambda url, timeout=None: next(replies)
+    assert z.points() == {"points": 5}
+
+
+def test_close_retries_while_relayer_busy(chain, monkeypatch):
+    replies = iter([{"ok": False, "reason": "The exchange is busy right now"}] * 2 + [{"ok": True}])
+    monkeypatch.setattr(chain.z, "_post", lambda route, body, tries=4: next(replies))
+    monkeypatch.setattr(chain, "account", lambda: {"positions": [], "history": [{"id": "5", "pnl": "0"}]})
+    status, done = chain._close("5")
+    assert status == "ok" and done["id"] == "5"
