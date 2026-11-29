@@ -169,3 +169,7 @@ playbook: what to do in order, and what we learned the hard way in the first ses
   combo + best, upgrade/threat lists, big callouts); thumbnails = title+how-to, "Pick 1 of 3", victory
   with letter grade. Real-judge test: the same Batu Kunci cover with such a HUD pasted on went 0.40 ->
   0.75 vs a round-1 #82 entry. Presentation of real systems beats a new concept.
+- 2026-11-29 mock-judge noise: the same pair (Batu Kunci vs Skyfall Isles) scored 0.30, 0.40 and 0.55
+  over 2, 4 and 8 calls. Use 8+ calls (--games 4) before deciding anything. A KEYSTONE v3 mockup set
+  scored 0.65 vs 0.55 for the real v2 (8 calls each): a real but modest gain. The judge punished a
+  "MOCKUP" watermark hard ("fabricated marketing image"): screenshots must be real renders, unlabelled.
