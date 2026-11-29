@@ -5,6 +5,7 @@ file kunci berizin 600, dan check-in selalu dicoba.
 """
 
 import os
+from decimal import Decimal
 import stat
 
 import pytest
@@ -320,3 +321,83 @@ def test_close_retries_while_relayer_busy(chain, monkeypatch):
     monkeypatch.setattr(chain, "account", lambda: {"positions": [], "history": [{"id": "5", "pnl": "0"}]})
     status, done = chain._close("5")
     assert status == "ok" and done["id"] == "5"
+
+
+# ---------------------------------------------------------------- mode ZAYRO
+def _health(short_full=True):
+    lim = {"maxNotional": str(5_000_000 * 10**6), "capLong": str(50_000_000 * 10**6), "capShort": str(50_000_000 * 10**6),
+           "oiLong": str(10_000_000 * 10**6), "oiShort": str((49_990_000 if short_full else 10_000_000) * 10**6)}
+    return {"markets": [{"coin": "BTC", "instrumentId": 0, "maxLeverage": 1000, "retired": False, "opensPaused": False, "limits": lim}]}
+
+
+def test_burn_opens_max_leverage_on_side_with_room_and_never_closes(chain, monkeypatch):
+    monkeypatch.setenv("ZAYRO_BURN", "1")
+    monkeypatch.setattr(chain, "swap_available", lambda: [])
+    monkeypatch.setattr(chain, "usdc_balance", lambda: Decimal("890.4"))
+    monkeypatch.setattr(chain.z, "health", lambda: _health(short_full=True))
+    sent = []
+    monkeypatch.setattr(chain.z, "_post", lambda route, body, tries=4: sent.append((route, body)) or {"ok": True})
+    acct = {"positions": [], "history": []}
+    monkeypatch.setattr(chain, "account", lambda: acct)
+    acct_after = {"positions": [{"id": "77", "leverage": 1000, "margin": "500000000", "openedAt": int(__import__("time").time() * 1000)}], "history": []}
+    calls = iter([acct, acct_after])
+    monkeypatch.setattr(chain, "account", lambda: next(calls, acct_after))
+    lines = chain.autorun()
+    assert [r for r, _ in sent] == ["/open"]
+    it = sent[0][1]["intent"]
+    assert it["leverage"] == 1000 and it["margin"] == str(500 * 10**6) and it["isLong"] is True  # short penuh -> long
+    assert zo._state()["burn_ids"] == ["77"] and "+50,000 ZAYRO" in lines[-1]
+    # putaran berikutnya: posisi masih hidup dan muda -> tidak ada yang dikirim
+    sent.clear()
+    assert chain.autorun() == [] and sent == []
+
+
+def test_burn_reports_liquidation_then_opens_next(chain, monkeypatch):
+    from decimal import Decimal as D
+
+    monkeypatch.setenv("ZAYRO_BURN", "1")
+    monkeypatch.setenv("ZAYRO_BURN_MARGIN", "300")
+    zo._save_state({"burn_ids": ["77"]})
+    monkeypatch.setattr(chain, "usdc_balance", lambda: D("390"))
+    monkeypatch.setattr(chain.z, "health", lambda: _health(short_full=False))
+    hist = {"positions": [], "history": [{"id": "77", "pnl": "-500000000", "kind": "liquidation", "minted": str(50_000 * 10**18)}]}
+    new = {"positions": [{"id": "78", "leverage": 1000, "openedAt": 0}], "history": hist["history"]}
+    calls = iter([hist, hist, new])
+    monkeypatch.setattr(chain, "account", lambda: next(calls, new))
+    monkeypatch.setattr(chain.z, "_post", lambda route, body, tries=4: {"ok": True})
+    lines = chain.burn_round()
+    assert lines[0] == "🔥 #77 terlikuidasi: -500.00 USDC → +50,000 ZAYRO"
+    assert "margin $300" in lines[1] and zo._state()["burn_ids"] == ["78"]
+
+
+def test_burn_closes_position_that_won_for_too_long(chain, monkeypatch):
+    monkeypatch.setenv("ZAYRO_BURN", "1")
+    zo._save_state({"burn_ids": ["90"]})
+    old = {"positions": [{"id": "90", "leverage": 1000, "openedAt": 0}], "history": []}
+    monkeypatch.setattr(chain, "account", lambda: old)
+    monkeypatch.setattr(chain, "_close", lambda pid: ("ok", {"pnl": "4000000000"}))
+    monkeypatch.setattr(chain, "usdc_balance", lambda: Decimal("0"))
+    lines = chain.burn_round()
+    assert "ditutup: +4,000.00 USDC" in lines[0] and zo._state()["burn_ids"] == []
+
+
+def test_burn_skips_when_every_side_is_full(chain, monkeypatch):
+    monkeypatch.setattr(chain, "account", lambda: {"positions": [], "history": []})
+    monkeypatch.setattr(chain, "usdc_balance", lambda: Decimal("900"))
+    h = _health()
+    h["markets"][0]["limits"]["oiLong"] = h["markets"][0]["limits"]["capLong"]
+    monkeypatch.setattr(chain.z, "health", lambda: h)
+    assert "penuh" in chain.burn_round()[0]
+
+
+def test_leftover_from_timeout_survives_next_trade(chain, monkeypatch):
+    """Bug lama: trade berikutnya menimpa pending_since sehingga posisi tertinggal terlupa."""
+    now = int(__import__("time").time() * 1000)
+    zo._save_state({"pending_since": now - 3_600_000})
+    left = {"id": "135158", "leverage": 50, "margin": "10000000", "openedAt": now - 3_500_000}
+    monkeypatch.setattr(chain, "account", lambda: {"positions": [left], "history": []})
+    monkeypatch.setattr(chain, "_close", lambda pid: ("The exchange is busy", None))
+    monkeypatch.setattr(chain, "swap_available", lambda: [])
+    lines = chain.autorun()
+    assert "#135158" in lines[0] and zo._state()["open_ids"] == ["135158"]
+    assert "pending_since" not in zo._state()  # sudah dicatat per id, tidak bergantung pending lagi

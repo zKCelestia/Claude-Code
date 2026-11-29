@@ -11,6 +11,7 @@
     python -m zayro wallet                       # saldo ETH & test USDC
     python -m zayro trade [BTC|ETH|SOL|XRP]      # satu trade kecil sekarang
     python -m zayro cleanup                      # tutup posisi skrip yang tertinggal
+    python -m zayro burn                         # mode ZAYRO sekali sekarang (otomatis: ZAYRO_BURN=1)
 
 `daily` membaca ZAYRO_REF / ZAYRO_NAME / ZAYRO_ONCHAIN dari .env, membuat wallet sendiri kalau belum ada,
 dan dengan --notify hanya mengirim pesan kalau ada yang diklaim atau ada error baru.
@@ -134,6 +135,20 @@ def cmd_cleanup(_):
     n = ch.adopt_script_sized()
     print(f"Posisi ukuran skrip ($10 x 50) yang masih terbuka: {n}")
     for line in ch.close_leftovers() or ["Tidak ada yang perlu ditutup."]:
+        print(line)
+
+
+def cmd_burn(a):
+    from .onchain import ZayroChain, burn_margin
+
+    ch = ZayroChain(Zayro())
+    print(ch.summary())
+    print(f"Mode ZAYRO: posisi leverage maksimal margin s/d ${burn_margin()} yang dibiarkan terlikuidasi "
+          "(test USDC hilang, ZAYRO didapat).")
+    if not a.yes and input("Lanjut? (y/N) ").strip().lower() != "y":
+        print("Batal.")
+        return
+    for line in ch.burn_round() or ["Masih ada posisi ZAYRO yang berjalan, tunggu terlikuidasi dulu."]:
         print(line)
 
 
@@ -279,6 +294,9 @@ def main() -> None:
     mi.set_defaults(fn=cmd_mission)
     sub.add_parser("wallet", help="saldo ETH & test USDC").set_defaults(fn=cmd_wallet)
     sub.add_parser("cleanup", help="tutup posisi ukuran skrip yang tertinggal").set_defaults(fn=cmd_cleanup)
+    bu = sub.add_parser("burn", help="mode ZAYRO sekarang: posisi leverage maksimal untuk mint ZAYRO")
+    bu.add_argument("-y", "--yes", action="store_true")
+    bu.set_defaults(fn=cmd_burn)
     tr = sub.add_parser("trade", help="satu trade kecil sekarang (gasless)")
     tr.add_argument("coin", nargs="?", default="BTC")
     tr.add_argument("-y", "--yes", action="store_true")

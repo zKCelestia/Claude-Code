@@ -224,6 +224,8 @@ python -m zayro status
 
 On-chain (opsional): isi `ZAYRO_ONCHAIN=1` di `.env`. Setiap jam cron menukar ETH testnet yang ada di wallet zayro ke test USDC (transfer ETH ke alamat swap zayro, lewat Guard `burner/` dengan `zayro_policy.json`: batas 0,2 ETH/hari, hanya alamat swap yang diizinkan) dan membuka-menutup posisi kecil ($10 × 50, gasless) sebanyak `ZAYRO_TRADES_PER_DAY` kali per hari (default 1, satu per jam). ETH-nya diklaim manual dari faucet (ada captcha). Stake ZAYRO tidak diotomatiskan karena butuh `approve`, yang selalu diblokir Guard. `bash deploy/zayro.sh wallet` untuk saldo, `bash deploy/zayro.sh trade` untuk satu trade sekarang.
 
+Mode ZAYRO (opsional): isi `ZAYRO_BURN=1`. Token ZAYRO hanya di-mint dari kerugian (saat ini 100 ZAYRO per $1 test USDC, flat sampai zayro beralih permanen ke kurva). Mode ini mengganti trade kecil dengan satu posisi leverage maksimal (margin `ZAYRO_BURN_MARGIN`, default 500) di market dan sisi yang masih punya ruang, lalu membiarkannya terlikuidasi; posisi yang malah untung ditutup setelah `ZAYRO_BURN_MAX_HOURS` jam (default 6) dan USDC-nya dipakai lagi. `bash deploy/zayro.sh burn` untuk satu putaran sekarang. Yang hilang hanya test USDC.
+
 Misi X: `bash deploy/zayro.sh mission follow` (setelah follow) atau `mission post|quote|reply LINK_POST_X`.
 
 Roulette: `bash deploy/zayro.sh spin` (sekali putar, potong 500 poin) dan `bash deploy/zayro.sh claim ID ALAMAT_BASE LINK_REPLY_X` kalau menang hadiah asli.
