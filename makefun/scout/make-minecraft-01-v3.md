@@ -12,6 +12,15 @@ judge's reasons for the others: a goal worth chasing written on the screen ("sta
 with 15 points to win"), a clear numbered loop on the title, a visible reason to explore (a lush cave
 full of things), and progress you can read (Day 3, 23/40, blight 18 paces off). v2 shows none of them.
 
+## Round 2 (29 Nov): Batu Kunci #314/723 (0.496)
+
+Real-judge mock on the judged artifacts: Batu Kunci beats Rising Tide 0.70 (4 calls), beats
+GROWSTONE (#311) 0.70, and both our games lose 0.30 to Skyfall Isles (round-1 #82). So keep Batu Kunci
+as the final; the field simply got stronger. The judge sees the cover at 768x480 and the other three
+as ~250 px thumbnails whose text it cannot read: **everything that wins (goal, progress, twist) must be
+readable on the cover itself.** Skyfall Isles, which beats us, puts its numbered loop and win
+condition in big text on its cover.
+
 ## Steps (VPS, tmux)
 
 ```
@@ -50,7 +59,7 @@ Then read ~/makefun/make-minecraft-01-kit/RULES.txt section "The judge" again. T
 6. Title screen: the twist in one line, then 4 numbered rules (mine andesite and find reliefs; stones need support or they fall; a gempa every ~70 s, each stronger; WIN: 7 tiers, 9 reliefs, survive the 6th gempa), controls, start button.
 
 Screenshots (4 JPEGs, 1280x720, each under 256 KB, cover first):
-1-gempa.jpg: during a gempa, the broad stepped temple with pelita lamps holds while a thin tower beside it collapses (stones mid-air, dust), GEMPA banner, HUD with Tier/Reliefs/Gempa progress clearly readable.
+1-gempa.jpg (the cover, the only image the judge sees large): during a gempa, the broad stepped temple with pelita lamps holds while a thin tower beside it collapses (stones mid-air, dust). On the left, a large readable OBJECTIVE panel (an in-game HUD element, also shown in play): "WIN: 7 tiers - 9 reliefs - survive 6 gempa" with progress "Tier 5/7 - Reliefs 6/9 - Gempa 4/6" and a one-line rule "Stones need support. Thin towers fall." Big type (at least 22 px at 1280x720) so it reads at 768 px wide. Keep the screen uncluttered: no toast over the temple, small GEMPA banner at the top.
 2-cave.jpg: inside the glowing cave, a carved relief stone glowing on the wall, the HUD arrow pointing at it.
 3-title.jpg: the title screen with the 4 numbered rules and the win condition.
 4-end.jpg: the victory screen "The temple stands" with the score breakdown and restart (the lose screen still exists in the game).

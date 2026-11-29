@@ -161,3 +161,7 @@ playbook: what to do in order, and what we learned the hard way in the first ses
   thin tower collapsing beside the stepped temple; green/red placement preview; game-over shot)
   0.60. Judged from round 2 (29 Nov 09:00 UTC). Lessons: Esc + "checkpoint now" when Freebuff loops
   past ~15 min; ask for the exact screenshot that proves the twist; show the fail screen.
+- 2026-11-29 make-minecraft-01 round 2: Batu Kunci #314/723 (0.496). Mock on judged artifacts: BK > RT
+  0.70, BK > #311 0.70, both lose 0.30 to round-1 #82 Skyfall Isles: keep BK, the field got stronger.
+  Lesson: the judge reads only the cover at 768x480 (the rest are unreadable thumbnails), so put the
+  goal, progress and twist in big text on the cover; Skyfall Isles' cover is its numbered rules card.
