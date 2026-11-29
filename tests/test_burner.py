@@ -324,3 +324,29 @@ def test_run_tool_returns_rejection_text_not_exception(evm, monkeypatch, tmp_pat
     assert text.startswith("DITOLAK") and info["rejected"]
     text, info = b.run_tool("burner_evm_send", {"chain": "local", "to": ok, "value": "0.001", "data": MINT_DATA, "reason": "ok"})
     assert info["status"] == "sukses", text
+
+
+def test_wallet_lock_serialises_processes(tmp_path, monkeypatch):
+    import multiprocessing as mp
+    import time
+
+    import burner.evm as evm_mod
+
+    monkeypatch.setattr(evm_mod, "ROOT", tmp_path)
+    log = tmp_path / "log"
+
+    def worker(name):
+        with evm_mod.wallet_lock("0xAbC"):
+            with open(log, "a") as f:
+                f.write(f"{name}+")
+            time.sleep(0.3)
+            with open(log, "a") as f:
+                f.write(f"{name}-")
+
+    ps = [mp.get_context("fork").Process(target=worker, args=(n,)) for n in "ab"]
+    for p in ps:
+        p.start()
+    for p in ps:
+        p.join()
+    out = log.read_text()
+    assert out in ("a+a-b+b-", "b+b-a+a-")  # tidak pernah tumpang tindih

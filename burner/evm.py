@@ -1,15 +1,32 @@
 """Eksekusi transaksi EVM dari burner wallet, selalu lewat Guard."""
 
+import fcntl
+from contextlib import contextmanager
 from decimal import Decimal
 
 from eth_account import Account
 from eth_account.messages import encode_defunct
 from web3 import Web3
 
-from .policy import Guard, PolicyError
+from .policy import ROOT, Guard, PolicyError
 
 WEI = Decimal(10) ** 18
 GWEI = Decimal(10) ** 9
+
+
+@contextmanager
+def wallet_lock(address: str):
+    """Satu transaksi per wallet pada satu waktu, antar proses (mis. zayro cron + pabal loop).
+
+    Tanpa ini dua proses bisa mengambil nonce "pending" yang sama dan salah satunya gagal.
+    """
+    path = ROOT / f".wallet-{address.lower()}.lock"
+    with open(path, "a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
 
 
 class EvmWallet:
@@ -72,20 +89,21 @@ class EvmWallet:
         max_cost = (Decimal(value_wei) + Decimal(gas * max_fee)) / WEI
         self.guard.reserve(chain_key, max_cost)
 
-        tx.update(
-            {
-                "gas": gas,
-                "maxFeePerGas": max_fee,
-                "maxPriorityFeePerGas": prio,
-                "nonce": w3.eth.get_transaction_count(self.address, "pending"),
-                "chainId": int(chain["chain_id"]),
-                "type": 2,
-            }
-        )
-        tx.pop("from")
-        signed = self.account.sign_transaction(tx)
-        tx_hash = w3.eth.send_raw_transaction(signed.raw_transaction)
-        receipt = w3.eth.wait_for_transaction_receipt(tx_hash, timeout=180)
+        with wallet_lock(self.address):
+            tx.update(
+                {
+                    "gas": gas,
+                    "maxFeePerGas": max_fee,
+                    "maxPriorityFeePerGas": prio,
+                    "nonce": w3.eth.get_transaction_count(self.address, "pending"),
+                    "chainId": int(chain["chain_id"]),
+                    "type": 2,
+                }
+            )
+            tx.pop("from")
+            signed = self.account.sign_transaction(tx)
+            tx_hash = w3.eth.send_raw_transaction(signed.raw_transaction)
+            receipt = w3.eth.wait_for_transaction_receipt(tx_hash, timeout=180)
 
         cost = (Decimal(value_wei) + Decimal(receipt["gasUsed"]) * Decimal(receipt["effectiveGasPrice"])) / WEI
         result = {

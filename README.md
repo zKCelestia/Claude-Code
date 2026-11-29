@@ -241,6 +241,10 @@ laporan ke Telegram lewat `TELEGRAM_BOT_TOKEN` + `PABAL_TELEGRAM_CHAT_ID` di `.e
 lain: `python -m pabal status|on|off|kuda|x|klaim|post|undangan`. Pilih salah satu: bot.py atau
 `python -m pabal run`, jangan dua-duanya untuk wallet yang sama.
 
+**Satu wallet dengan zayro?** Boleh: transaksi dari wallet yang sama antre lewat file lock
+(`.wallet-<alamat>.lock`), jadi nonce tidak bentrok. Isi `ZAYRO_ETH_RESERVE` di `.env` (mis. `0.006`)
+supaya swap zayro tidak menghabiskan ETH yang dibutuhkan gas tank Pabal.
+
 Alamat gas tank di contoh policy diambil dari API pabal.ai dan dicek 2026-11-29. Kalau situs menggantinya,
 guard menolak dan bot mengirim alamat barunya; cek di explorer sebelum menambahkannya ke `allowed_contracts`. Pabal hanya waitlist poin: tidak ada token
 yang dijanjikan, dan situs bilang bot tidak diinginkan, jadi risiko diskualifikasi tetap ada.
@@ -252,6 +256,45 @@ yang dijanjikan, dan situs bilang bot tidak diinginkan, jadi risiko diskualifika
 - Akses web agent defaultnya mati. Agar agent bisa membuka situs mint/garapan, nyalakan web
   dan daftarkan host-nya (lihat "Menyalakan pencarian web").
 - Test guard: `pip install "web3[tester]" pytest && pytest tests/`
+
+## zayro.trade (testnet, gasless)
+
+`zayro/` mengotomatiskan poin [zayro.trade](https://zayro.trade), DEX perpetual di testnet
+GIWA Sepolia. Semua aksinya cuma tanda tangan yang dikirim ke relayer zayro: modul ini tidak
+pernah mengirim transaksi on-chain, jadi wallet-nya tidak butuh gas dan tidak bisa kehilangan dana.
+
+```bash
+python -m zayro init                                 # wallet baru di .env.zayro (izin 600)
+python -m zayro setup --ref 69961778 --name namamu   # session key, referral, username, misi
+python -m zayro daily                                # check-in harian + misi yang siap
+python -m zayro status
+```
+
+On-chain (opsional): isi `ZAYRO_ONCHAIN=1` di `.env`. Setiap jam cron menukar ETH testnet yang ada di wallet zayro ke test USDC (transfer ETH ke alamat swap zayro, lewat Guard `burner/` dengan `zayro_policy.json`: batas 0,2 ETH/hari, hanya alamat swap yang diizinkan) dan membuka-menutup posisi kecil ($10 × 50, gasless) sebanyak `ZAYRO_TRADES_PER_DAY` kali per hari (default 1, satu per jam). ETH-nya diklaim manual dari faucet (ada captcha). Stake ZAYRO tidak diotomatiskan karena butuh `approve`, yang selalu diblokir Guard. `bash deploy/zayro.sh wallet` untuk saldo, `bash deploy/zayro.sh trade` untuk satu trade sekarang.
+
+Mode ZAYRO (opsional): isi `ZAYRO_BURN=1`. Token ZAYRO hanya di-mint dari kerugian (saat ini 100 ZAYRO per $1 test USDC, flat sampai zayro beralih permanen ke kurva). Mode ini mengganti trade kecil dengan satu posisi leverage maksimal (margin `ZAYRO_BURN_MARGIN`, default 500) di market dan sisi yang masih punya ruang, lalu membiarkannya terlikuidasi; posisi yang malah untung ditutup setelah `ZAYRO_BURN_MAX_HOURS` jam (default 6) dan USDC-nya dipakai lagi. `bash deploy/zayro.sh burn` untuk satu putaran sekarang. Yang hilang hanya test USDC.
+
+Misi X: `bash deploy/zayro.sh mission follow` (setelah follow) atau `mission post|quote|reply LINK_POST_X`.
+
+Roulette: `bash deploy/zayro.sh spin` (sekali putar, potong 500 poin) dan `bash deploy/zayro.sh claim ID ALAMAT_BASE LINK_REPLY_X` kalau menang hadiah asli.
+
+Lapor bug (misi +5.000, direview tim zayro): `bash deploy/zayro.sh bug "apa yang rusak + cara mengulanginya" [https://link]`. Tulis manual dan hanya untuk bug yang benar-benar bisa diulang.
+
+**Gratis (tanpa bot AI):** `bash deploy/zayro.sh install`, isi `TELEGRAM_BOT_TOKEN` dan
+`ALLOWED_USER_IDS` di `.env`, kirim `/start` ke bot-mu, lalu `bash deploy/zayro.sh test` dan
+`bash deploy/zayro.sh run`. Cron jalan tiap jam dan lapor ke Telegram lewat Bot API biasa.
+Tidak butuh kunci API Anthropic. Jangan jalankan bersamaan dengan mode bot (`ZAYRO_ENABLED=1`).
+
+**Lewat bot Liz (otomatis):** isi `ZAYRO_ENABLED=1` (opsional `ZAYRO_REF`, `ZAYRO_NAME`) di `.env`
+lalu restart. Bot membuat wallet sendiri kalau `.env.zayro` belum ada, menggarap tiap jam, dan
+lapor ke Telegram hanya kalau ada yang diklaim. `/zayro` untuk garap sekarang dan lihat poin.
+Tanpa bot, pasang `daily` di cron: `17 1 * * * cd ~/Claude-Code && .venv/bin/python -m zayro daily`.
+Yang diklaim otomatis: check-in, referred, username, first-trade, staked, invite. Misi X (post,
+quote, reply, follow) dan yang direview tim dikerjakan manual di web. Trading butuh test USDC,
+dan karena faucet zayro sedang tutup, USDC didapat dengan swap test ETH di menu wallet web-nya.
+
+- `.env.zayro` adalah kunci wallet. Backup kalau poinnya penting, dan jangan commit.
+- Satu wallet saja. Poin testnet tidak punya nilai dan belum ada airdrop yang diumumkan.
 
 ## Cara kerja
 
