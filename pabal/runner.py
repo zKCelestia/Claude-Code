@@ -307,7 +307,12 @@ class PabalRider:
 
     def link_x(self, handle: str) -> str:
         with self.lock:
+            self._load()
             res = self._api(self.client.link_handle, handle)
+            if self.day.get("gas") == "needs_x":  # gas tank dicoba lagi hari ini juga
+                self.day["gas"] = None
+                self.day["notices"] = [n for n in self.day.get("notices", []) if n != "needs_x"]
+                self._save()
             return f"X @{(res.get('profile') or {}).get('handle', handle.lstrip('@'))} tertaut."
 
     def claim_x(self, quest: str) -> str:

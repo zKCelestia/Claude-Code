@@ -376,3 +376,14 @@ def test_owner_commands(rider):
     assert "dibuat" in r.enter_horse("Bori", "jade")
     assert b.calls[-1]["data"] == enter_calldata("Bori", 2) and b.calls[-1]["to"] == RACE
     assert "Quest harus" in r.claim_x("checkin")
+
+
+def test_linking_x_later_retries_gas_same_day(rider):
+    r, b, c, _ = rider(handle=None)
+    msgs, _ = r.tick()
+    assert any("/pabal x" in m for m in msgs) and not [x for x in b.calls if x["to"] == TANK]
+    c.handle = "bos"
+    c.link_handle = lambda h: {"profile": {"handle": h}}
+    assert "tertaut" in r.link_x("bos")
+    r.tick()
+    assert len([x for x in b.calls if x["to"] == TANK]) == 1
