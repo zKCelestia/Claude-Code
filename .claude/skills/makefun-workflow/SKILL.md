@@ -165,3 +165,7 @@ playbook: what to do in order, and what we learned the hard way in the first ses
   0.70, BK > #311 0.70, both lose 0.30 to round-1 #82 Skyfall Isles: keep BK, the field got stronger.
   Lesson: the judge reads only the cover at 768x480 (the rest are unreadable thumbnails), so put the
   goal, progress and twist in big text on the cover; Skyfall Isles' cover is its numbered rules card.
+- 2026-11-29 research, game bounties: winners' covers are DENSE (WIN/LOSE bar, phase n/N, huge score +
+  combo + best, upgrade/threat lists, big callouts); thumbnails = title+how-to, "Pick 1 of 3", victory
+  with letter grade. Real-judge test: the same Batu Kunci cover with such a HUD pasted on went 0.40 ->
+  0.75 vs a round-1 #82 entry. Presentation of real systems beats a new concept.

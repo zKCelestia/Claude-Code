@@ -21,6 +21,21 @@ as ~250 px thumbnails whose text it cannot read: **everything that wins (goal, p
 readable on the cover itself.** Skyfall Isles, which beats us, puts its numbered loop and win
 condition in big text on its cover.
 
+## Research (29 Nov evening): what this judge rewards in game bounties
+
+Winners of finished game bounties judged by the same model (best-game-01 #1 Peony Sky, #2 Glasswright;
+gta6-01 #1 Puerto Zafiro) all have a DENSE cover: a WIN/LOSE bar at the top ("WIN survive 7 nights,
+break the Rainmaker | LOSE cheer hits 0"), phase counters (Night 7/7, Wave 8/8, Boss 2/2), a huge score
+with combo and best, lists of upgrades/relics/incoming threats, and big event callouts in the action
+("36 CHAIN", "FULL BLOOM!"). Thumbnails: a title with how-to-play and difficulty, a "Pick 1 of 3"
+upgrade screen, and a victory screen with a letter grade (S) and stats.
+
+Test with the real judge: the SAME Batu Kunci cover with a dense HUD pasted on (WIN/LOSE bar, Tier/Relief/
+Gempa bars, score + combo + best, next gempa + strength meter, "THIN TOWER FALLS! / TIERS HOLD +240")
+went from 0.40 to **0.75** against Skyfall Isles (round-1 #82), 4 calls each. The concept is fine; the
+presentation and visible systems decide. So v3 keeps Batu Kunci and BUILDS those systems for real (the
+screenshots must show what the code does).
+
 ## Steps (VPS, tmux)
 
 ```
@@ -58,11 +73,13 @@ Then read ~/makefun/make-minecraft-01-kit/RULES.txt section "The judge" again. T
 5. Look: richer and more alive, still our own: frangipani and banyan trees, small oil lamps (pelita) on the temple tiers at dusk, incense smoke, dust and falling-stone particles in a gempa. Keep the warm sunset palette.
 6. Title screen: the twist in one line, then 4 numbered rules (mine andesite and find reliefs; stones need support or they fall; a gempa every ~70 s, each stronger; WIN: 7 tiers, 9 reliefs, survive the 6th gempa), controls, start button.
 
-Screenshots (4 JPEGs, 1280x720, each under 256 KB, cover first):
+7. Real systems the HUD shows, implemented in the game (not painted on): a WIN/LOSE bar at the top of the screen ("WIN 7 tiers - 9 reliefs - survive gempa 6 | LOSE temple under 4 tiers - crushed"); a score with a combo multiplier (stones placed in quick succession that survive the next gempa) and the best score kept in localStorage; a gempa strength meter and countdown; big event callouts in the world ("THIN TOWER FALLS!", "TIERS HOLD +240", "RELIEF FOUND +500"); between gempa a "Pick 1 of 3" blessing (e.g. Keystone: stones lock to one neighbour; Deep Footing: the first tier never falls; Relief Compass: the arrow shows two reliefs) that changes the next build; a victory screen with a letter grade (S/A/B/C) and stats (tiers, reliefs, gempa, combo, time).
+
+Screenshots (4 JPEGs, 1280x720, each under 256 KB, cover first; the judge reads only the cover large, so the cover must be DENSE and readable: every HUD panel above on screen, bright, big type):
 1-gempa.jpg (the cover, the only image the judge sees large): during a gempa, the broad stepped temple with pelita lamps holds while a thin tower beside it collapses (stones mid-air, dust). On the left, a large readable OBJECTIVE panel (an in-game HUD element, also shown in play): "WIN: 7 tiers - 9 reliefs - survive 6 gempa" with progress "Tier 5/7 - Reliefs 6/9 - Gempa 4/6" and a one-line rule "Stones need support. Thin towers fall." Big type (at least 22 px at 1280x720) so it reads at 768 px wide. Keep the screen uncluttered: no toast over the temple, small GEMPA banner at the top.
 2-cave.jpg: inside the glowing cave, a carved relief stone glowing on the wall, the HUD arrow pointing at it.
-3-title.jpg: the title screen with the 4 numbered rules and the win condition.
-4-end.jpg: the victory screen "The temple stands" with the score breakdown and restart (the lose screen still exists in the game).
+3-pick.jpg: the "Pick 1 of 3" blessing screen between gempa.
+4-end.jpg: the victory screen "The temple stands" with grade S, stats and restart (the title with its 4 numbered rules and the lose screen still exist in the game).
 
 Work order: implement the goal, HUD progress and victory screen first, run main.ts with MAKEFUN_OUTPUT_DIR=out and `node ~/makefun/make-minecraft-01-kit/cli/makefun.mjs check --kit ~/makefun/make-minecraft-01-kit --repo . --worktree`, git commit. Then the cave and relief hunt, commit. Then the look and the screenshots, commit after each step. Never spend more than 10 minutes on one visual bug. Keep .freebuff/, node_modules/ and out/ out of git. Ask me before anything that needs sudo.
 ```
