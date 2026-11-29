@@ -153,10 +153,11 @@ def claim():
         nonce = last["nonce"]
         print(f"klaim nonce {nonce} belum final, dicek ulang dengan nonce yang sama")
     else:
-        if last and last.get("state") == "final" and acct_nonce == 0:
+        f = limits().get("faucet", {})
+        rollover = f.get("agent", {}).get("rolloverRequiresSpend", True)
+        if last and last.get("state") == "final" and acct_nonce == 0 and rollover:
             print(f"grant sebelumnya belum dipakai (nonce akun 0, saldo {free:.6f}); faucet butuh spend dulu. Tidak klaim.")
             return 0
-        f = limits().get("faucet", {})
         if f.get("status") != "open":
             print(f"faucet {f.get('status')}, belum klaim")
             return 0
