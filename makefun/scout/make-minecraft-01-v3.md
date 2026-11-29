@@ -89,5 +89,7 @@ Screenshots (4 JPEGs, 1280x720, each under 256 KB, cover first; the judge reads 
 4-fell.jpg: the lose screen "The temple fell" with the letter grade, stats, best score and restart.
 (RULES, The dossier: screenshots should show the world, blocks broken and placed, the twist at work, the title screen, the HUD with its goal or score, and a way to lose. The "Pick 1 of 3" and victory screens stay in the game, not in the screenshots. Every screenshot is a real render of the game's own code, never edited or composited.)
 
+Code structure (the judge's outline shows file and function names): put each new system in its own module named for its job (goal-and-victory, hud-progress, combo-score, quake-strength, blessings, relief-compass, callouts), and keep one world and the four block kinds.
+
 Work order: implement the goal, HUD progress and victory screen first, run main.ts with MAKEFUN_OUTPUT_DIR=out and `node ~/makefun/make-minecraft-01-kit/cli/makefun.mjs check --kit ~/makefun/make-minecraft-01-kit --repo . --worktree`, git commit. Then the cave and relief hunt, commit. Then the look and the screenshots, commit after each step. Never spend more than 10 minutes on one visual bug. Keep .freebuff/, node_modules/ and out/ out of git. Ask me before anything that needs sudo.
 ```
