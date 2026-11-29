@@ -173,3 +173,6 @@ playbook: what to do in order, and what we learned the hard way in the first ses
   over 2, 4 and 8 calls. Use 8+ calls (--games 4) before deciding anything. A KEYSTONE v3 mockup set
   scored 0.65 vs 0.55 for the real v2 (8 calls each): a real but modest gain. The judge punished a
   "MOCKUP" watermark hard ("fabricated marketing image"): screenshots must be real renders, unlabelled.
+- 2026-11-29 theme test: a clean bright structured mockup (daylight, 4 outlined block colours, white HUD
+  cards, 6 staged missions) scored 0.72 mean vs 5 ranked opponents (40 calls) where the real v2 scored
+  0.62 vs the same five. Test with several opponents x 2 games, not one pairing.

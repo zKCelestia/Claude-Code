@@ -62,6 +62,16 @@ The game becomes **KEYSTONE**: no Indonesian words or theme in the game, the HUD
 title. "gempa" -> "quake", "pelita" -> "oil lamps", "candi" -> "temple", "Batu Kunci" -> "KEYSTONE".
 Submit title: `KEYSTONE: raise a dry-stone temple that survives six quakes — thin towers fall, stepped tiers hold`.
 
+## Clean theme (29 Nov evening, bos): clear and structured
+
+Mockups rendered (three.js, internal test only): bright daylight island, pale limestone / terracotta /
+timber / glowing gold relief blocks with thin dark outlines, few trees at the rim, white HUD cards.
+Structure: 6 stages, each with a mission card and ending in a stronger quake, then a stage report with
+stars and "Pick 1 of 3". Real-judge test, same 5 opponents (round-1 #82, #83, #85; round-2 #309, #311),
+2 games each (40 calls): clean-theme mockup **0.72** mean (0.70-0.75, wins every pairing), the real v2
+Batu Kunci **0.62**. Head to head the clean theme beat the sunset theme with the same systems 0.575.
+A consistent gain, not a guarantee of the top 50.
+
 ## Prompt for Freebuff
 
 ```
@@ -73,11 +83,13 @@ node ~/makefun/make-minecraft-01-kit/cli/makefun.mjs init --license MIT --keypai
 
 Then read ~/makefun/make-minecraft-01-kit/RULES.txt section "The judge" again. The judge ranks: 1 fun (a world that generates, mining and building, a reason to explore, a challenge that builds, a score or goal worth chasing), 2 the twist, 3 polish, 4 complete. It sees mostly the 4 screenshots. Our entry loses on 1: the goal, the exploration and the progress are not visible. Fix exactly that:
 
-1. A goal worth chasing: WIN by raising the temple to 7 tiers with 9 carved reliefs set and surviving the 6th quake. Add a victory screen ("The temple stands") with the score breakdown and restart. Keep the existing lose rules.
+1. A goal worth chasing (shown on every mission card): WIN by raising the temple to 7 tiers with 9 carved reliefs set and surviving the 6th quake. Add a victory screen ("The temple stands") with the score breakdown and restart. Keep the existing lose rules.
 2. Progress you can read: the HUD shows bars or counters "Tier 4/7", "Reliefs 5/9", "Quake 3/6", the countdown to the next quake, and the rising quake strength. A short toast for each milestone.
 3. A reason to explore: carved reliefs are only found in the cave and under the old banyan trees; they glow softly (emissive) and the HUD shows an arrow and distance to the nearest unfound relief. Make the cave worth seeing: glowing crystals, hanging roots, warm lantern light.
 4. A challenge that builds: each quake is stronger and longer; between them, short aftershock tremors knock off single loose stones.
-5. Look: richer and more alive, still our own: flowering and banyan trees, small oil lamps on the temple tiers at dusk, incense smoke, dust and falling-stone particles in a quake. Keep the warm sunset palette.
+5. Look: a CLEAN, BRIGHT, readable theme. Change the time of day to a clear midday: light blue sky, clear blue sea, a pale limestone island with green grass tops and a sand rim. Exactly four block kinds with very different colours and a thin dark outline on every block: pale limestone (cream), terracotta (orange-red), timber (brown) and the carved relief (gold, softly glowing). Only a few simple trees, at the rim, so the temple is always the centre of the picture. During a quake every block that will hold gets a green outline and every block that will fall a red outline, so the twist reads at a glance. Small oil lamps on the tier corners, dust puffs and tumbling stones in a quake. No noisy textures, no dark or orange haze.
+5b. Structure: the game is 6 stages. Each stage has a mission card (e.g. "STAGE 4/6 - raise the temple to tier 5, set 2 more reliefs, survive quake 4" with checkmarks and a timer) and ends in that stage's quake, each stronger. After each quake: a stage report card ("QUAKE 3 SURVIVED", 1-3 stars, stones held, stones fell, stage score) and then the "Pick 1 of 3" blessing for the next stage. After quake 6: the victory screen with the letter grade.
+5c. HUD style: white rounded cards with a soft shadow and one bold sans-serif typeface, big and readable: mission card top-left (mission checklist, then Tier / Reliefs / Quakes bars), the WIN/LOSE bar and quake strength top-centre, score / combo / best / stars top-right, the green/red legend bottom-left, a 4-slot hotbar with colour swatch and count bottom-centre. Callouts in big bold type with a white outline, placed in the sky, never over the temple.
 6. Title screen: the twist in one line, then 4 numbered rules (mine andesite and find reliefs; stones need support or they fall; a quake every ~70 s, each stronger; WIN: 7 tiers, 9 reliefs, survive the 6th quake), controls, start button.
 
 7. Real systems the HUD shows, implemented in the game (not painted on): a WIN/LOSE bar at the top of the screen ("WIN 7 tiers - 9 reliefs - survive quake 6 | LOSE temple under 4 tiers - crushed"); a score with a combo multiplier (stones placed in quick succession that survive the next quake) and the best score kept in localStorage; a quake strength meter and countdown; big event callouts in the world ("THIN TOWER FALLS!", "TIERS HOLD +240", "RELIEF FOUND +500"); between quake a "Pick 1 of 3" blessing (e.g. Keystone: stones lock to one neighbour; Deep Footing: the first tier never falls; Relief Compass: the arrow shows two reliefs) that changes the next build; a victory screen with a letter grade (S/A/B/C) and stats (tiers, reliefs, quake, combo, time).
