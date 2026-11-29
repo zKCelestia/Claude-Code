@@ -1,0 +1,13 @@
+Fact: NBS's 10-day survey of 50 key production materials (流通领域重要生产资料市场价格) shows November 2026 prices broadly falling. Mid-November vs early November: 11 up, 38 down, 1 flat (published 23 Nov 2026). Early November vs late October: 16 up, 32 down, 2 flat (published 13 Nov 2026). Averaging each product over Nov 上旬+中旬 vs Oct 中旬+下旬 gives a mean change of -2.24% (35 down, 14 up). That is the weakest reading of the past 13 months. Chemicals averaged -5.98%: pure benzene -9.8% and LLDPE -7.7% in mid-Nov alone. Non-ferrous metals averaged -1.71% (copper -1.6%, aluminium -2.4%), ferrous metals -1.24%.
+
+Sources (NBS, Chinese only):
+- Mid-Nov: https://www.stats.gov.cn/sj/zxfb/202611/t20261123_1965935.html — "2026年11月中旬与11月上旬相比，11种产品价格上涨，38种下降，1种持平。"
+- Early Nov: https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html
+- NBS PPI releases (English) for the PPI m/m series. Oct 2026: PPI +5.7% y/y, +0.7% m/m (https://www.stats.gov.cn/english/PressRelease/202611/t20261111_1965806.html). Nov 2025 m/m: +0.1%.
+Read 29 Nov 2026.
+
+Why it matters: the market resolves Yes if Nov 2026 PPI y/y is at least 6.0%. Working from Oct y/y 5.7% and the Nov 2025 base m/m of +0.1%, Nov y/y reaches 5.95% (rounds to 6.0) only if Nov 2026 m/m is at least +0.34%: 1.0595 x 1.001 / 1.057 - 1. The range is +0.29% to +0.38% given rounding of the Oct figure.
+
+Working: for each month from Nov 2025 to Oct 2026, I computed the same 50-product mean change X from the same NBS 10-day releases and compared it with the official PPI m/m. The fit is PPI m/m = 0.18 + 0.211 x X, R2 0.62, residual SD 0.42 pp, n = 12. In the sample, every month with X < 0 had PPI m/m at or below +0.5%. The two lowest readings, Jun (-0.68) and Jul (-0.87), had PPI m/m of -0.3% and -0.7%. For Nov, X = -2.24 gives predicted m/m of -0.29% and implied y/y of about 5.3%. Reaching +0.34% would take a residual of about 1.5 SD. All inputs, the fit and the product table are in the attached CSV.
+
+Limitations: this is an unweighted mean of 50 traded prices, not the PPI basket. NBS publishes no 10月上旬 release (holiday), so October uses 中旬+下旬. 11月下旬 is not yet published.
