@@ -169,7 +169,10 @@ menandatanganinya di mesinmu **setelah lolos guard**.
 - Tujuan harus ada di daftar izin: `allowed_contracts` (EVM), `allowed_programs` dan `allowed_recipients` (Solana).
 - Fungsi yang biasa dipakai drainer **selalu diblokir**: `approve`, `setApprovalForAll`, `permit`,
   transfer token/NFT, `multicall`/`aggregate`, serta instruksi SPL Token `Transfer`/`Approve`/`SetAuthority`.
-- Tidak ada tool untuk tanda tangan pesan (EIP-712/permit), jadi tidak bisa dipancing tanda tangan "gasless".
+- Agent tidak punya tool untuk tanda tangan pesan (EIP-712/permit), jadi tidak bisa dipancing tanda tangan "gasless".
+  Satu-satunya tanda tangan pesan adalah login Sign-In with Ethereum untuk otomasi lokal (`pabal/`),
+  dan guard hanya mengizinkannya untuk domain di `sign_in` di policy, dengan alamat, URI, Chain ID,
+  dan masa berlaku yang cocok, tanpa `Resources`.
 - Setiap transaksi disimulasikan dulu. Yang akan revert atau ternyata menguras SOL lebih dari budget ditolak.
 - Batas `max_gas_gwei`, kill switch `/stop`, dan semua transaksi tercatat di `burner_ledger.json`.
 - Burner **nonaktif kalau `ALLOWED_USER_IDS` kosong**, supaya orang lain tidak bisa memakai saldomu lewat bot.
@@ -200,6 +203,39 @@ Contoh perintah: "mint NFT gratis di kontrak 0x... di Base" (kontraknya harus su
 Di `burner_policy.json`, set `"autopilot": {"enabled": true, "interval_hours": 6, "prompt": "..."}`
 dan tulis daftar garapanmu di `prompt`. Bot menjalankannya berkala dan mengirim laporan ke
 setiap ID di `ALLOWED_USER_IDS`. Autopilot berhenti saat `/stop`.
+
+### Pabal Race (GIWA Sepolia)
+
+`pabal/` menjalankan garapan testnet [Pabal](https://pabal.ai) dengan burner EVM, di dalam proses
+`bot.py` (satu proses dengan wallet, jadi nonce dan budget aman):
+
+- Login SIWE ke `pabal.ai` (lewat guard), daftar waitlist, **check-in harian**.
+- **Ikut ronde terjadwal**: default 16 ronde per hari (6 di prime time 21:00-23:00 KST, poin x2),
+  sisanya acak di jam 08-24 KST. Per ronde sekitar 30 spur (stamina penuh), dikirim di 2-4 menit terakhir.
+  Sengaja tidak ikut semua 144 ronde supaya polanya mirip pemain biasa.
+- **Isi gas tank** sekali sehari (default 0,005 ETH testnet = batas harian, 1.000 PT) untuk quest
+  "Fuel the race" dan streak 3/7 hari. Butuh X tertaut. Kalau faucet pelit, turunkan `gas_eth_per_day` (minimal 0,001).
+- Laporan harian jam 23 KST dan peringatan saldo tipis ke Telegram.
+
+Yang tetap **manual**: klaim faucet di https://faucet.giwa.io (dijaga anti-bot) dan quest X
+(follow, repost, like, post) di akunmu sendiri. Setelah dikerjakan, klaim lewat bot.
+
+Menyiapkan: salin bagian `giwa_sepolia`, `sign_in`, dan `pabal` dari `burner/policy.example.json` ke
+`burner_policy.json`, set `"pabal": {"enabled": true}`, restart bot, isi saldo dari faucet, lalu:
+
+| Perintah | Fungsi |
+|---|---|
+| `/pabal` | Laporan hari ini |
+| `/pabal on` / `/pabal off` | Jalan / berhenti (`/stop` juga menghentikan Pabal) |
+| `/pabal kuda <nama> <ember\|ivory\|jade\|ruby>` | Bikin kuda (sekali) |
+| `/pabal x <username>` | Tautkan akun X (syarat gas quest) |
+| `/pabal klaim follow\|repost\|like` | Klaim quest X yang **sudah** dikerjakan |
+| `/pabal post <url>` | Verifikasi post X tentang Pabal |
+| `/pabal undangan` | Klaim undangan race setelah 3 quest |
+
+Alamat gas tank di contoh policy diambil dari API pabal.ai dan dicek 2026-11-29. Kalau situs menggantinya,
+guard menolak dan bot mengirim alamat barunya; cek di explorer sebelum menambahkannya ke `allowed_contracts`. Pabal hanya waitlist poin: tidak ada token
+yang dijanjikan, dan situs bilang bot tidak diinginkan, jadi risiko diskualifikasi tetap ada.
 
 ### Catatan penting
 

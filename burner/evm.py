@@ -3,6 +3,7 @@
 from decimal import Decimal
 
 from eth_account import Account
+from eth_account.messages import encode_defunct
 from web3 import Web3
 
 from .policy import Guard, PolicyError
@@ -29,6 +30,12 @@ class EvmWallet:
 
     def balance(self, chain_name: str) -> Decimal:
         return Decimal(self.w3(chain_name).eth.get_balance(self.address)) / WEI
+
+    def sign_in(self, message: str) -> str:
+        """Tanda tangani pesan login SIWE (personal_sign) setelah lolos Guard.check_sign_in."""
+        self.guard.check_sign_in(message, self.address)
+        signed = self.account.sign_message(encode_defunct(text=message))
+        return "0x" + bytes(signed.signature).hex()
 
     def send(self, chain_name: str, to: str, value: str = "0", data: str = "0x", reason: str = "") -> dict:
         """Kirim transaksi (native transfer atau contract call) ke alamat yang diizinkan."""

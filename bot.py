@@ -18,6 +18,15 @@ yang ID-nya ada di GROUP_CHAT_IDS.
   /status  - siapa terakhir ngomong, siapa yang nggak aktif
   /jewer   - mention anggota yang nggak aktif (pemilik saja)
 
+Pabal Race di GIWA Sepolia (lihat pabal/), aktif kalau "pabal.enabled" di burner_policy.json:
+  /pabal                     - laporan hari ini
+  /pabal on|off              - jalan / berhenti
+  /pabal kuda <nama> <warna> - bikin kuda (ember, ivory, jade, ruby)
+  /pabal x <username>        - tautkan akun X
+  /pabal klaim follow|repost|like - klaim quest X yang SUDAH dikerjakan
+  /pabal post <url>          - verifikasi post X tentang Pabal
+  /pabal undangan            - klaim undangan race setelah 3 quest
+
 Pemantau airdrop (lihat monitor/):
   /pantau                    - daftar yang dipantau
   /pantau tg <channel>       - tambah channel Telegram publik
@@ -95,6 +104,16 @@ try:
 except Exception as e:  # policy/.env.burner belum ada atau library belum terinstal
     BURNER_STATUS = f"Burner tidak aktif: {e}"
     log.info(BURNER_STATUS)
+
+# ---------- Pabal (opsional, butuh burner EVM) ----------
+pabal_rider = None
+if burner is not None and burner.evm:
+    try:
+        from pabal.runner import PabalRider
+
+        pabal_rider = PabalRider(burner)
+    except Exception as e:
+        log.info("Pabal tidak aktif: %s", e)
 
 
 def run_custom_tool(name: str, args: dict, allow_burner: bool = True) -> tuple[str, dict | None]:
@@ -686,9 +705,71 @@ async def cekairdrop_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     await run_monitor_once(context.application, notify_empty_to=update.effective_chat.id)
 
 
+# ---------------------------------------------------------------- pabal
+async def notify_owners(app: Application, text: str) -> None:
+    for owner in ALLOWED_USER_IDS:
+        for chunk in split_message(text):
+            try:
+                await app.bot.send_message(chat_id=owner, text=chunk, disable_web_page_preview=True)
+            except Exception:
+                log.exception("Gagal kirim pesan ke %s", owner)
+
+
+async def pabal_loop(app: Application) -> None:
+    await asyncio.sleep(45)
+    while True:
+        wait = 300.0
+        try:
+            if pabal_rider is not None:
+                msgs, wait = await asyncio.to_thread(pabal_rider.tick)
+                for m in msgs:
+                    await notify_owners(app, m)
+        except Exception:
+            log.exception("Pabal error")
+        await asyncio.sleep(wait)
+
+
+async def pabal_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if not is_allowed(update):
+        return
+    if pabal_rider is None:
+        await update.message.reply_text(f"Pabal tidak aktif. Burner: {BURNER_STATUS}")
+        return
+    args = context.args
+    sub = args[0].lower() if args else ""
+    try:
+        if sub in ("on", "off"):
+            pabal_rider.set_off(sub == "off")
+            enabled = pabal_rider.cfg()["enabled"]
+            text = "▶️ Pabal jalan." if sub == "on" else "⏸ Pabal berhenti."
+            if sub == "on" and not enabled:
+                text += ' Tapi "pabal.enabled" di burner_policy.json masih false.'
+        elif sub == "kuda" and len(args) >= 3:
+            text = await asyncio.to_thread(pabal_rider.enter_horse, " ".join(args[1:-1]), args[-1])
+        elif sub == "x" and len(args) == 2:
+            text = await asyncio.to_thread(pabal_rider.link_x, args[1])
+        elif sub == "klaim" and len(args) == 2:
+            text = await asyncio.to_thread(pabal_rider.claim_x, args[1].lower())
+        elif sub == "post" and len(args) == 2:
+            text = await asyncio.to_thread(pabal_rider.submit_post, args[1])
+        elif sub == "undangan":
+            text = await asyncio.to_thread(pabal_rider.claim_invitation)
+        elif not sub:
+            text = pabal_rider.report_text()
+        else:
+            text = (
+                "Format: /pabal [on|off] | kuda <nama> <ember|ivory|jade|ruby> | x <username> | "
+                "klaim follow|repost|like | post <url> | undangan"
+            )
+    except Exception as e:  # PabalError, PolicyError, jaringan
+        text = f"Pabal: {e}"
+    await update.message.reply_text(text, disable_web_page_preview=True)
+
+
 async def post_init(app: Application) -> None:
     global groups
     app.create_task(autopilot_loop(app))
+    app.create_task(pabal_loop(app))
     app.create_task(watchdog_loop(app))
     app.create_task(monitor_loop(app))
     if GROUP_CHAT_IDS:
@@ -719,6 +800,7 @@ def main() -> None:
     app.add_handler(CommandHandler("lepas", lepas_cmd))
     app.add_handler(CommandHandler("kunci", kunci_cmd))
     app.add_handler(CommandHandler("cekairdrop", cekairdrop_cmd))
+    app.add_handler(CommandHandler("pabal", pabal_cmd))
     # Grup: semua pesan teks (termasuk dari bot lain) masuk inbox grup.
     app.add_handler(MessageHandler(filters.ChatType.GROUPS & filters.TEXT & ~filters.COMMAND, handle_group_message))
     # Chat pribadi dengan pemilik: perilaku lama (teks, file, foto).

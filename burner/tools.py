@@ -142,6 +142,13 @@ class Burner:
             }
         return out
 
+    def sign_in(self, message: str) -> str:
+        """Login SIWE untuk otomasi lokal (mis. pabal/). Sengaja TIDAK diberikan ke agent."""
+        if not self.evm:
+            raise PolicyError("Wallet EVM belum dibuat.")
+        self.guard.reload()  # ikut status pause dan daftar sign_in terbaru
+        return self.evm.sign_in(message)
+
     def run_tool(self, name: str, args: dict) -> tuple[str, dict | None]:
         """Jalankan tool. Return (teks hasil untuk agent, info transaksi atau None)."""
         try:

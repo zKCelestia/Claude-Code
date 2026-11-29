@@ -6,11 +6,15 @@ Semua transaksi WAJIB lewat `Guard.reserve()` sebelum ditandatangani dan
 - chain atau kontrak/program tidak ada di daftar izin,
 - biaya maksimum transaksi melebihi batas per transaksi,
 - total hari ini (UTC) akan melebihi batas harian.
+
+Tanda tangan pesan hanya untuk login Sign-In with Ethereum (EIP-4361) ke domain yang
+ada di `sign_in` di policy, lewat `Guard.check_sign_in()`. Pesan lain selalu ditolak.
 """
 
 import json
+import re
 import threading
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -145,6 +149,55 @@ class Guard:
         if to not in allowed:
             raise PolicyError(f"Penerima SOL {to} tidak ada di allowed_recipients.")
         return allowed[to]
+
+    # ---------- sign-in (EIP-4361) ----------
+    def check_sign_in(self, message: str, address: str, now: datetime | None = None) -> str:
+        """Izinkan tanda tangan hanya untuk pesan login SIWE yang ketat. Return domain-nya.
+
+        Ditolak bila: wallet di-pause, domain tidak ada di policy `sign_in`, alamat bukan
+        milik burner, URI/Chain ID tidak cocok, sudah atau terlalu lama kedaluwarsa, atau
+        ada Resources (izin tambahan ala ReCap).
+        """
+        if self.paused:
+            raise PolicyError("Burner wallet sedang di-pause (/stop). Login juga ditolak.")
+        allowed = self.policy.get("sign_in") or {}
+        lines = (message or "").split("\n")
+        head = re.fullmatch(r"([a-z0-9.-]+) wants you to sign in with your Ethereum account:", lines[0])
+        if not head or len(lines) < 2:
+            raise PolicyError("Pesan bukan login Sign-In with Ethereum. Tanda tangan pesan lain selalu ditolak.")
+        domain = head.group(1)
+        if domain not in allowed:
+            raise PolicyError(f"Domain {domain} tidak ada di sign_in di policy.")
+        if lines[1].strip().lower() != address.lower():
+            raise PolicyError("Alamat di pesan login bukan alamat burner.")
+        fields: dict[str, str] = {}
+        for line in lines[2:]:
+            m = re.fullmatch(r"([A-Za-z][A-Za-z ]*): (.*)", line)
+            if m:
+                fields[m.group(1)] = m.group(2).strip()
+            if line.strip() == "Resources:" or line.startswith("- "):
+                raise PolicyError("Pesan login meminta Resources (izin tambahan). Ditolak.")
+        uri = fields.get("URI", "")
+        if uri != f"https://{domain}" and not uri.startswith(f"https://{domain}/"):
+            raise PolicyError(f"URI {uri or '-'} tidak cocok dengan domain {domain}.")
+        if fields.get("Version") != "1":
+            raise PolicyError("Versi pesan login tidak dikenal.")
+        want_chain = str((allowed[domain] or {}).get("chain_id", ""))
+        if want_chain and fields.get("Chain ID") != want_chain:
+            raise PolicyError(f"Chain ID {fields.get('Chain ID') or '-'} bukan {want_chain}.")
+        if not fields.get("Nonce"):
+            raise PolicyError("Pesan login tanpa Nonce.")
+        now = now or datetime.now(timezone.utc)
+        try:
+            issued = datetime.fromisoformat(fields["Issued At"].replace("Z", "+00:00"))
+            expires = datetime.fromisoformat(fields["Expiration Time"].replace("Z", "+00:00"))
+        except (KeyError, ValueError) as e:
+            raise PolicyError("Pesan login tanpa Issued At / Expiration Time yang valid.") from e
+        if abs(issued - now) > timedelta(minutes=10):
+            raise PolicyError("Issued At pesan login terlalu jauh dari waktu sekarang.")
+        if not now < expires <= now + timedelta(hours=1):
+            raise PolicyError("Pesan login sudah kedaluwarsa atau berlaku terlalu lama.")
+        return domain
 
     # ---------- spend accounting ----------
     def reserve(self, chain_key: str, max_cost: Decimal) -> None:

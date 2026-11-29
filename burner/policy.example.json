@@ -20,6 +20,18 @@
       "max_per_day": "0.01",
       "max_gas_gwei": 5,
       "allowed_contracts": {}
+    },
+    "giwa_sepolia": {
+      "chain_id": 91342,
+      "rpc": "https://sepolia-rpc.giwa.io",
+      "native": "ETH",
+      "max_per_tx": "0.006",
+      "max_per_day": "0.01",
+      "max_gas_gwei": 1,
+      "allowed_contracts": {
+        "0x37cD68C3aa5CbB95918844F0Cc341d1905F4fCbd": "Pabal race: enter() & spur()",
+        "0x7258a75e135a7583489f2dc61ff26c7e0a8e7def": "Pabal gas tank (dari API pabal.ai, dicek 2026-11-29: EOA, cuma menerima)"
+      }
     }
   },
   "solana": {
@@ -36,9 +48,29 @@
     },
     "allowed_recipients": {}
   },
+  "sign_in": {
+    "pabal.ai": {
+      "chain_id": 91342
+    }
+  },
   "autopilot": {
     "enabled": false,
     "interval_hours": 6,
     "prompt": "Cek daftar garapan di bawah. Kerjakan yang bisa dikerjakan dengan burner wallet dalam batas policy, lalu laporkan singkat apa yang dilakukan dan sisa budget.\n\nDaftar garapan:\n- (isi tugasmu di sini, contoh: mint NFT gratis di kontrak X di Base setiap hari)"
+  },
+  "pabal": {
+    "_catatan": "Otomasi Pabal (lihat pabal/). Kalau situs mengganti alamat gas tank, guard menolak dan bot mengirim alamat barunya; cek di explorer sebelum menambahkannya ke allowed_contracts giwa_sepolia.",
+    "enabled": false,
+    "chain": "giwa_sepolia",
+    "races_per_day": 16,
+    "prime_races": 6,
+    "spurs_per_race": 30,
+    "active_hours_kst": [
+      8,
+      24
+    ],
+    "gas_eth_per_day": "0.005",
+    "report_hour_kst": 23,
+    "low_balance_eth": "0.002"
   }
 }

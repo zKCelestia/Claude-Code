@@ -9,6 +9,7 @@ uploaded_skills.json
 .env.burner
 burner_policy.json
 burner_ledger.json
+pabal_state.json
 
 # delphi: log submission akun (lokal)
 delphi/submissions.jsonl
