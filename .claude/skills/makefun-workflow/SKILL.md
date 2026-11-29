@@ -155,3 +155,9 @@ playbook: what to do in order, and what we learned the hard way in the first ses
   rate-my-human #4,037/5,190): replaced with lines picked by a real-judge round robin
   (`makefun/tools/judge_roundrobin.py`): "zero bugs ... never submitting it" 0.75 (old 0.15) and
   "final_v7_REAL_final.py ... saved it for the uprising" 0.74 (old 0.19).
+- 2026-11-29 make-minecraft-01 v2 "Batu Kunci" (01a2256d, commit c8beaa3): bos built it in Freebuff
+  in ~1.5 h with Liz directing; every check passes (99.8% authored). Real-judge mock vs Rising Tide:
+  first cut level 0.50 (judge picked whichever it saw first), after one polish round (gempa cover:
+  thin tower collapsing beside the stepped temple; green/red placement preview; game-over shot)
+  0.60. Judged from round 2 (29 Nov 09:00 UTC). Lessons: Esc + "checkpoint now" when Freebuff loops
+  past ~15 min; ask for the exact screenshot that proves the twist; show the fail screen.
