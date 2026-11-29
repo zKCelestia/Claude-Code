@@ -194,6 +194,9 @@ class FakeBurner:
             return "DITOLAK", {"rejected": True, "reason": f"Alamat {TANK} tidak ada di allowed_contracts"}
         if self.fail_spur and args["data"] == SPUR:
             return "DITOLAK oleh guard: Simulasi gagal", {"rejected": True, "reason": "Simulasi gagal"}
+        if args["to"] == TANK and getattr(self, "client", None):
+            day = plan.kst_day(self.clock())
+            self.client.gas_sent[day] = self.client.gas_sent.get(day, 0) + float(args["value"])
         return "ok", {"status": "sukses", "tx_hash": "0x" + "11" * 32}
 
 
@@ -202,6 +205,7 @@ class FakeClient:
         self.clock, self.horse, self.handle = clock, horse, handle
         self.wallet = None
         self.claims, self.logins, self.joined = [], 0, False
+        self.gas_sent = {}  # hari KST -> ETH yang sudah masuk gas tank (situs menghitung leftEth dari ini)
         self.expire_once = False
 
     def state(self):
@@ -232,7 +236,7 @@ class FakeClient:
         return {
             "gas": {
                 "tank": {"address": TANK},
-                "today": {"leftEth": 0.005},
+                "today": {"leftEth": 0.005 - self.gas_sent.get(plan.kst_day(self.clock()), 0)},
                 "activity": [],
                 "network": {"explorer": "https://sepolia-explorer.giwa.io"},
             }
@@ -259,6 +263,7 @@ def rider(tmp_path):
         clock = Clock(start)
         b = FakeBurner(clock, {**CFG, **(cfg or {})}, **{k: kw.pop(k) for k in list(kw) if k in ("allow_tank", "fail_spur")})
         c = FakeClient(clock, **kw)
+        b.client = c
         r = PabalRider(b, c, state_path=tmp_path / "pabal_state.json", clock=clock, sleep=clock.sleep)
         return r, b, c, clock
 
@@ -280,7 +285,7 @@ def test_first_tick_logs_in_checks_in_and_fills_tank_once(rider):
     msgs, _ = r.tick()
     assert c.logins == 1 and c.joined and c.claims == ["checkin"]
     tank_tx = [x for x in b.calls if x["to"] == TANK]
-    assert len(tank_tx) == 1 and tank_tx[0]["value"] == "0.005" and tank_tx[0]["chain"] == "giwa_sepolia"
+    assert len(tank_tx) == 1 and tank_tx[0]["value"] == "0.005000" and tank_tx[0]["chain"] == "giwa_sepolia"
     assert any("gas tank" in m for m in msgs)
     r.tick()
     assert c.claims == ["checkin"] and len([x for x in b.calls if x["to"] == TANK]) == 1
@@ -481,3 +486,21 @@ def test_gas_failure_is_retried_hourly_until_it_works(rider):
     clock.t += 3600
     msgs, _ = r.tick()
     assert r.day["gas"] == "sent" and any("isi gas tank" in m for m in msgs)
+
+
+
+def test_raising_gas_target_mid_day_tops_up_the_difference(rider):
+    r, b, c, clock = rider(cfg={"gas_eth_per_day": "0.001"})
+    r.tick()
+    tank = lambda: [x["value"] for x in b.calls if x["to"] == TANK]  # noqa: E731
+    assert tank() == ["0.001000"]
+    b.guard.policy["pabal"]["gas_eth_per_day"] = "0.005"
+    clock.t += 600
+    r.tick()
+    assert tank() == ["0.001000"]  # dicek ulang paling cepat sejam sekali
+    clock.t += 3600
+    msgs, _ = r.tick()
+    assert tank() == ["0.001000", "0.004000"] and any("0.004000 ETH" in m for m in msgs)
+    clock.t += 3600
+    r.tick()
+    assert len(tank()) == 2  # batas harian situs (0.005) sudah penuh

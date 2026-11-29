@@ -152,7 +152,10 @@ class PabalRider:
                     msgs += self._checkin()
                 gas_state = self.day["gas"]
                 # needs_x: X bisa ditautkan lewat situs kapan saja. retry: mis. saldo kurang, coba tiap jam.
-                if gas_state in (None, "needs_x") or (gas_state == "retry" and now - self.day.get("gas_at", 0) >= 3600):
+                # sent: dicek ulang tiap jam, kalau target gas_eth_per_day dinaikkan di tengah hari.
+                if gas_state in (None, "needs_x") or (
+                    gas_state in ("retry", "sent") and now - self.day.get("gas_at", 0) >= 3600
+                ):
                     self.day["gas_at"] = now
                     msgs += self._gas(cfg)
                 me = self._api(self.client.race_me)
@@ -211,16 +214,24 @@ class PabalRider:
             return self._notice_once(
                 "needs_x", "⛽ Pabal: gas tank cuma dihitung kalau X sudah ditautkan. Pakai /pabal x <username>."
             )
+        limits = (mq.get("limits") or {}).get("gas") or {}
+        day_eth = Decimal(str(limits.get("dayEth", "0.005")))
+        min_eth = Decimal(str(limits.get("minEth", "0.001")))
         counting = sum(Decimal(str(r.get("eth", 0))) for r in gas.get("activity") or [] if r.get("state") == "counting")
         left = Decimal(str((gas.get("today") or {}).get("leftEth", 0))) - counting
-        if left < amount:
-            self.day["gas"] = "full"
+        # Yang sudah terkirim hari ini dihitung dari situs, jadi menaikkan gas_eth_per_day di tengah hari
+        # langsung menambah kekurangannya (mis. 0.001 terkirim, target 0.005 -> kirim 0.004).
+        sent_today = max(Decimal(0), day_eth - left)
+        want = min(amount, day_eth) - sent_today
+        if want < min_eth:
+            self.day["gas"] = "sent" if sent_today > 0 else "full"
             return []
+        want = want.quantize(Decimal("0.000001"))
         tank = gas["tank"]["address"]
-        ok, text, tx = self._send(tank, str(amount), "0x", "pabal: isi gas tank harian")
+        ok, text, tx = self._send(tank, str(want), "0x", "pabal: isi gas tank harian")
         if ok:
             self.day["gas"] = "sent"
-            return [f"⛽ Pabal: isi gas tank {amount} ETH. tx {tx['tx_hash']}"]
+            return [f"⛽ Pabal: isi gas tank {want} ETH. tx {tx['tx_hash']}"]
         self.day["gas"] = "rejected"
         if tx and "allowed_contracts" in str(tx.get("reason", "")):
             explorer = (gas.get("network") or {}).get("explorer", "https://sepolia-explorer.giwa.io").rstrip("/")
