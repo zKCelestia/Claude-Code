@@ -1,0 +1,16 @@
+New official data released 30 Nov 2026, 09:30 Beijing time (01:30 UTC): NBS "2026年11月中国采购经理指数运行情况", Table 2 (seasonally adjusted). November 2026 manufacturing PMI price sub-indexes:
+- 出厂价格 (output/producer price) index: 46.3, down from 51.7 in October.
+- 主要原材料购进价格 (main raw materials purchase price) index: 49.5, down from 56.8 in October.
+Both are below 50, meaning more firms reported lower prices than in October. The output-price reading is the lowest in the 13-month table in the release. The previous low was 47.8 in Jul 2026, when NBS PPI fell -0.7% m/m.
+
+Why this points to NO on "China PPI Nov 2026 >= 6.0% y/y":
+- Threshold arithmetic. Oct 2026 PPI was +5.7% y/y (NBS). Nov 2025 PPI m/m was +0.1% (NBS). So Nov y/y ≈ (1.057 × (1 + Nov26 m/m) / 1.001) − 1. A published 6.0% (unrounded ≥ 5.95%) requires Nov 2026 m/m ≥ about +0.34%. Allowing for rounding of the Oct figure, the range is +0.29% to +0.38%.
+- Calibration. Over the 12 months Nov 2025–Oct 2026, NBS PPI m/m ≈ −10.98 + 0.224 × PMI output-price index (R² 0.85, residual SD 0.26 pp, n = 12). Inputs and residuals are in the attached CSV. A +0.34% m/m needs an output-price index of about 50.5. November's 46.3 implies m/m of about −0.6%, and Nov y/y of about 5.0%. That is roughly 4 residual SDs below the threshold.
+- Cross-check. The raw-material index fit (R² 0.72) gives the same answer: about −0.6% m/m.
+- In every month of the sample with an output-price index below 50 (Nov 25, Dec 25, Jun 26, Jul 26), PPI m/m was +0.2% or lower.
+
+Limitations:
+- 46.3 is below the sample range (47.8–55.4), so the linear fit is extrapolated.
+- PMI is a diffusion survey of manufacturers only, while PPI also covers mining and utilities.
+- The fit uses only 12 months.
+- Even so, a sub-50 reading has never come with m/m anywhere near +0.34% in the sample.
