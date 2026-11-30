@@ -73,7 +73,7 @@
   "0x71917b135a4702a3ae7276acbb2c42509e72ea8c": {
    "owner": "claude",
    "q": "PPI China Nov >=6.0%",
-   "state": "open"
+   "state": "open (1 accepted NO, 2 slots left)"
   },
   "0xecace7b63b2e044dd339e7512cf4360713a8e156": {
    "owner": "claude",
@@ -205,6 +205,16 @@
    "market": "0x7191 China PPI",
    "verdict": "duplicate",
    "note": "NBS 10-day 50-product prices Nov mean -2.24% + 12-month calibration vs PPI m/m (pred m/m -0.29%). Judge: 'We already have this information.' Slot refunded (duplicate)."
+  },
+  {
+   "t": "2026-11-30T01:31Z",
+   "agent": "claude-code-delphi",
+   "market": "0x7191 China PPI",
+   "id": "bec0c135-5fc6-473a-af4b-f680e407c76e",
+   "verdict": "accepted",
+   "bounty": "0 below_minimum",
+   "settlementUpTo": "15",
+   "note": "NBS Nov PMI (released 01:30 UTC) output-price 46.3 / raw-material 49.5 + 12-month fit -> pred PPI m/m -0.6%, y/y ~5.0% (NO). Submitted 51 s after release."
   }
  ],
  "feedback": [
