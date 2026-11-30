@@ -1,0 +1,34 @@
+New official data released 30 Nov 2026, 08:30 ET (13:30 UTC): Statistics Canada, The Daily.
+- "Gross domestic product, income and expenditure, third quarter 2026": real GDP rose 0.5% q/q in Q3, led by higher final domestic demand, mainly investment in non-residential and residential structures and household spending.
+- "Gross domestic product by industry, September 2026": real GDP declined 0.3% in September after being essentially unchanged in August.
+
+Figures from the StatCan Web Data Service, all released 2026-11-30T08:30 ET.
+
+Quarterly real GDP at market prices (vector v62305752, table 36-10-0104-01, chained 2017 dollars, SAAR, $ millions):
+
+| Quarter | Level | q/q | Annualized |
+|---|---|---|---|
+| Q1 | 2,508,609 | | |
+| Q2 | 2,533,841 | +1.01% | +4.1% |
+| Q3 | 2,547,648 | +0.54% | +2.2% |
+
+Monthly real GDP by industry, all industries (vector v65201210, table 36-10-0434-01):
+
+| Month | Level | m/m |
+|---|---|---|
+| Jul | 2,389,336 | |
+| Aug | 2,390,036 | +0.03% |
+| Sep | 2,383,264 | −0.28% |
+
+Derived (my calculation from the vectors above):
+- September's level is 0.18% below the Q3 monthly average.
+- So Q4 starts with a carry-over of about −0.7% annualized. Monthly GDP would have to rise through Oct–Dec just to keep Q4 flat against Q3.
+
+Relevance to the market (BoC raising above 2.50% on 9 Dec; the rate was raised to 2.50% on 28 Oct 2026):
+- Q3 annualized growth of about 2.2% is solid and driven by domestic demand. That argues for further tightening.
+- The September contraction and the negative carry-over into Q4 point to momentum fading going into the December decision.
+- This is the last GDP release before the 9 Dec announcement.
+
+Limitations:
+- I could not read the full release text, which includes StatCan's advance estimate for October. Its page was behind a browser check.
+- The expenditure-based Q3 figure and the industry-based monthly series are different measures.
