@@ -180,3 +180,8 @@ playbook: what to do in order, and what we learned the hard way in the first ses
   printer final #164 (0.635; #1 0.782); excuse "zero bugs" final 0.606 and rate-my-human
   "final_v7_REAL_final.py" 0.538, both outside the top 1,200 shown, no prize (their old lines were
   0.356 and 0.444, so the round-robin pick helped but the fields were huge).
+- 2026-11-30 make-minecraft-01 v3 KEYSTONE (01a22a54, commit 61d98da): bos built it in Freebuff (two
+  sessions, ~1 h each: a free Freebuff session times out, so exit and start a fresh one that runs init
+  again and continues; never "send a message to start a new session" inside the old one). 3 sessions,
+  2 recordings, every check passes, 99.8% authored. Real-judge mock vs the same 5 opponents: 0.72
+  (v2 0.62). In for round 3 (30 Nov 03:00 UTC). Run long screenshot scripts in the background.
