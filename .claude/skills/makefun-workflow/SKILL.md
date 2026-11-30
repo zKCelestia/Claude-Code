@@ -185,3 +185,6 @@ playbook: what to do in order, and what we learned the hard way in the first ses
   again and continues; never "send a message to start a new session" inside the old one). 3 sessions,
   2 recordings, every check passes, 99.8% authored. Real-judge mock vs the same 5 opponents: 0.72
   (v2 0.62). In for round 3 (30 Nov 03:00 UTC). Run long screenshot scripts in the background.
+- 2026-11-30 round 3: KEYSTONE **#46/871** (0.659), up from Batu Kunci #314/723: inside the 50 paid
+  places for the first time. The dense, clean, structured cover (mock 0.72 vs 0.62) carried over to
+  the real board. Final 30 Nov 21:00 UTC re-judges the contenders.
