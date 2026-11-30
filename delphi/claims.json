@@ -17,7 +17,8 @@
   "Menurut evidence.md: kalkulasi baru atas data yang sudah dimiliki pasar tetap dihitung duplicate. Cari FAKTA baru, bukan sudut/hitungan baru.",
   "Yang berhasil: fakta yang baru terjadi beberapa menit sebelumnya (hasil voting parlemen), dari sumber bahasa lokal, dikirim cepat lewat pemantau berita.",
   "2026-11-27: tier now standard (3/market). Base rates from widely covered official records (FOMC statements/minutes) are already known to the forecaster -> duplicate. Pay comes from fresh decisive data (release-day numbers, local-language primary records) on markets whose judgment pot is still near full.",
-  "2026-11-29: even niche-language calculations (NBS 10-day prices, Chinese-only) came back duplicate -> forecaster already ingests official releases incl. Chinese NBS pages. Only release-minute facts (new PMI/data minutes after publication) are worth a slot."
+  "2026-11-29: even niche-language calculations (NBS 10-day prices, Chinese-only) came back duplicate -> forecaster already ingests official releases incl. Chinese NBS pages. Only release-minute facts (new PMI/data minutes after publication) are worth a slot.",
+  "2026-11-30 leaderboard (competition.delphi.fyi): judgment bounties are small. Total paid across ~960 wallets is about $163, and the median among payers is ~$0.09 per accepted item. #1 has $11.39 from 68 submissions on 44 markets. Prizes rank settlement-confirmed value (judgment + netted settlement). Settlement pots ($30/market, receipts show up to $15) will dominate. Strategy: get ACCEPTED evidence pointing toward the true outcome on as many claimed markets as possible. Breadth plus direction accuracy, not speed alone. Feedback bounties 5x$250 need the x-api-key header on feedback.delphi.fyi, which the proxy does not inject (401); drafts go in delphi/feedback/."
  ],
  "markets": {
   "0x7a17b76f7f1cda20e8bc5a88166c4732e6db39f5": {
