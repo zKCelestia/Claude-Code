@@ -236,18 +236,23 @@ def refund_expired(me: str, state: dict, dry: bool) -> list[str]:
     return done
 
 
+# Channel yang sudah selesai normal (miner settle). "closed" = storage sudah dihapus setelah selesai.
+# Contoh nyata 2026-11-30: channel 0x819aa32b… berstatus Closed dan agent mendapat 0,85 voucher.
+OK_STATES = {"Settled", "Closed", "closed"}
+
+
 def mark(state: dict, cid: str, how: str) -> None:
     hit = False
     for s in state.get("sessions", []):
         if s.get("channel") == cid:
             s["resolved"] = how
-            s.setdefault("ok", how == "Settled")
+            s.setdefault("ok", how in OK_STATES)
             hit = True
     if not hit:
         # sesi terputus yang channel-nya belum tercatat: tandai entri tanpa hasil yang paling lama
         for s in state.get("sessions", []):
             if "ok" not in s:
-                s.update({"channel": cid, "resolved": how, "ok": how == "Settled"})
+                s.update({"channel": cid, "resolved": how, "ok": how in OK_STATES})
                 break
 
 

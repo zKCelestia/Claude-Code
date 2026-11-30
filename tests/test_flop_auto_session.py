@@ -88,3 +88,9 @@ def test_pending_blocks_and_mark_resolves(monkeypatch):
     st2 = {"sessions": [{"ts": t - 600, "escrow": "1", "channel": "0xdef"}]}
     a.mark(st2, "0xdef", "Settled")
     assert st2["sessions"][0]["ok"] is True
+
+
+def test_closed_channel_counts_as_success():
+    st = {"sessions": [{"ts": 1, "escrow": "0.85", "channel": "0x1"}]}
+    a.mark(st, "0x1", "Closed")
+    assert st["sessions"][0]["ok"] is True
