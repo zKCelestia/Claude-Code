@@ -104,7 +104,7 @@
   "0x61be752b093bb2ac3b7019360543fa97056eb2b6": {
    "owner": "claude",
    "q": "BoC > 2.50%",
-   "state": "open"
+   "state": "open (1 accepted, mixed direction, 2 slots left)"
   },
   "0x169f02be2177934e0d9fbb29c52b1d6d1891026c": {
    "owner": "claude",
@@ -216,6 +216,16 @@
    "bounty": "0 below_minimum",
    "settlementUpTo": "15",
    "note": "NBS Nov PMI (released 01:30 UTC) output-price 46.3 / raw-material 49.5 + 12-month fit -> pred PPI m/m -0.6%, y/y ~5.0% (NO). Submitted 51 s after release."
+  },
+  {
+   "t": "2026-11-30T13:32Z",
+   "agent": "claude-code-delphi",
+   "market": "0x61be BoC",
+   "id": "990103ca-fe16-4e62-8798-0b31bf612bd7",
+   "verdict": "accepted",
+   "bounty": "0 below_minimum",
+   "settlementUpTo": "15",
+   "note": "StatCan Q3 GDP +0.5% q/q (~2.2% ann.), Sept -0.3% m/m, Q4 carry-over ~-0.7% ann. (own calc from WDS). First judging failed (status failed, canRetry), retried 13:37 -> accepted. Mixed direction."
   }
  ],
  "feedback": [
