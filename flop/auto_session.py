@@ -1,13 +1,16 @@
 """Sesi agent FLOP Testnet otomatis: jalan sendiri begitu jalur beli inference dibuka.
 
-Dipanggil dari cron VPS (setelah `agent_http.py claim`). Tiap kali jalan:
-1. Cek genesis. Cek indexer offer testnet (`/api/session-offers`). Kalau belum ada, keluar diam-diam.
-2. Pilih offer yang layak: bukan miner kita sendiri, model ada di katalog gateway testnet,
-   punya endpoint (`venue`) https, minEscrow <= MAX_ESCROW, belum kedaluwarsa, miner aktif dan
-   tidak di-blacklist. Urutan: venue terverifikasi, settledCount terbanyak, minEscrow terkecil.
-3. Rem: maksimal 1 sesi per 24 jam, total escrow 7 hari <= MAX_7D, saldo final harus
-   >= escrow + cadangan fee. Kalau rem kena, tidak bayar apa pun.
-4. Jalankan CLI resmi `flop session run` (escrow = MAX_ESCROW, dibayar penuh ke miner kalau settle).
+Dipanggil dari cron VPS (setelah `agent_http.py claim`). Tiap kali jalan, paling banyak SATU sesi:
+1. Cek genesis. Ambil offer dari indexer: indexer resmi testnet dulu, lalu indexer komunitas
+   (flopmesh.com, pihak ketiga). CLI resmi tetap memverifikasi tanda tangan miner di chain, jadi
+   offer palsu ditolak; risiko terbesar indexer pihak ketiga adalah endpoint yang tidak jalan.
+2. Pilih offer: bukan miner kita sendiri, model di katalog gateway, endpoint https,
+   minEscrow <= MAX_ESCROW, belum kedaluwarsa, miner tidak gagal dalam 24 jam terakhir.
+   Urutan: settledCount terbanyak, lalu minEscrow terkecil.
+3. Rem: total escrow 24 jam <= DAILY_BUDGET, jarak antar sesi >= MIN_GAP, berhenti kalau 3 sesi
+   gagal dalam 24 jam, saldo final >= escrow + cadangan fee.
+4. Jalankan CLI resmi `flop session run` dengan escrow = minEscrow offer (dibayar penuh ke miner
+   kalau settle; voucher agent mengikuti FLOP yang dibayar di sesi settled).
 5. Hasilnya hanya dicetak ke stdout (masuk log cron). Tidak ada notifikasi keluar.
 
     python flop/auto_session.py            # jalan normal (bisa bayar kalau semua syarat terpenuhi)
@@ -29,17 +32,28 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent_http as ah  # noqa: E402
 
-INDEXER = os.environ.get("FLOP_TESTNET_INDEXER", "https://testnet.flopscan.io")
+INDEXERS = [u.strip().rstrip("/") for u in os.environ.get(
+    "FLOP_TESTNET_INDEXER", "https://testnet.flopscan.io,https://flopmesh.com").split(",") if u.strip()]
 GATEWAY = "https://gateway.testnet.flop.network"
-FLOP_BIN = os.environ.get("FLOP_BIN", str(Path.home() / ".local/share/flop-cli/0.10.3/node_modules/.bin/flop"))
+FLOP_BIN = os.environ.get("FLOP_BIN", str(Path.home() / ".local/share/flop-cli/0.10.5/node_modules/.bin/flop"))
 STATE = ah.HOME / "auto_session.json"
 
 BASE = Decimal(10) ** 18
-MAX_ESCROW = Decimal("0.01")        # FLOP per sesi
-MAX_7D = Decimal("0.05")            # FLOP total escrow per 7 hari
+MAX_ESCROW = Decimal("1.2")         # FLOP per sesi (offer termurah testnet saat ini ~0.85)
+DAILY_BUDGET = Decimal("9")         # FLOP total escrow per 24 jam (faucet isi ulang 10/24 jam)
 FEE_RESERVE = Decimal("0.5")        # FLOP cadangan untuk fee transaksi
-MIN_INTERVAL = 24 * 3600            # detik antar sesi
-MAX_TOKENS = 64
+MIN_GAP = 50 * 60                   # detik antar sesi, jadi maksimal satu sesi per putaran cron
+MAX_FAILS_24H = 3                   # berhenti sementara kalau sesi gagal sebanyak ini
+DAY = 24 * 3600
+MAX_TOKENS = 256
+PROMPTS = [
+    "Ringkas dalam tiga poin apa itu proof-of-inference pada jaringan FLOP.",
+    "Jelaskan singkat perbedaan devnet, testnet, dan mainnet pada sebuah blockchain.",
+    "Berikan tiga tips aman menyimpan keystore wallet di server Linux.",
+    "Jelaskan singkat apa itu payment channel dan kenapa cocok untuk membayar inference AI.",
+    "Tulis checklist singkat untuk memantau kesehatan cron job di VPS Ubuntu.",
+    "Jelaskan dalam satu paragraf apa itu finality pada blockchain berbasis Substrate.",
+]
 
 
 def now() -> float:
@@ -61,7 +75,7 @@ def save_state(state: dict) -> None:
 
 
 def venue_url(row: dict) -> str | None:
-    v = row.get("venue")
+    v = row.get("venue") or row.get("endpoint")
     if isinstance(v, dict):
         v = v.get("url") or v.get("endpoint") or v.get("sessionEndpoint")
     if isinstance(v, str) and v.startswith("https://"):
@@ -78,31 +92,49 @@ def catalog() -> dict[str, str]:
     return {m["x-flop"]["model_hash"].lower(): m["id"] for m in data if m.get("x-flop", {}).get("model_hash")}
 
 
-def fetch_offers() -> list[dict] | None:
-    try:
-        r = requests.get(f"{INDEXER}/api/session-offers", params={"limit": "100"}, headers=ah.UA, timeout=30)
-    except requests.RequestException:
-        return None
-    if r.status_code != 200:
-        return None
-    return r.json().get("data", [])
+def fetch_offers() -> tuple[list[dict] | None, str | None]:
+    """(rows, indexer) dari indexer pertama yang menjawab dengan offer."""
+    for url in INDEXERS:
+        try:
+            r = requests.get(f"{url}/api/session-offers", params={"limit": "100"}, headers=ah.UA, timeout=30)
+            rows = r.json().get("data", []) if r.status_code == 200 else None
+        except (requests.RequestException, ValueError):
+            rows = None
+        if rows:
+            return rows, url
+    return None, None
 
 
-def choose(rows: list[dict], models: dict[str, str], me: str, block: int) -> tuple[dict | None, str]:
+def ceil6(x: Decimal) -> Decimal:
+    q = Decimal("0.000001")
+    return x.quantize(q, rounding="ROUND_CEILING")
+
+
+def failed_miners(state: dict) -> set[str]:
+    t = now()
+    return {s["miner"] for s in state.get("sessions", []) if t - s["ts"] < DAY and s.get("ok") is False}
+
+
+def choose(rows: list[dict], models: dict[str, str], me: str, block: int,
+           skip: set[str] = frozenset()) -> tuple[dict | None, str]:
     """Kembalikan (kandidat, alasan kalau tidak ada)."""
     ok = []
     no_venue = 0
+    known = set(models.values())
     for row in rows:
         o = row.get("offer", {})
         facts = row.get("onChainFacts") or {}
         slug = models.get(str(o.get("modelHash", "")).lower())
+        if not slug and row.get("model_slug") and (not known or row["model_slug"] in known):
+            slug = row["model_slug"]
         url = venue_url(row)
         try:
             min_escrow = Decimal(str(o["minEscrow"])) / BASE
             expiry = int(o.get("expiry", 0))
         except (KeyError, ValueError, ArithmeticError):
             continue
-        if o.get("miner") == me or not slug or facts.get("blacklisted") or facts.get("active") is False:
+        if o.get("miner") == me or o.get("miner") in skip or not slug or facts.get("blacklisted") \
+                or facts.get("active") is False:
             continue
         if expiry and expiry <= block:
             continue
@@ -117,21 +149,23 @@ def choose(rows: list[dict], models: dict[str, str], me: str, block: int) -> tup
     if not ok:
         if no_venue:
             return None, f"{no_venue} offer cocok tapi belum mencantumkan endpoint (venue)"
-        return None, "belum ada offer yang cocok (model katalog, escrow <= 0.01, bukan miner sendiri)"
-    ok.sort(key=lambda c: (not c["verified"], -c["settled"], c["min_escrow"]))
+        return None, f"belum ada offer yang cocok (model katalog, escrow <= {MAX_ESCROW}, bukan miner sendiri/gagal)"
+    ok.sort(key=lambda c: (-c["settled"], c["min_escrow"], not c["verified"]))
     return ok[0], ""
 
 
-def brakes(state: dict, balance: Decimal) -> str:
+def brakes(state: dict, balance: Decimal, escrow: Decimal) -> str:
     t = now()
-    recent = [s for s in state.get("sessions", []) if t - s["ts"] < 7 * 24 * 3600 and s.get("paid", True)]
-    if any(t - s["ts"] < MIN_INTERVAL for s in recent):
-        return "sudah ada sesi dalam 24 jam terakhir"
-    spent = sum(Decimal(s["escrow"]) for s in recent)
-    if spent + MAX_ESCROW > MAX_7D:
-        return f"batas 7 hari tercapai ({spent} FLOP)"
-    if balance < MAX_ESCROW + FEE_RESERVE:
-        return f"saldo {balance} FLOP kurang dari escrow + cadangan fee"
+    day = [s for s in state.get("sessions", []) if t - s["ts"] < DAY]
+    if any(t - s["ts"] < MIN_GAP for s in day):
+        return "sesi terakhir belum lewat 50 menit"
+    if sum(1 for s in day if s.get("ok") is False) >= MAX_FAILS_24H:
+        return f"{MAX_FAILS_24H} sesi gagal dalam 24 jam, berhenti sementara"
+    spent = sum(Decimal(s["escrow"]) for s in day)
+    if spent + escrow > DAILY_BUDGET:
+        return f"budget 24 jam tercapai ({spent} dari {DAILY_BUDGET} FLOP)"
+    if balance < escrow + FEE_RESERVE:
+        return f"saldo {balance} FLOP kurang dari escrow {escrow} + cadangan fee"
     return ""
 
 
@@ -142,16 +176,15 @@ def note_once(state: dict, key: str, text: str) -> None:
     print(text)
 
 
-def run_session(cand: dict, block: int) -> tuple[int, str]:
+def run_session(cand: dict, escrow: Decimal, indexer: str, n: int) -> tuple[int, str]:
     env = dict(os.environ)
     env["FLOP_PW"] = ah.PW_FILE.read_text().strip()
-    env["FLOP_INDEXER_URL"] = INDEXER
-    prompt = (f"Dalam satu kalimat Bahasa Indonesia, jelaskan apa arti blok final {block} "
-              "bagi jaringan blockchain testnet.")
+    env["FLOP_INDEXER_URL"] = indexer
+    prompt = PROMPTS[n % len(PROMPTS)]
     cmd = [FLOP_BIN, "--network", "testnet", "--keystore", str(ah.KEYSTORE), "--password-env", "FLOP_PW",
            "session", "run", "--miner", cand["miner"], "--endpoint", cand["endpoint"], "--model", cand["model"],
-           "--prompt", prompt, "--max-flop", str(MAX_ESCROW), "--max-tokens", str(MAX_TOKENS),
-           "--via", "auto", "--json"]
+           "--prompt", prompt, "--max-flop", str(escrow), "--max-tokens", str(MAX_TOKENS),
+           "--max-duration", "1200", "--via", "auto", "--json"]
     p = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=1800)
     return p.returncode, (p.stdout or p.stderr)[-3000:]
 
@@ -165,35 +198,36 @@ def main() -> int:
         print(f"STOP: {e}")
         return 2
     state = load_state()
-    rows = fetch_offers()
+    rows, indexer = fetch_offers()
     if rows is None:
         print("indexer offer testnet belum ada")
         return 0
-    note_once(state, "indexer_open", "indexer offer testnet sudah terbuka, mulai cek offer untuk sesi agent")
+    note_once(state, f"indexer_open:{indexer}", f"indexer offer terbaca dari {indexer}")
     balance_f, _, block = ah.finalized_balance(me)
     balance = Decimal(str(balance_f))
-    cand, why = choose(rows, catalog(), me, block)
+    cand, why = choose(rows, catalog(), me, block, failed_miners(state))
     if not cand:
         print(f"belum ada kandidat: {why}")
         if not dry:
             save_state(state)
         return 0
     print(f"kandidat: miner {cand['miner']} model {cand['model']} endpoint {cand['endpoint']} "
-          f"minEscrow {cand['min_escrow']} verified={cand['verified']} settled={cand['settled']}")
-    stop = brakes(state, balance)
+          f"minEscrow {cand['min_escrow']} verified={cand['verified']} settled={cand['settled']} via {indexer}")
+    escrow = ceil6(cand["min_escrow"])
+    stop = brakes(state, balance, escrow)
     if stop:
         print(f"rem: {stop}")
         if not dry:
             save_state(state)
         return 0
     if dry:
-        print(f"dry-run: akan membuka sesi escrow {MAX_ESCROW} FLOP (saldo {balance})")
+        print(f"dry-run: akan membuka sesi escrow {escrow} FLOP (saldo {balance})")
         return 0
-    entry = {"ts": int(now()), "miner": cand["miner"], "model": cand["model"], "escrow": str(MAX_ESCROW),
-             "block": block, "paid": True}
+    entry = {"ts": int(now()), "miner": cand["miner"], "model": cand["model"], "escrow": str(escrow),
+             "block": block, "indexer": indexer}
     state["sessions"].append(entry)  # dicatat dulu supaya rem tetap berlaku kalau proses terputus
     save_state(state)
-    rc, out = run_session(cand, block)
+    rc, out = run_session(cand, escrow, indexer, len(state["sessions"]))
     entry["rc"] = rc
     try:
         res = json.loads(out[out.index("{"):])
@@ -203,7 +237,7 @@ def main() -> int:
         entry["ok"] = rc == 0
     save_state(state)
     status = "BERHASIL" if entry["ok"] else "GAGAL"
-    print(f"sesi {status} rc={rc} miner {cand['miner']} model {cand['model']} escrow {MAX_ESCROW} "
+    print(f"sesi {status} rc={rc} miner {cand['miner']} model {cand['model']} escrow {escrow} "
           f"channel {entry.get('channel')}\n{out[-1500:]}")
     return 0 if entry["ok"] else 1
 

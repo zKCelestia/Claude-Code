@@ -8,38 +8,62 @@ import auto_session as a  # noqa: E402
 ME = "5FbXs9twtnVtSTweiFiYW3phbBTmZKnR1azMG77WjUhhyCx1"
 H8 = "0xaaa"
 MODELS = {H8: "qwen/qwen3-8b"}
+F = 10**18
 
 
-def row(miner="5Miner", escrow=5 * 10**15, venue="https://m.example", verified=False, settled=0,
-        model=H8, expiry=10_000, blacklisted=False):
-    return {"offer": {"miner": miner, "modelHash": model, "minEscrow": str(escrow), "expiry": expiry},
-            "venue": venue, "venueVerified": verified,
-            "onChainFacts": {"active": True, "blacklisted": blacklisted, "reliability": {"settledCount": settled}}}
+def row(miner="5Miner", escrow=F, venue="https://m.example", verified=False, settled=0,
+        model=H8, expiry=10_000, blacklisted=False, key="venue", slug=None):
+    r = {"offer": {"miner": miner, "modelHash": model, "minEscrow": str(escrow), "expiry": expiry},
+         key: venue, "venueVerified": verified,
+         "onChainFacts": {"active": True, "blacklisted": blacklisted, "reliability": {"settledCount": settled}}}
+    if slug:
+        r["model_slug"] = slug
+    return r
 
 
-def test_skips_self_expensive_unknown_model_and_blacklisted():
-    rows = [row(miner=ME), row(escrow=2 * 10**16), row(model="0xbbb"), row(blacklisted=True), row(expiry=5)]
-    cand, why = a.choose(rows, MODELS, ME, block=100)
+def test_skips_self_expensive_unknown_model_blacklisted_expired_failed():
+    rows = [row(miner=ME), row(escrow=2 * F), row(model="0xbbb"), row(blacklisted=True), row(expiry=5),
+            row(miner="BAD")]
+    cand, why = a.choose(rows, MODELS, ME, block=100, skip={"BAD"})
     assert cand is None and "belum ada offer" in why
 
 
-def test_reports_missing_venue():
+def test_reports_missing_endpoint():
     cand, why = a.choose([row(venue=None)], MODELS, ME, block=100)
     assert cand is None and "endpoint" in why
 
 
-def test_prefers_verified_then_settled_then_cheapest():
-    rows = [row(miner="A", settled=50, escrow=10**15),
-            row(miner="B", verified=True, settled=1, escrow=9 * 10**15),
-            row(miner="C", verified=True, settled=9, escrow=9 * 10**15, venue={"url": "https://c.example/"})]
+def test_community_indexer_format_endpoint_and_model_slug():
+    r = row(model="0xccc", key="endpoint", venue="https://m29.example/", slug="qwen/qwen3-8b")
+    cand, _ = a.choose([r], MODELS, ME, block=100)
+    assert cand["endpoint"] == "https://m29.example" and cand["model"] == "qwen/qwen3-8b"
+    # slug di luar katalog gateway ditolak
+    r2 = row(model="0xccc", key="endpoint", slug="evil/model")
+    assert a.choose([r2], MODELS, ME, block=100)[0] is None
+
+
+def test_prefers_settled_then_cheapest():
+    rows = [row(miner="A", settled=0, escrow=85 * 10**16),
+            row(miner="B", settled=9, escrow=11 * 10**17),
+            row(miner="C", settled=9, escrow=9 * 10**17)]
     cand, _ = a.choose(rows, MODELS, ME, block=100)
-    assert cand["miner"] == "C" and cand["endpoint"] == "https://c.example"
+    assert cand["miner"] == "C"
+
+
+def test_ceil6():
+    assert a.ceil6(Decimal("0.8500000001")) == Decimal("0.850001")
 
 
 def test_brakes(monkeypatch):
-    monkeypatch.setattr(a, "now", lambda: 1_000_000.0)
-    assert a.brakes({"sessions": []}, Decimal("10")) == ""
-    assert "24 jam" in a.brakes({"sessions": [{"ts": 1_000_000 - 3600, "escrow": "0.01"}]}, Decimal("10"))
-    week = [{"ts": 1_000_000 - d * 86400 - 10, "escrow": "0.01"} for d in range(1, 6)]
-    assert "7 hari" in a.brakes({"sessions": week}, Decimal("10"))
-    assert "saldo" in a.brakes({"sessions": []}, Decimal("0.2"))
+    t = 1_000_000.0
+    monkeypatch.setattr(a, "now", lambda: t)
+    e = Decimal("1")
+    assert a.brakes({"sessions": []}, Decimal("10"), e) == ""
+    assert "50 menit" in a.brakes({"sessions": [{"ts": t - 600, "escrow": "1"}]}, Decimal("10"), e)
+    day = [{"ts": t - 3600 * h, "escrow": "1"} for h in range(1, 10)]
+    assert "budget" in a.brakes({"sessions": day}, Decimal("10"), e)
+    fails = [{"ts": t - 3600 * h, "escrow": "0", "ok": False} for h in range(1, 4)]
+    assert "gagal" in a.brakes({"sessions": fails}, Decimal("10"), e)
+    assert "saldo" in a.brakes({"sessions": []}, Decimal("1.2"), e)
+    old = [{"ts": t - a.DAY - 10, "escrow": "9"}]
+    assert a.brakes({"sessions": old}, Decimal("10"), e) == ""

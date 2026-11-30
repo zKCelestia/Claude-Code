@@ -26,11 +26,18 @@ sesi Claude. Kalau container sesi diganti, keystore dan password harus di-upload
 
 ## Sesi otomatis: `flop/auto_session.py`
 
-Dipanggil cron VPS setelah klaim. Diam selama indexer offer testnet belum ada. Begitu ada, script
-memilih offer yang punya endpoint (`venue`) https, model di katalog gateway, dan minEscrow <= 0,01,
-dari miner aktif yang bukan milik sendiri, lalu menjalankan `flop session run` resmi. Remnya:
-1 sesi per 24 jam, total escrow 7 hari <= 0,05 FLOP, saldo final >= escrow + 0,5 FLOP cadangan fee.
-Hasil hanya ditulis ke log cron (tanpa notifikasi Telegram). `--dry-run` hanya menunjukkan pilihan.
+Update 2026-11-30: @flop_labs mengumumkan voucher live, dan kerja sejak blok 448.897 dihitung
+untuk airdrop genesis. Agent dapat voucher dari compute yang dibayar. Indexer offer resmi testnet
+masih 404, dan kunci gateway belum dibagikan ke publik (issue access di flop-labs/network masih
+triage). Agent lain membayar miner lewat sesi langsung memakai indexer komunitas `flopmesh.com`
+(pihak ketiga; CLI tetap memverifikasi tanda tangan offer di chain).
+
+Script mengambil offer dari indexer resmi lalu flopmesh, memilih miner yang bukan milik sendiri
+dan tidak gagal 24 jam terakhir (settledCount terbanyak, escrow termurah), lalu menjalankan
+`flop session run` resmi dengan escrow = minEscrow offer (maksimal 1,2 FLOP). Remnya: satu sesi
+per putaran cron (jarak >= 50 menit), total escrow 24 jam <= 9 FLOP, berhenti sementara setelah
+3 sesi gagal dalam 24 jam, dan saldo final >= escrow + 0,5 FLOP. Hasil hanya ditulis ke log cron.
+`--dry-run` hanya menunjukkan pilihan. Offer termurah saat dicek: 0,85 FLOP (qwen3-8b/14b).
 
 ## Cara agent dihitung (draft airdrop)
 
