@@ -90,7 +90,11 @@ def test_pending_blocks_and_mark_resolves(monkeypatch):
     assert st2["sessions"][0]["ok"] is True
 
 
-def test_closed_channel_counts_as_success():
-    st = {"sessions": [{"ts": 1, "escrow": "0.85", "channel": "0x1"}]}
-    a.mark(st, "0x1", "Closed")
-    assert st["sessions"][0]["ok"] is True
+def test_closed_needs_payment_status():
+    st = {"sessions": [{"ts": 1, "escrow": "0.85", "channel": "0x1"},
+                       {"ts": 2, "escrow": "0.85", "channel": "0x2"},
+                       {"ts": 3, "escrow": "0.85", "channel": "0x3"}]}
+    a.mark(st, "0x1", "PAID")
+    a.mark(st, "0x2", "REFUNDED")
+    a.mark(st, "0x3", "Closed")
+    assert [x["ok"] for x in st["sessions"]] == [True, False, False]

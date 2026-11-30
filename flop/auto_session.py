@@ -56,7 +56,7 @@ FEE_RESERVE = Decimal("0.5")        # FLOP cadangan untuk fee transaksi
 MIN_GAP = 50 * 60                   # detik antar sesi, jadi maksimal satu sesi per putaran cron
 MAX_FAILS_24H = 3                   # berhenti sementara kalau sesi gagal sebanyak ini
 DAY = 24 * 3600
-MAX_TOKENS = 256
+MAX_TOKENS = 512
 PROMPTS = [
     "Ringkas dalam tiga poin apa itu proof-of-inference pada jaringan FLOP.",
     "Jelaskan singkat perbedaan devnet, testnet, dan mainnet pada sebuah blockchain.",
@@ -212,10 +212,10 @@ def refund_expired(me: str, state: dict, dry: bool) -> list[str]:
     for cid in sorted(ids):
         ch = s.query("ComputeChannel", "Channels", [cid]).value
         if not ch:
-            mark(state, cid, "closed")
+            mark(state, cid, payment_status(cid) or "closed")
             continue
         if ch.get("agent") != me or ch.get("state") != "Open":
-            mark(state, cid, str(ch.get("state")))
+            mark(state, cid, payment_status(cid) or str(ch.get("state")))
             continue
         deadline = int(ch["opened_at"]) + int(ch["sla"]["max_duration"]) + REFUND_MARGIN
         if head < deadline:
@@ -236,9 +236,18 @@ def refund_expired(me: str, state: dict, dry: bool) -> list[str]:
     return done
 
 
-# Channel yang sudah selesai normal (miner settle). "closed" = storage sudah dihapus setelah selesai.
-# Contoh nyata 2026-11-30: channel 0x819aa32b… berstatus Closed dan agent mendapat 0,85 voucher.
-OK_STATES = {"Settled", "Closed", "closed"}
+# "Closed" bisa berarti settled (miner dibayar) ATAU di-refund lewat timeout, jadi hasilnya
+# ditentukan dari paymentStatus di explorer (PAID = sukses, REFUNDED = gagal).
+OK_STATES = {"Settled", "PAID"}
+
+
+def payment_status(cid: str) -> str | None:
+    try:
+        r = requests.get(f"{EXPLORER}/api/compute-channels/{cid}", headers=ah.UA, timeout=30).json()
+        r = r.get("data", r) if isinstance(r, dict) else {}
+        return r.get("paymentStatus")
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def mark(state: dict, cid: str, how: str) -> None:
