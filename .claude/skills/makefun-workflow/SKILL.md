@@ -194,3 +194,10 @@ playbook: what to do in order, and what we learned the hard way in the first ses
   head to head because of a visible HUD bug (Tier 10/7) and a flat checkerboard ground: always test a
   new version against our own current entry before submitting. 5 Freebuff sessions, 3 recordings,
   every check passes. Final 1 Dec 04:00 WIB.
+- 2026-11-30 token-radar-01 Dawnwatch v3 built (src-token-radar, commit after cc9d2fe), NOT submitted:
+  account quota for this bounty is closed ("account reputation"). v3 adds a launch-odds logistic
+  (age, TVL, 7d growth; Brier 0.177 vs 0.219 base, both held-out tests), implied = value if it
+  launches (TVL only: growth/age/category failed the two-test rule and are shown as "tested, not
+  kept") x odds, integrity strip, KPI strip, plan-size/drop-share re-costing. Image-only mock: v3 vs
+  current Dawnwatch 0.65, vs bos's picked final 0.75. Image-only mocks overrate us vs the leaders
+  (current Dawnwatch also "beats" #1 in images, real 0.944 vs 0.967): the real judge reads the source.
