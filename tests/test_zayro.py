@@ -401,3 +401,23 @@ def test_leftover_from_timeout_survives_next_trade(chain, monkeypatch):
     lines = chain.autorun()
     assert "#135158" in lines[0] and zo._state()["open_ids"] == ["135158"]
     assert "pending_since" not in zo._state()  # sudah dicatat per id, tidak bergantung pending lagi
+
+
+def test_staked_mission_tried_when_zayro_is_staked(z, monkeypatch):
+    z.register_session(nonce=0)
+    z.http.missions = [{"id": "staked", "claim": "staked", "ready": False, "done": False}]
+    monkeypatch.setattr(z, "staked_zayro", lambda: 0.0)
+    assert z.claim_auto_missions() == []
+    monkeypatch.setattr(z, "staked_zayro", lambda: 50837.0)
+    assert [m for m, _ in z.claim_auto_missions()] == ["staked"]
+
+
+def test_swap_respects_guard_per_tx_limit(chain, monkeypatch):
+    monkeypatch.setattr(chain.z, "health", lambda: {"swap": {"open": True, "to": zo.SWAP_TO, "rate": "10000", "minWei": "1000000000000000"}})
+    monkeypatch.setattr(chain.z, "_get", lambda route, tries=4: {"left": str(10_000 * 10**6)})
+    monkeypatch.setattr(chain, "eth_balance", lambda: Decimal("0.9357"))
+    sent = {}
+    monkeypatch.setattr(chain.wallet, "send", lambda c, to, value, reason: sent.update(value=value) or {"status": "sukses", "tx_hash": "0xab"})
+    monkeypatch.setattr(chain.z, "_post", lambda route, body, tries=4: {"ok": True, "amount": "1090000000"})
+    chain.swap_available()
+    assert Decimal(sent["value"]) == Decimal("0.109")  # max_per_tx 0.11 dikurangi buffer gas

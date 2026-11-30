@@ -24,7 +24,7 @@ from web3 import Web3
 from burner.evm import EvmWallet
 from burner.policy import Guard, PolicyError
 
-from .client import CHAIN_ID, ROOT, RPC, Zayro, ZayroError
+from .client import CHAIN_ID, ROOT, RPC, STAKING, Zayro, ZayroError
 
 POLICY_PATH = ROOT / "zayro_policy.json"
 LEDGER_PATH = ROOT / "zayro_ledger.json"
@@ -59,7 +59,6 @@ GAS_RESERVE_ETH = Decimal("0.002")
 CLOSE_ATTEMPTS = 4  # x (4 percobaan internal _post) saat relayer sibuk
 
 TOKEN = "0xb075A37c43FBfD45239166E3AFBf752A9A533355"  # ZAYRO
-STAKING = "0x0ebc5Da986cE4Af4Bbdc754DBcC990B8105601eE"
 ERC20_ABI = [{"name": "balanceOf", "type": "function", "stateMutability": "view",
               "inputs": [{"name": "account", "type": "address"}], "outputs": [{"name": "", "type": "uint256"}]}]
 STAKING_ABI = [{"name": "staked", "type": "function", "stateMutability": "view",
@@ -177,7 +176,10 @@ class ZayroChain:
         left = Decimal(str(self.z._get(f"/swap/{self.z.address}").get("left", "0"))) / Decimal(10**USDC_DEC)
         if rate <= 0 or left <= 0:
             return []
-        eth = min(self.eth_balance() - GAS_RESERVE_ETH, left / rate)
+        # Jangan melebihi batas Guard (per transaksi & sisa harian); sisanya di-swap di putaran berikutnya.
+        per_tx, _, _ = self.guard.limits(f"evm:{CHAIN}")
+        room = min(per_tx, self.guard.remaining_today(f"evm:{CHAIN}")) - Decimal("0.001")  # 0.001 untuk gas
+        eth = min(self.eth_balance() - GAS_RESERVE_ETH, left / rate, room)
         eth = eth.quantize(Decimal("0.000001"), rounding="ROUND_DOWN")
         if eth * Decimal(10**18) < Decimal(str(sw.get("minWei", "1000000000000000"))):
             return []

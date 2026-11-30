@@ -28,6 +28,10 @@ ZERO = "0x0000000000000000000000000000000000000000"
 SESSION_DAYS = 29  # sama dengan web zayro
 RENEW_BEFORE = 2 * 86400  # perpanjang session key kalau sisa < 2 hari
 
+STAKING = "0x0ebc5Da986cE4Af4Bbdc754DBcC990B8105601eE"
+STAKED_ABI = [{"name": "staked", "type": "function", "stateMutability": "view",
+               "inputs": [{"name": "", "type": "address"}], "outputs": [{"name": "", "type": "uint256"}]}]
+
 # Misi yang bisa diklaim tanpa X/review manual.
 AUTO_CLAIMS = {"checkin", "staked", "referred", "name", "trade", "invite"}
 
@@ -311,6 +315,17 @@ class Zayro:
         for m in self.missions():
             if m.get("done") or m.get("x") or m.get("claim") not in AUTO_CLAIMS:
                 continue
-            if m.get("ready") or m.get("claim") == "checkin":
+            # Check-in selalu dicoba. "staked" sering tidak ditandai ready oleh zayro walau
+            # ada ZAYRO di staking (di web tombolnya selalu aktif), jadi dicoba kalau ada stake.
+            if m.get("ready") or m.get("claim") == "checkin" or (m.get("claim") == "staked" and self.staked_zayro() > 0):
                 done.append((m["id"], self.claim_mission(m["id"])))
         return done
+
+    def staked_zayro(self) -> float:
+        """ZAYRO milik wallet ini yang sedang di-stake (dibaca dari kontrak staking). 0 kalau RPC gagal."""
+        try:
+            w3 = Web3(Web3.HTTPProvider(self.rpc, request_kwargs={"timeout": 30}))
+            c = w3.eth.contract(address=Web3.to_checksum_address(STAKING), abi=STAKED_ABI)
+            return c.functions.staked(self.address).call() / 1e18
+        except Exception:
+            return 0.0
