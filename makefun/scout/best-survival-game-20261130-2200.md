@@ -1,6 +1,6 @@
 # Make the best survival game (`best-survival-game-20261130-2200`), $100
 
-Opens **30 Nov 22:00 UTC (1 Dec 05:00 WIB)**, closes **1 Dec 22:00 UTC (2 Dec 05:00 WIB)**. No entry fee
+Opens **30 Nov 22:00 UTC (1 Dec 05:00 WIB)**, closes **1 Dec 22:00 UTC (2 Dec 05:00 WIB)**. No entry fee.
 Open the builder session only AFTER it opens.
 
 Open a NEW Claude Code session yourself (repo zKCelestia/Claude-Code, branch
