@@ -67,3 +67,24 @@ def test_brakes(monkeypatch):
     assert "saldo" in a.brakes({"sessions": []}, Decimal("1.2"), e)
     old = [{"ts": t - a.DAY - 10, "escrow": "9"}]
     assert a.brakes({"sessions": old}, Decimal("10"), e) == ""
+
+
+def test_rejects_unknown_args(monkeypatch, capsys):
+    called = []
+    monkeypatch.setattr(a.ah, "check_network", lambda: called.append(1))
+    for argv in (["x", "--help"], ["x", "--dry-run", "--help"], ["x", "run"]):
+        monkeypatch.setattr(a.sys, "argv", argv)
+        assert a.main() == 2
+    assert not called and "ditolak" in capsys.readouterr().out
+
+
+def test_pending_blocks_and_mark_resolves(monkeypatch):
+    t = 1_000_000.0
+    monkeypatch.setattr(a, "now", lambda: t)
+    st = {"sessions": [{"ts": t - 600, "escrow": "0.85", "miner": "M"}]}
+    assert a.pending(st)
+    a.mark(st, "0xabc", "refunded")
+    assert not a.pending(st) and st["sessions"][0]["channel"] == "0xabc" and st["sessions"][0]["ok"] is False
+    st2 = {"sessions": [{"ts": t - 600, "escrow": "1", "channel": "0xdef"}]}
+    a.mark(st2, "0xdef", "Settled")
+    assert st2["sessions"][0]["ok"] is True

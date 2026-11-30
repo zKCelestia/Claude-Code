@@ -13,8 +13,15 @@ Dipanggil dari cron VPS (setelah `agent_http.py claim`). Tiap kali jalan, paling
    kalau settle; voucher agent mengikuti FLOP yang dibayar di sesi settled).
 5. Hasilnya hanya dicetak ke stdout (masuk log cron). Tidak ada notifikasi keluar.
 
-    python flop/auto_session.py            # jalan normal (bisa bayar kalau semua syarat terpenuhi)
-    python flop/auto_session.py --dry-run  # tunjukkan pilihan tanpa bayar
+    python flop/auto_session.py                   # jalan normal (bisa bayar kalau semua syarat terpenuhi)
+    python flop/auto_session.py --dry-run         # tunjukkan pilihan tanpa bayar
+    python flop/auto_session.py --refund-expired  # hanya refund channel kita yang sudah lewat masa berlaku
+Argumen lain apa pun ditolak tanpa melakukan apa-apa.
+
+Sebelum membuka sesi baru, script selalu mencoba me-refund channel kita yang masih Open dan sudah
+lewat `opened_at + max_duration` (panggilan permissionless `ComputeChannel.timeout`, lewat
+WebSocket RPC). Sesi yang hasilnya belum jelas (proses terputus) memblokir sesi baru sampai
+channel-nya selesai atau di-refund.
 
 Password dibaca dari file dan hanya dioper lewat env ke proses CLI. Tidak pernah dicetak.
 """
@@ -35,6 +42,10 @@ import agent_http as ah  # noqa: E402
 INDEXERS = [u.strip().rstrip("/") for u in os.environ.get(
     "FLOP_TESTNET_INDEXER", "https://testnet.flopscan.io,https://flopmesh.com").split(",") if u.strip()]
 GATEWAY = "https://gateway.testnet.flop.network"
+EXPLORER = "https://testnet.flopscan.io"
+WS_RPC = os.environ.get("FLOP_WS_RPC", "wss://testnet.flop.network")
+REFUND_MARGIN = 10                  # blok setelah tenggat sebelum timeout dikirim
+PENDING_WINDOW = 6 * 3600           # sesi tanpa hasil jelas di jendela ini memblokir sesi baru
 FLOP_BIN = os.environ.get("FLOP_BIN", str(Path.home() / ".local/share/flop-cli/0.10.5/node_modules/.bin/flop"))
 STATE = ah.HOME / "auto_session.json"
 
@@ -169,6 +180,77 @@ def brakes(state: dict, balance: Decimal, escrow: Decimal) -> str:
     return ""
 
 
+def pending(state: dict) -> list[dict]:
+    """Sesi yang dicatat tapi hasilnya belum jelas (proses terputus / channel belum selesai)."""
+    t = now()
+    return [s for s in state.get("sessions", []) if t - s["ts"] < PENDING_WINDOW and "ok" not in s]
+
+
+def my_open_channels(me: str, state: dict) -> set[str]:
+    ids = {s["channel"] for s in state.get("sessions", []) if s.get("channel") and s.get("resolved") is None}
+    try:
+        rows = requests.get(f"{EXPLORER}/api/compute-channels", params={"limit": "100"},
+                            headers=ah.UA, timeout=30).json().get("data", [])
+        ids |= {r["channelId"] for r in rows if r.get("agent") == me and r.get("status") == "open"}
+    except Exception:  # noqa: BLE001 - explorer kadang error; pakai catatan lokal saja
+        pass
+    return ids
+
+
+def refund_expired(me: str, state: dict, dry: bool) -> list[str]:
+    """Kirim ComputeChannel.timeout untuk channel kita yang Open dan sudah lewat tenggat."""
+    ids = my_open_channels(me, state)
+    if not ids:
+        return []
+    from substrateinterface import SubstrateInterface
+    s = SubstrateInterface(url=WS_RPC, ss58_format=42)
+    if s.get_block_hash(0) != ah.GENESIS:
+        raise ah.Stop("genesis WebSocket RPC beda")
+    head = s.get_block_number(s.get_chain_finalised_head())
+    done = []
+    kp = None
+    for cid in sorted(ids):
+        ch = s.query("ComputeChannel", "Channels", [cid]).value
+        if not ch:
+            mark(state, cid, "closed")
+            continue
+        if ch.get("agent") != me or ch.get("state") != "Open":
+            mark(state, cid, str(ch.get("state")))
+            continue
+        deadline = int(ch["opened_at"]) + int(ch["sla"]["max_duration"]) + REFUND_MARGIN
+        if head < deadline:
+            print(f"channel {cid[:12]}… masih berlaku sampai blok ~{deadline} (final sekarang {head})")
+            continue
+        if dry:
+            print(f"dry-run: akan refund channel {cid[:12]}… escrow {int(ch['escrow']) / 10**18} FLOP")
+            continue
+        kp = kp or ah.keypair()
+        call = s.compose_call("ComputeChannel", "timeout", {"channel_id": cid})
+        rec = s.submit_extrinsic(s.create_signed_extrinsic(call=call, keypair=kp), wait_for_finalization=True)
+        ok = bool(rec.is_success)
+        print(f"refund channel {cid[:12]}… {'BERHASIL' if ok else 'GAGAL'} tx {rec.extrinsic_hash}"
+              + ("" if ok else f" error {rec.error_message}"))
+        if ok:
+            mark(state, cid, "refunded")
+            done.append(cid)
+    return done
+
+
+def mark(state: dict, cid: str, how: str) -> None:
+    hit = False
+    for s in state.get("sessions", []):
+        if s.get("channel") == cid:
+            s["resolved"] = how
+            s.setdefault("ok", how == "Settled")
+            hit = True
+    if not hit:
+        # sesi terputus yang channel-nya belum tercatat: tandai entri tanpa hasil yang paling lama
+        for s in state.get("sessions", []):
+            if "ok" not in s:
+                s.update({"channel": cid, "resolved": how, "ok": how == "Settled"})
+                break
+
+
 def note_once(state: dict, key: str, text: str) -> None:
     if state.setdefault("notified", {}).get(key):
         return
@@ -189,8 +271,15 @@ def run_session(cand: dict, escrow: Decimal, indexer: str, n: int) -> tuple[int,
     return p.returncode, (p.stdout or p.stderr)[-3000:]
 
 
+USAGE = "pakai: auto_session.py [--dry-run | --refund-expired]"
+
+
 def main() -> int:
-    dry = "--dry-run" in sys.argv
+    args = sys.argv[1:]
+    if args not in ([], ["--dry-run"], ["--refund-expired"]):
+        print(f"argumen ditolak, tidak ada yang dijalankan. {USAGE}")
+        return 2
+    dry = args == ["--dry-run"]
     try:
         ah.check_network()
         me = ah.address()
@@ -198,6 +287,20 @@ def main() -> int:
         print(f"STOP: {e}")
         return 2
     state = load_state()
+    try:
+        refund_expired(me, state, dry)
+    except ah.Stop as e:
+        print(f"STOP: {e}")
+        return 2
+    except Exception as e:  # noqa: BLE001 - refund gagal tidak boleh menghentikan laporan
+        print(f"refund dilewati: {e}")
+    if not dry:
+        save_state(state)
+    if args == ["--refund-expired"]:
+        return 0
+    if pending(state):
+        print("ada sesi sebelumnya yang hasilnya belum jelas; tunggu channel-nya selesai atau di-refund")
+        return 0
     rows, indexer = fetch_offers()
     if rows is None:
         print("indexer offer testnet belum ada")
