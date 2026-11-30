@@ -50,7 +50,7 @@ FLOP_BIN = os.environ.get("FLOP_BIN", str(Path.home() / ".local/share/flop-cli/0
 STATE = ah.HOME / "auto_session.json"
 
 BASE = Decimal(10) ** 18
-MAX_ESCROW = Decimal("1.2")         # FLOP per sesi (offer termurah testnet saat ini ~0.85)
+MAX_ESCROW = Decimal("3")           # FLOP per sesi (offer flopmesh 30 Nov: 0.85 lalu naik ke 3.0)
 DAILY_BUDGET = Decimal("9")         # FLOP total escrow per 24 jam (faucet isi ulang 10/24 jam)
 FEE_RESERVE = Decimal("0.5")        # FLOP cadangan untuk fee transaksi
 MIN_GAP = 50 * 60                   # detik antar sesi, jadi maksimal satu sesi per putaran cron

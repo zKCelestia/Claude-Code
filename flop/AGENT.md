@@ -34,7 +34,7 @@ triage). Agent lain membayar miner lewat sesi langsung memakai indexer komunitas
 
 Script mengambil offer dari indexer resmi lalu flopmesh, memilih miner yang bukan milik sendiri
 dan tidak gagal 24 jam terakhir (settledCount terbanyak, escrow termurah), lalu menjalankan
-`flop session run` resmi dengan escrow = minEscrow offer (maksimal 1,2 FLOP). Remnya: satu sesi
+`flop session run` resmi dengan escrow = minEscrow offer (maksimal 3 FLOP; dinaikkan dari 1,2 atas persetujuan bos 30 Nov). Remnya: satu sesi
 per putaran cron (jarak >= 50 menit), total escrow 24 jam <= 9 FLOP, berhenti sementara setelah
 3 sesi gagal dalam 24 jam, dan saldo final >= escrow + 0,5 FLOP. Hasil hanya ditulis ke log cron.
 `--dry-run` hanya menunjukkan pilihan. Offer termurah saat dicek: 0,85 FLOP (qwen3-8b/14b).
