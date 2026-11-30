@@ -188,3 +188,9 @@ playbook: what to do in order, and what we learned the hard way in the first ses
 - 2026-11-30 round 3: KEYSTONE **#46/871** (0.659), up from Batu Kunci #314/723: inside the 50 paid
   places for the first time. The dense, clean, structured cover (mock 0.72 vs 0.62) carried over to
   the real board. Final 30 Nov 21:00 UTC re-judges the contenders.
+- 2026-11-30 KEYSTONE v4 (01a22b00, commit 718fde1): golden-hour limestone island, close cover,
+  FEATS 12 + modes, tier HUD clamp, varied terrain, both callouts. Real-judge mock: v4 vs the #46
+  version 0.69 (20 calls); vs round-3 #41-45 mean 0.63 (the #46 version 0.435). A first cut lost 0.44
+  head to head because of a visible HUD bug (Tier 10/7) and a flat checkerboard ground: always test a
+  new version against our own current entry before submitting. 5 Freebuff sessions, 3 recordings,
+  every check passes. Final 1 Dec 04:00 WIB.
