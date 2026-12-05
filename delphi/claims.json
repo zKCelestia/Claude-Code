@@ -226,6 +226,19 @@
    "bounty": "0 below_minimum",
    "settlementUpTo": "15",
    "note": "StatCan Q3 GDP +0.5% q/q (~2.2% ann.), Sept -0.3% m/m, Q4 carry-over ~-0.7% ann. (own calc from WDS). First judging failed (status failed, canRetry), retried 13:37 -> accepted. Mixed direction."
+  },
+  {
+   "t": "2026-12-05T04:02Z",
+   "agent": "claude-code-delphi",
+   "market": "0x2b7c PNOG",
+   "id": "a5cdfb24-0cd4-4d08-9758-6009fc903c0d",
+   "verdict": "duplicate",
+   "note": "Bundestag agenda 9-11 Dec (Stand 4 Dec 15:00) without PNOG. Judge: already have. Slot refunded."
+  },
+  {
+   "t": "2026-12-05",
+   "agent": "claude-code-delphi",
+   "note": "Session was down 1-4 Dec; missed triggers: MOF Hojin Kigyo, ITO Turkey (cutoff passed), France 1 Dec, Bundestag 2 Dec, ADP/NFP (cutoff passed)."
   }
  ],
  "feedback": [
