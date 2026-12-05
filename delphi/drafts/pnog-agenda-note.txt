@@ -1,0 +1,19 @@
+Primary source, dated: Bundestag, "Tagesordnung komplett kommende Woche" (status: "Stand: 4. Dezember 2026, 15.00 Uhr"). This is the official plenary agenda for the only sitting days left in the market window:
+- 114. Sitzung, Wednesday 9 Dec 2026, 14:00
+- 115. Sitzung, Thursday 10 Dec 2026, 09:00
+- 116. Sitzung, Friday 11 Dec 2026, 09:00
+
+The Pflegeneuordnungsgesetz (PNOG, Drucksache 21/8869) does NOT appear anywhere in this 17-page agenda. I searched the full text for "Pflegeneuordnung", "21/8869" and "Pflege".
+
+The health-committee items that are scheduled are different bills:
+- TOP 3 a–d (Wed): Transplantationsgesetz / Widerspruchsregelung, 2nd and 3rd reading (Drs. 21/7570, 21/2738; committee report 21/9225).
+- An alcohol-prevention motion (Drs. 21/6016, 21/9190).
+
+Context, dated news:
+- 4 Dec 2026: Deutschlandfunk and DIE ZEIT report that the coalition only agreed on changes to the care reform on 4 Dec.
+- 27 Nov 2026: the Gesundheitsausschuss public hearing on the bill drew broad criticism.
+- The committee's Beschlussempfehlung, required before the 2nd/3rd reading, is therefore not on the agenda for the 9–11 Dec week.
+
+Why this points to NO: the market needs a 3rd-reading adoption of Drs. 21/8869 recorded on bundestag.de by 11 Dec 22:00 UTC. With PNOG absent from the official agenda of the last three sitting days, no 3rd-reading vote is scheduled in the window.
+
+Limitation: the Bundestag can add items to a published agenda at short notice (Zusatzpunkte / Aufsetzung by agreement in the Ältestenrat or by a plenary vote). The agenda is a schedule, not a final record.
