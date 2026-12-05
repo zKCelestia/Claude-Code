@@ -98,3 +98,10 @@ def test_closed_needs_payment_status():
     a.mark(st, "0x2", "REFUNDED")
     a.mark(st, "0x3", "Closed")
     assert [x["ok"] for x in st["sessions"]] == [True, False, False]
+
+
+def test_skips_offers_we_cannot_afford():
+    rows = [row(miner="RICH", settled=50, escrow=3 * F), row(miner="CHEAP", settled=0, escrow=5 * 10**16)]
+    cand, _ = a.choose(rows, MODELS, ME, block=100, afford=Decimal("1.47"))
+    assert cand["miner"] == "CHEAP"
+    assert a.choose(rows, MODELS, ME, block=100, afford=Decimal("0.01"))[0] is None

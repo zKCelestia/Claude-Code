@@ -127,7 +127,8 @@ def failed_miners(state: dict) -> set[str]:
 
 
 def choose(rows: list[dict], models: dict[str, str], me: str, block: int,
-           skip: set[str] = frozenset()) -> tuple[dict | None, str]:
+           skip: set[str] = frozenset(), afford: Decimal | None = None) -> tuple[dict | None, str]:
+    """afford: escrow maksimal yang kebayar sekarang (saldo - cadangan fee); offer di atasnya dibuang."""
     """Kembalikan (kandidat, alasan kalau tidak ada)."""
     ok = []
     no_venue = 0
@@ -149,7 +150,7 @@ def choose(rows: list[dict], models: dict[str, str], me: str, block: int,
             continue
         if expiry and expiry <= block:
             continue
-        if min_escrow > MAX_ESCROW:
+        if min_escrow > MAX_ESCROW or (afford is not None and min_escrow > afford):
             continue
         if not url:
             no_venue += 1
@@ -160,7 +161,8 @@ def choose(rows: list[dict], models: dict[str, str], me: str, block: int,
     if not ok:
         if no_venue:
             return None, f"{no_venue} offer cocok tapi belum mencantumkan endpoint (venue)"
-        return None, f"belum ada offer yang cocok (model katalog, escrow <= {MAX_ESCROW}, bukan miner sendiri/gagal)"
+        return None, ("belum ada offer yang cocok (model katalog, escrow <= batas dan kebayar dari saldo, "
+                      "bukan miner sendiri/gagal)")
     ok.sort(key=lambda c: (-c["settled"], c["min_escrow"], not c["verified"]))
     return ok[0], ""
 
@@ -322,7 +324,8 @@ def main() -> int:
     note_once(state, f"indexer_open:{indexer}", f"indexer offer terbaca dari {indexer}")
     balance_f, _, block = ah.finalized_balance(me)
     balance = Decimal(str(balance_f))
-    cand, why = choose(rows, catalog(), me, block, failed_miners(state))
+    afford = min(MAX_ESCROW, balance - FEE_RESERVE)
+    cand, why = choose(rows, catalog(), me, block, failed_miners(state), afford)
     if not cand:
         print(f"belum ada kandidat: {why}")
         if not dry:
