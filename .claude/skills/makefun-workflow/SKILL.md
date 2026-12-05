@@ -201,3 +201,15 @@ playbook: what to do in order, and what we learned the hard way in the first ses
   kept") x odds, integrity strip, KPI strip, plan-size/drop-share re-costing. Image-only mock: v3 vs
   current Dawnwatch 0.65, vs bos's picked final 0.75. Image-only mocks overrate us vs the leaders
   (current Dawnwatch also "beats" #1 in images, real 0.944 vs 0.967): the real judge reads the source.
+- 2026-12-05 make-minecraft-01 FINAL: KEYSTONE v4 (01a22b00) **#18** (0.752, 25W-13D-11L in 49
+  matches; 95% rank range 2-29), $17 paid to the account wallet on 30 Nov 23:42 UTC with no claim
+  step. First prize. #1 SPANWRIGHT (nothing floats, voxel canyon), #2 TILTROCK. The v4 polish
+  (dense clean cover, tested against our own #46 entry first) moved it from round-3 #46 into the top 20.
+- 2026-12-05 token-radar-01: quota still closed (can_submit false, "account reputation"); not in the
+  top 200 (#1 0.967). Dawnwatch v3 stays ready, unsubmitted. Rubik 29 Nov: no entry of ours was ranked
+  (the VPS build never got submitted); lesson: submit a safe baseline first, every time.
+- 2026-12-05 scout: prompts written for best-space-exploration-game-20261204-1200 ($175, 50 paid,
+  closes 7 Dec 12:00), word game ($100, 10 paid, closes 6 Dec 20:00), Undervisited Radar ($500, 15
+  paid, closes 6 Dec 20:00; record-based, VPS; ties broken by compressed size) and Rubik 6 Dec ($150,
+  opens 6 Dec 00:00). Record-based bounties ("takes no transcript upload") need `makefun record`
+  started before the agent session: build those on the VPS, not in a cloud session.
