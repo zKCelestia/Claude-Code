@@ -22,7 +22,7 @@ def row(miner="5Miner", escrow=F, venue="https://m.example", verified=False, set
 
 
 def test_skips_self_expensive_unknown_model_blacklisted_expired_failed():
-    rows = [row(miner=ME), row(escrow=2 * F), row(model="0xbbb"), row(blacklisted=True), row(expiry=5),
+    rows = [row(miner=ME), row(escrow=4 * F), row(model="0xbbb"), row(blacklisted=True), row(expiry=5),
             row(miner="BAD")]
     cand, why = a.choose(rows, MODELS, ME, block=100, skip={"BAD"})
     assert cand is None and "belum ada offer" in why
