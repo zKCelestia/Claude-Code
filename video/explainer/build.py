@@ -166,6 +166,17 @@ def build(spec_path: Path) -> Path:
                 items_html.append(f'<div id="{iid}" class="it step">{arrow}<div class="sb"><span class="se">{html.escape(it.get("emoji", ""))}</span><span>{mk(it["text"])}</span></div></div>')
             elif kind == "stat":
                 items_html.append(f'<div id="{iid}" class="it stat"><div class="sv">{mk(it["value"])}</div><div class="sl">{mk(it["label"])}</div></div>')
+            elif kind == "person":
+                q = f'<div class="pq">“{mk(it["quote"])}”</div>' if it.get("quote") else ""
+                items_html.append(
+                    f'<div id="{iid}" class="it person"><div class="pf"><img src="{html.escape(it["photo"])}" alt="" />'
+                    f'<div class="pc">{html.escape(it.get("credit", ""))}</div></div>'
+                    f'<div class="pi"><div class="pn">{mk(it["name"])}</div><div class="pr">{mk(it.get("role", ""))}</div>{q}</div></div>')
+            elif kind == "search":
+                items_html.append(
+                    f'<div id="{iid}" class="it search"><div class="sq"><span>🔍</span>{html.escape(it["query"])}</div>'
+                    f'<div class="sr"><div class="s1">{mk(it.get("from", "1 Dolar AS sama dengan"))}</div><div class="s2">{mk(it["result"])}</div>'
+                    f'<div class="s3">{mk(it.get("note", ""))}</div></div></div>')
             elif kind == "big":
                 items_html.append(f'<div id="{iid}" class="it big">{mk(it["text"])}</div>')
             elif kind == "emoji":
@@ -195,6 +206,9 @@ def build(spec_path: Path) -> Path:
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,scale:2.4,rotation:-6}},{{opacity:1,scale:1,rotation:0,duration:0.26,ease:"power4.in"}},{at:.3f});')
                 js.append(f'tl.fromTo("#root",{{y:-10}},{{y:0,duration:0.3,ease:"elastic.out(1.2,0.3)"}},{at + 0.26:.3f});')
                 sfx("stamp", at + 0.22, 0.3)
+            elif kind == "person":
+                js.append(f'tl.fromTo("#{iid}",{{opacity:0,x:-80,rotation:-3}},{{opacity:1,x:0,rotation:0,duration:0.4,ease:"back.out(1.8)"}},{at:.3f});')
+                sfx("whoosh", at, 0.5)
             elif kind == "stat":
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,scale:0.6,y:30}},{{opacity:1,scale:1,y:0,duration:0.35,ease:"back.out(2.2)"}},{at:.3f});')
                 sfx("pop", at, 0.15)
@@ -242,7 +256,8 @@ def build(spec_path: Path) -> Path:
             if p.get("shake"):
                 js.append(f'tl.fromTo("#breath",{{x:-14}},{{x:0,duration:0.35,ease:"elastic.out(1.2,0.25)"}},{pt:.3f});')
         # zoom + meja
-        for z in ch.get("zoom", []):
+        # zoom (meja naik) cuma cocok di layout classic: di split/hero karakter lebih kecil dan ketutup meja
+        for z in (ch.get("zoom", []) if layout == "classic" else []):
             za = cue.at(z["at"])
             zb = za + float(z.get("hold", 2.5))
             js.append(f'tl.to("#charwrap",{{scale:1.32,duration:0.25,ease:"power3.out"}},{za:.3f});')
@@ -379,6 +394,19 @@ TEMPLATE = """<!doctype html>
       .emo {{ font-size: 120px; line-height: 1.1; text-align: center; margin: 6px 0; }}
       .chk {{ display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 44px; line-height: 1.15; margin: 12px 0; }}
       .chk b {{ flex: none; width: 76px; height: 76px; border-radius: 50%; background: #2bb673; color: #fff; border: 4px solid #151515; display: flex; align-items: center; justify-content: center; font-family: "Archivo Black", sans-serif; font-size: 40px; }}
+      .person {{ display: flex; gap: 26px; align-items: flex-start; margin: 8px 0 14px; padding: 18px; background: #f3f4f8; border: 4px solid #151515; border-radius: 20px; box-shadow: 6px 6px 0 #151515; }}
+      .person .pf {{ flex: 0 0 230px; }}
+      .person img {{ display: block; width: 230px; height: 280px; object-fit: cover; object-position: 50% 18%; border: 4px solid #151515; border-radius: 14px; background: #ddd; }}
+      .person .pc {{ font-family: "Space Mono", monospace; font-size: 15px; line-height: 1.2; color: #666; margin-top: 6px; }}
+      .person .pn {{ font-family: "Archivo Black", sans-serif; font-size: 46px; line-height: 1.02; }}
+      .person .pr {{ font-family: "Space Mono", monospace; font-weight: 700; font-size: 23px; color: #555; margin-top: 8px; text-transform: uppercase; }}
+      .person .pq {{ font-family: "Poppins", sans-serif; font-weight: 700; font-style: italic; font-size: 32px; line-height: 1.25; margin-top: 14px; }}
+      .search {{ margin: 8px 0 14px; }}
+      .search .sq {{ display: flex; gap: 14px; align-items: center; background: #fff; border: 4px solid #151515; border-radius: 60px; padding: 14px 28px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 34px; }}
+      .search .sr {{ margin-top: 14px; background: #fff; border: 4px solid #151515; border-radius: 20px; padding: 20px 28px; box-shadow: 6px 6px 0 #151515; }}
+      .search .s1 {{ font-family: "Poppins", sans-serif; font-size: 30px; color: #555; }}
+      .search .s2 {{ font-family: "Archivo Black", sans-serif; font-size: 88px; line-height: 1.05; }}
+      .search .s3 {{ font-family: "Space Mono", monospace; font-size: 22px; color: #777; margin-top: 6px; }}
       .dm {{ background: #eef1f6; border: 4px solid #151515; border-radius: 26px 26px 26px 6px; padding: 22px 28px; font-size: 36px; line-height: 1.3; margin: 6px 0 10px; }}
       .dm .who {{ display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }}
       .dm .who i {{ width: 54px; height: 54px; border-radius: 50%; background: #9aa3b2; }}

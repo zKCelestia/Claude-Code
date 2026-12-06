@@ -1,0 +1,641 @@
+{
+  "audio": "assets/narasi.mp3",
+  "audio_duration": 147.91,
+  "words": "data/whisper.json",
+  "handle": "@arsyacassano",
+  "poses": {
+    "hp": "assets/pose/hp.png",
+    "nangis": "assets/pose/nangis.png",
+    "facepalm": "assets/pose/facepalm.png",
+    "smug": "assets/pose/smug.png",
+    "ngamuk": "assets/pose/ngamuk.png",
+    "lirik": "assets/pose/lirik.png",
+    "dadah2": "assets/pose/dadah2.png",
+    "ngeledek": "assets/pose/ngeledek.png",
+    "serius": "assets/pose/serius.png",
+    "mikir": "assets/pose/mikir.png",
+    "what": "assets/pose/what.png",
+    "nunjuk": "assets/pose/nunjuk.png",
+    "hitung": "assets/pose/hitung.png"
+  },
+  "music": [
+    {
+      "src": "assets/music_lofi.mp3",
+      "start": 0,
+      "stop": "Dan ini bukan pertama",
+      "stop_offset": -0.55,
+      "duration": 75,
+      "volume": 0.15,
+      "fade_in": 0.2,
+      "fade_out": 0.05
+    },
+    {
+      "src": "assets/music.mp3",
+      "start": "Dan ini bukan pertama",
+      "offset": -0.25,
+      "duration": 96,
+      "volume": 0.12,
+      "fade_in": 0.3,
+      "fade_out": 2.0
+    }
+  ],
+  "sfx": [
+    {
+      "kind": "scratch",
+      "at": "Dan ini bukan pertama",
+      "offset": -0.6,
+      "dur": 1.0
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Salah lagi",
+      "label": "Hook",
+      "layout": "hero",
+      "bg": "#151a2e",
+      "desk": "#e5484d",
+      "wipe": "#e5484d",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.05) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.05) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(900px 760px at 50% 28%, #3a2440 0%, #151a2e 72%)",
+      "narration": "Google, perusahaan paling pinter sedunia, salah ngetik kurs dolar. Lagi.",
+      "card": [
+        {
+          "type": "slam",
+          "text": "Google salah",
+          "size": 120,
+          "at": "Salah ngetik"
+        },
+        {
+          "type": "slam",
+          "text": "[y]kurs dolar[/y]",
+          "size": 130,
+          "at": "kurs dolar."
+        },
+        {
+          "type": "slam",
+          "text": "[r]LAGI.[/r]",
+          "size": 220,
+          "at": "Lagi."
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "smug"
+        },
+        {
+          "at": "Lagi.",
+          "pose": "facepalm",
+          "shake": true
+        }
+      ]
+    },
+    {
+      "title": "Rp18.800?!",
+      "label": "4 Des 2026",
+      "bg": "#c4ddf4",
+      "desk": "#3a78c2",
+      "narration": "Jumat pagi, 4 Desember, Google nampilin 1 dolar sama dengan 18.800 rupiah. Netizen langsung panik, screenshot disebar ke mana-mana.",
+      "card": [
+        {
+          "type": "search",
+          "query": "kurs dolar hari ini",
+          "result": "Rp18.800",
+          "note": "4 Des 2026 · tampilan mesin pencari (ilustrasi)",
+          "at": "nampilin 1"
+        },
+        {
+          "type": "badge",
+          "text": "Netizen panik 😱",
+          "color": "#e5484d",
+          "at": "langsung panik,"
+        },
+        {
+          "type": "stamp",
+          "text": "Screenshot!",
+          "at": "screenshot disebar"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "hp"
+        },
+        {
+          "at": "Netizen langsung",
+          "pose": "nangis",
+          "shake": true
+        }
+      ],
+      "zoom": [
+        {
+          "at": "18.800 rupiah.",
+          "hold": 1.4
+        }
+      ]
+    },
+    {
+      "title": "Angka aslinya",
+      "label": "Kata BI",
+      "bg": "#bfe9d4",
+      "desk": "#2f9e6b",
+      "narration": "Padahal Bank Indonesia bilang, kurs aslinya 18.417. Penutupan kemarin 18.405. Selisihnya cuma 383 perak, tapi hebohnya kayak rupiah udah jadi tisu toilet. Yang lucu: 18.400 aja udah bikin nangis. Google cuma nambahin 383 perak, netizen langsung mau kiamat.",
+      "card": [
+        {
+          "type": "small",
+          "text": "BI: “bukan di level Rp18.800-an”",
+          "at": "Bank Indonesia"
+        },
+        {
+          "type": "stat",
+          "value": "Rp18.417",
+          "label": "Kurs asli",
+          "at": "kurs aslinya"
+        },
+        {
+          "type": "stat",
+          "value": "Rp18.405",
+          "label": "Tutup Kamis",
+          "at": "Penutupan kemarin"
+        },
+        {
+          "type": "row",
+          "label": "SELISIH",
+          "value": "[r]Rp383[/r]",
+          "at": "Selisihnya"
+        },
+        {
+          "type": "stamp",
+          "text": "Tisu toilet 🧻",
+          "at": "tisu toilet."
+        },
+        {
+          "type": "line",
+          "text": "18.400 aja udah [r]nangis[/r] 😭",
+          "at": "aja udah"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "lirik"
+        },
+        {
+          "at": "Selisihnya",
+          "pose": "nunjuk"
+        },
+        {
+          "at": "tisu toilet.",
+          "pose": "ngeledek"
+        },
+        {
+          "at": "bikin nangis.",
+          "pose": "nangis"
+        },
+        {
+          "at": "mau kiamat.",
+          "pose": "ngeledek"
+        }
+      ],
+      "zoom": [
+        {
+          "at": "tisu toilet.",
+          "hold": 1.4
+        }
+      ]
+    },
+    {
+      "title": "Spot vs forward",
+      "label": "Google, kok bisa?",
+      "bg": "#ffe08a",
+      "desk": "#d69a1e",
+      "narration": "Ini Google, ya. Perusahaan triliunan dolar, karyawannya paling pinter sedunia, AI-nya bisa nulis puisi, tapi nggak bisa bedain kurs spot sama kurs forward. Diduga angka 18.800 itu kurs forward, harga kontrak masa depan, bukan harga hari ini.",
+      "card": [
+        {
+          "type": "chips",
+          "items": [
+            "💰 Triliunan dolar",
+            "🧠 Karyawan pinter",
+            "✍️ AI nulis puisi"
+          ],
+          "at": "Perusahaan triliunan"
+        },
+        {
+          "type": "heading",
+          "text": "Tapi [r]spot vs forward[/r]? ❌",
+          "at": "nggak bisa bedain"
+        },
+        {
+          "type": "row",
+          "label": "SPOT",
+          "value": "[g]hari ini[/g]",
+          "at": "Diduga"
+        },
+        {
+          "type": "row",
+          "label": "FORWARD",
+          "value": "[r]masa depan[/r]",
+          "at": "harga kontrak"
+        },
+        {
+          "type": "small",
+          "text": "Dugaan, penyebab teknis belum dikonfirmasi Google.",
+          "at": "bukan harga"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "smug"
+        },
+        {
+          "at": "nggak bisa bedain",
+          "pose": "facepalm",
+          "shake": true
+        },
+        {
+          "at": "Diduga",
+          "pose": "mikir"
+        },
+        {
+          "at": "bukan harga",
+          "pose": "hitung"
+        }
+      ],
+      "layout": "split"
+    },
+    {
+      "title": "Disclaimer",
+      "label": "Kata Google",
+      "bg": "#d8c6f0",
+      "desk": "#8a63c9",
+      "narration": "Terus disclaimer-nya bilang: data dari Morningstar, kami tidak verifikasi, kami tidak menjamin akurat. Lah, terus lu ngapain? Lu kan mesin pencari, bukan tukang parkir yang salah hitung kembalian. Google tuh kayak anak pinter yang nyontek, tapi nyonteknya salah soal.",
+      "card": [
+        {
+          "type": "paper",
+          "title": "Disclaimer",
+          "sub": "Data dari Morningstar. Tidak diverifikasi. Tidak dijamin akurat.",
+          "org": "(diparafrasekan)",
+          "at": "data dari"
+        },
+        {
+          "type": "slam",
+          "text": "Lah, terus [r]lu ngapain?[/r]",
+          "size": 78,
+          "at": "Lah, terus"
+        },
+        {
+          "type": "line",
+          "text": "Mesin pencari ≠ tukang parkir 🅿️",
+          "at": "bukan tukang"
+        },
+        {
+          "type": "stamp",
+          "text": "Nyontek salah soal",
+          "at": "salah soal."
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "lirik"
+        },
+        {
+          "at": "Lah, terus",
+          "pose": "ngamuk",
+          "shake": true
+        },
+        {
+          "at": "Google tuh kayak",
+          "pose": "ngeledek"
+        }
+      ],
+      "zoom": [
+        {
+          "at": "Lah, terus",
+          "hold": 1.6
+        }
+      ]
+    },
+    {
+      "title": "Bukan pertama kali",
+      "label": "1 Feb 2025",
+      "layout": "hero",
+      "bg": "#151a2e",
+      "desk": "#e5484d",
+      "wipe": "#151515",
+      "bg_css": "repeating-linear-gradient(-45deg, #2a1418 0 40px, #33181d 40px 80px)",
+      "narration": "Dan ini bukan pertama kali, anjing. Februari 2025, Google pernah nampilin dolar cuma 8.170 rupiah. 8.170! Padahal aslinya 16.312. Setengahnya!",
+      "card": [
+        {
+          "type": "slam",
+          "text": "Bukan [r]pertama kali[/r]",
+          "size": 96,
+          "at": "bukan pertama"
+        },
+        {
+          "type": "badge",
+          "text": "1 Feb 2025",
+          "color": "#3a78c2",
+          "at": "Februari 2025,"
+        },
+        {
+          "type": "stat",
+          "value": "[r]Rp8.170[/r]",
+          "label": "Tampil di Google",
+          "at": "cuma 8.170"
+        },
+        {
+          "type": "stat",
+          "value": "[g]Rp16.312[/g]",
+          "label": "Kurs aslinya",
+          "at": "aslinya 16.312."
+        },
+        {
+          "type": "slam",
+          "text": "[y]SETENGAHNYA![/y]",
+          "size": 120,
+          "at": "Setengahnya!"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "ngamuk",
+          "shake": true
+        },
+        {
+          "at": "Februari 2025,",
+          "pose": "hp"
+        },
+        {
+          "at": "8.170!",
+          "pose": "what"
+        },
+        {
+          "at": "Setengahnya!",
+          "pose": "facepalm",
+          "shake": true
+        }
+      ]
+    },
+    {
+      "title": "Kurs kayak mood",
+      "label": "Google mood",
+      "layout": "split",
+      "bg": "#f5c6c2",
+      "desk": "#c9443d",
+      "narration": "Waktu itu orang kira Indonesia mendadak kaya, rupiah jadi mata uang terkuat sedunia, ternyata cuma Google typo. Sekarang kebalikannya: rupiah dibikin makin anjlok. Google ini kursnya kayak mood: kadang terlalu optimis, kadang terlalu pesimis, nggak pernah bener. Kalau Google jadi bendahara negara, APBN kita isinya tebak-tebakan.",
+      "card": [
+        {
+          "type": "line",
+          "text": "2025: rupiah [g]terkuat sedunia[/g] 💪",
+          "at": "mata uang"
+        },
+        {
+          "type": "small",
+          "text": "…ternyata typo.",
+          "at": "Google typo."
+        },
+        {
+          "type": "line",
+          "text": "2026: rupiah [r]makin anjlok[/r] 📉",
+          "at": "Sekarang kebalikannya:"
+        },
+        {
+          "type": "row",
+          "label": "OPTIMIS",
+          "value": "😁",
+          "at": "terlalu optimis,"
+        },
+        {
+          "type": "row",
+          "label": "PESIMIS",
+          "value": "😭",
+          "at": "terlalu pesimis,"
+        },
+        {
+          "type": "row",
+          "label": "BENER",
+          "value": "[r]❌[/r]",
+          "at": "pernah bener."
+        },
+        {
+          "type": "stamp",
+          "text": "APBN tebak-tebakan",
+          "at": "tebak-tebakan."
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "ngeledek"
+        },
+        {
+          "at": "Sekarang kebalikannya:",
+          "pose": "smug"
+        },
+        {
+          "at": "Google ini kursnya",
+          "pose": "mikir"
+        },
+        {
+          "at": "Kalau Google jadi",
+          "pose": "ngeledek"
+        }
+      ]
+    },
+    {
+      "title": "Komdigi ngamuk",
+      "label": "Yang ngomong",
+      "bg": "#c4ddf4",
+      "desk": "#3a78c2",
+      "narration": "Terus Komdigi ngamuk. Wamen Angga Raka Prabowo bilang, sudah berulang kali masalahnya, minta Google benerin engine-nya, dan buka peluang sanksi.",
+      "card": [
+        {
+          "type": "person",
+          "photo": "assets/tokoh/angga.jpg",
+          "name": "Angga Raka Prabowo",
+          "role": "Wamen Komunikasi & Digital",
+          "quote": "Sudah berulang kali masalahnya.",
+          "credit": "Foto: Komdigi / Wikimedia Commons (domain publik)",
+          "at": "Komdigi ngamuk."
+        },
+        {
+          "type": "badge",
+          "text": "Minta Google benerin engine 🔧",
+          "color": "#3a78c2",
+          "at": "minta Google"
+        },
+        {
+          "type": "badge",
+          "text": "Buka peluang sanksi ⚠️",
+          "color": "#e5484d",
+          "at": "buka peluang"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "ngamuk"
+        },
+        {
+          "at": "Wamen Angga",
+          "pose": "serius"
+        },
+        {
+          "at": "buka peluang",
+          "pose": "nunjuk"
+        }
+      ]
+    },
+    {
+      "title": "Tahapan sanksi",
+      "label": "Prosedurnya",
+      "layout": "split",
+      "bg": "#ecdcc0",
+      "desk": "#b9823f",
+      "narration": "Tapi dengerin dulu tahapannya: panggil, klarifikasi, teguran, teguran lagi, teguran lagi, baru sanksi. Itu bukan sanksi, Mas. Itu namanya dimarahin pakai surat, tiga kali, sambil berharap Google-nya tobat sendiri. Google disanksi Komdigi tuh kayak lu diancam mau dilaporin ke guru BK. Seremnya cuma di ancaman, eksekusinya nggak pernah datang-datang.",
+      "card": [
+        {
+          "type": "step",
+          "emoji": "📞",
+          "text": "Panggil",
+          "at": "panggil,"
+        },
+        {
+          "type": "step",
+          "emoji": "🗣️",
+          "text": "Klarifikasi",
+          "arrow": true,
+          "at": "klarifikasi,"
+        },
+        {
+          "type": "step",
+          "emoji": "✉️",
+          "text": "Teguran ×3",
+          "arrow": true,
+          "at": "teguran, teguran"
+        },
+        {
+          "type": "step",
+          "emoji": "⚖️",
+          "text": "[r]Baru sanksi[/r]",
+          "arrow": true,
+          "at": "baru sanksi."
+        },
+        {
+          "type": "stamp",
+          "text": "Lapor guru BK",
+          "at": "guru BK."
+        },
+        {
+          "type": "small",
+          "text": "Google belum disanksi, baru diancam.",
+          "at": "Seremnya"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "lirik"
+        },
+        {
+          "at": "panggil,",
+          "pose": "hitung"
+        },
+        {
+          "at": "Itu bukan sanksi,",
+          "pose": "facepalm",
+          "shake": true
+        },
+        {
+          "at": "Google disanksi",
+          "pose": "ngeledek"
+        },
+        {
+          "at": "Seremnya",
+          "pose": "smug"
+        }
+      ]
+    },
+    {
+      "title": "Giliranmu",
+      "label": "Pelajarannya",
+      "bg": "#bfe9d4",
+      "desk": "#2f9e6b",
+      "narration": "Jadi pelajarannya gampang: jangan percaya angka dari satu screenshot. Cek ke BI dulu sebelum panik, sebelum sebar, sebelum jual dolar lu. Kalau nggak, lu sama bego-nya kayak Google: nyebar angka yang lu sendiri nggak verifikasi. Menurut lu, yang paling bego di cerita ini siapa: Google, Komdigi, atau netizen yang langsung panik? Tulis di komentar. Jawab jujur, jangan kayak Google: ngasal.",
+      "card": [
+        {
+          "type": "check",
+          "n": 1,
+          "text": "Jangan percaya [r]1 screenshot[/r]",
+          "at": "jangan percaya"
+        },
+        {
+          "type": "check",
+          "n": 2,
+          "text": "Cek ke [g]BI[/g] dulu",
+          "at": "Cek ke"
+        },
+        {
+          "type": "check",
+          "n": 3,
+          "text": "Baru panik, sebar, jual dolar",
+          "at": "sebelum panik,"
+        },
+        {
+          "type": "heading",
+          "text": "Paling bego siapa? 🤔",
+          "at": "Menurut lu,"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Google",
+            "Komdigi",
+            "Netizen"
+          ],
+          "at": "Google, Komdigi,"
+        },
+        {
+          "type": "badge",
+          "text": "Tulis di komentar 👇",
+          "color": "#ff8a1f",
+          "at": "Tulis di"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "serius"
+        },
+        {
+          "at": "Cek ke",
+          "pose": "hitung"
+        },
+        {
+          "at": "Kalau nggak,",
+          "pose": "nunjuk"
+        },
+        {
+          "at": "Menurut lu,",
+          "pose": "mikir"
+        },
+        {
+          "at": "Tulis di",
+          "pose": "ngeledek"
+        },
+        {
+          "at": "jangan kayak",
+          "pose": "dadah2"
+        }
+      ],
+      "zoom": [
+        {
+          "at": "Tulis di",
+          "hold": 1.6
+        }
+      ]
+    }
+  ]
+}
