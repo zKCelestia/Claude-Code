@@ -230,6 +230,11 @@ def build(spec_path: Path) -> Path:
             js.append(f'tl.set("#w{i}",{{backgroundColor:"#ffffff",color:"#111"}},{times[i][1]:.3f});')
     body.append(f'<div id="caps">{"".join(cap)}</div>')
 
+    mus = spec.get("music")
+    if mus:
+        mdur = min(float(mus["duration"]), total)
+        audio.insert(0, f'<audio id="bgm" src="{html.escape(mus["src"])}" data-start="0" data-duration="{mdur:.2f}" '
+                        f'data-volume="{mus.get("volume", 0.14)}" data-fade-in="0.8" data-fade-out="1.8" data-track-index="7"></audio>')
     audio.insert(0, f'<audio id="vo" src="{html.escape(spec["audio"])}" data-start="0" data-duration="{audio_dur:.2f}" data-track-index="8"></audio>')
 
     page = TEMPLATE.format(

@@ -32,3 +32,17 @@ python3 video/explainer/wtimes.py video/btc/assets/narasi.mp3 video/btc/data/whi
 python3 video/explainer/build.py video/btc/spec.json
 cd video/btc && node ../../.claude/skills/hyperframes/scripts/plugin-cli.mjs render --quality looks -o out.mp4
 ```
+
+## Musik latar (opsional)
+
+Buat instrumental di ElevenLabs Music (eleven_music_v2_5), panjangnya sama dengan video. Simpan di `assets/music.mp3`, lalu tambahkan ke spec:
+
+```json
+"music": {"src": "assets/music.mp3", "duration": 75.02, "volume": 0.14}
+```
+
+`build.py` menaruhnya di bawah narasi (volume 0,14, fade in 0,8 detik, fade out 1,8 detik). Setelah render, naikkan loudness ke sekitar −16 LUFS:
+
+```bash
+ffmpeg -i out.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aac -b:a 192k out_norm.mp4
+```
