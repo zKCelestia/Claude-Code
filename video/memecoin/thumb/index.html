@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #ffe08a; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+        background: repeating-linear-gradient(-45deg, #ffe08a 0 38px, #ffd76a 38px 76px); font-family: "Archivo Black", sans-serif; color: #151515; }
+      .clip { position: absolute; inset: 0; }
+      #chart { position: absolute; left: 0; top: 820px; width: 1080px; height: 480px; }
+      #desk { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: #d69a1e; border-top: 6px solid #151515; }
+      #char { position: absolute; left: 400px; top: 860px; width: 740px; filter: drop-shadow(10px 10px 0 rgba(0,0,0,0.25)); }
+      .tag { position: absolute; left: 60px; top: 260px; background: #151515; color: #fff; font-family: "Oswald", sans-serif; font-weight: 700;
+        font-size: 62px; letter-spacing: 0.03em; padding: 6px 30px 12px; transform: rotate(-2deg); box-shadow: 8px 8px 0 rgba(0,0,0,0.22); text-transform: uppercase; }
+      .tag b { color: #ffd43b; }
+      .head { position: absolute; left: 56px; top: 390px; width: 990px; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; }
+      .head .l1 { font-size: 112px; }
+      .head .l2 { font-size: 150px; color: #e5484d; -webkit-text-stroke: 7px #151515; paint-order: stroke fill; text-shadow: 9px 9px 0 #151515; }
+      .head .l3 { font-size: 112px; margin-top: 8px; }
+      .head .l3 span { background: #fff; border: 6px solid #151515; border-radius: 18px; padding: 0 22px 8px; box-shadow: 8px 8px 0 #151515; display: inline-block; transform: rotate(-1.5deg); }
+      .q { position: absolute; left: 60px; top: 1010px; background: #e5484d; color: #fff; border: 6px solid #151515; border-radius: 22px; box-shadow: 10px 10px 0 #151515;
+        font-size: 84px; padding: 8px 30px 16px; transform: rotate(-4deg); text-transform: uppercase; }
+      .card { position: absolute; left: 60px; top: 1170px; width: 430px; background: #fff; border: 5px solid #151515; border-radius: 20px;
+        box-shadow: 10px 10px 0 #151515; padding: 22px 28px 20px; transform: rotate(2deg); }
+      .card .k { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.04em; color: #555; text-transform: uppercase; }
+      .card .v { font-size: 80px; color: #e5484d; line-height: 1.05; }
+      .card .s { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 30px; }
+      .handle { position: absolute; left: 60px; bottom: 380px; background: #3a78c2; color: #fff; font-family: "Oswald", sans-serif; font-weight: 700;
+        font-size: 40px; padding: 4px 20px 8px; border: 4px solid #151515; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="1" data-track-index="0">
+        <svg id="chart" viewBox="0 0 1080 480">
+          <polyline points="560,420 680,400 780,330 880,170 960,40" fill="none" stroke="#2bb673" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+          <polyline points="960,40 1000,470" fill="none" stroke="#e5484d" stroke-width="22" stroke-linecap="round" opacity="0.6"/>
+        </svg>
+        <div id="desk"></div>
+        <img id="char" src="assets/ketawa.png" alt="" />
+        <div class="tag">Meme coin <b>🐶🎩</b></div>
+        <div class="head">
+          <div class="l1">Lunasi KPR</div>
+          <div class="l2">150 JT</div>
+          <div class="l3"><span>modal 500 rb</span></div>
+        </div>
+        <div class="q">Serius?! 😭</div>
+        <div class="card">
+          <div class="k">Harus naik</div>
+          <div class="v">300x</div>
+          <div class="s">alias +29.900%</div>
+        </div>
+        <div class="handle">@arsyacassano</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#char", { y: 0 }, { y: -4, duration: 1, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
