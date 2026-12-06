@@ -41,11 +41,11 @@
       <div id="ch1" class="char clip" data-start="0" data-duration="4.5" data-track-index="1" style="left:185px;top:880px;width:350px;height:920px;"><img src="assets/char/front.png" alt="" /></div>
       <div id="bd1" class="badge clip" data-start="0" data-duration="4.5" data-track-index="2" style="left:610px;top:1080px;"><img src="assets/char/head-neutral.png" alt="" /></div>
 
-      <div id="ch2" class="char clip" data-start="4.5" data-duration="6" data-track-index="1" style="left:790px;top:1040px;width:164px;height:760px;"><img src="assets/char/side.png" alt="" /></div>
-      <div id="bd2" class="badge clip" data-start="4.5" data-duration="6" data-track-index="2" style="left:130px;top:1280px;"><img src="assets/char/head-think.png" alt="" /></div>
+      <div id="ch2" class="char clip" data-start="4.5" data-duration="5.5" data-track-index="1" style="left:790px;top:1040px;width:164px;height:760px;"><img src="assets/char/side.png" alt="" /></div>
+      <div id="bd2" class="badge clip" data-start="4.5" data-duration="5.5" data-track-index="2" style="left:130px;top:1280px;"><img src="assets/char/head-think.png" alt="" /></div>
 
-      <div id="ch3" class="char clip" data-start="10.5" data-duration="3.5" data-track-index="1" style="left:185px;top:880px;width:350px;height:920px;"><img src="assets/char/front.png" alt="" /></div>
-      <div id="bd3" class="badge clip" data-start="10.5" data-duration="3.5" data-track-index="2" style="left:610px;top:1080px;"><img src="assets/char/head-smile.png" alt="" /></div>
+      <div id="ch3" class="char clip" data-start="10" data-duration="4" data-track-index="1" style="left:185px;top:880px;width:350px;height:920px;"><img src="assets/char/front.png" alt="" /></div>
+      <div id="bd3" class="badge clip" data-start="10" data-duration="4" data-track-index="2" style="left:610px;top:1080px;"><img src="assets/char/head-smile.png" alt="" /></div>
 
       <section id="s1" class="scene clip" data-start="0" data-duration="4.5" data-track-index="0">
         <div class="kicker" id="s1k">Gratis · Dari HP</div>
@@ -53,7 +53,7 @@
         <div class="sub" id="s1s">Satu link referensi, satu workflow otomatis.</div>
       </section>
 
-      <section id="s2" class="scene clip" data-start="4.5" data-duration="6" data-track-index="0">
+      <section id="s2" class="scene clip" data-start="4.5" data-duration="5.5" data-track-index="0">
         <div class="kicker" id="s2k">Alur kerja</div>
         <div class="step" id="st1"><div class="num">1</div><div><b>Naskah &amp; scene</b><span>Agent menyusun cerita</span></div></div>
         <div class="step" id="st2"><div class="num">2</div><div><b>Render animasi</b><span>HyperFrames: kode jadi video</span></div></div>
@@ -61,11 +61,13 @@
         <div class="step" id="st4"><div class="num">4</div><div><b>Gabung</b><span>FFmpeg jadi MP4</span></div></div>
       </section>
 
-      <section id="s3" class="scene clip" data-start="10.5" data-duration="3.5" data-track-index="0">
+      <section id="s3" class="scene clip" data-start="10" data-duration="4" data-track-index="0">
         <div class="kicker" id="s3k">Siap pakai</div>
         <div class="big" id="s3t">Kirim link,<br /><em>terima video.</em></div>
         <div class="bar" id="s3b"><i id="s3bi"></i></div>
       </section>
+
+      <audio id="vo" src="assets/vo.mp3" data-start="0" data-duration="11.88" data-track-index="3"></audio>
 
     </div>
 
@@ -82,11 +84,11 @@
       // Scene 2
       inUp("#s2k", 4.6);
       ["#st1", "#st2", "#st3", "#st4"].forEach((s, i) => inUp(s, 5.0 + i * 1.0));
-      out(["#s2k", "#st1", "#st2", "#st3", "#st4"], 10.0);
+      out(["#s2k", "#st1", "#st2", "#st3", "#st4"], 9.5);
 
       // Scene 3
-      inUp("#s3k", 10.6); inUp("#s3t", 10.9, 0.8);
-      tl.fromTo("#s3bi", { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "power1.inOut" }, 11.4);
+      inUp("#s3k", 10.05); inUp("#s3t", 10.2, 0.8);
+      tl.fromTo("#s3bi", { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: "power1.inOut" }, 10.8);
 
       // Karakter: masuk dari bawah (bounce), napas pelan, stiker wajah pop-up, lalu keluar
       const enter = (sel, t, from) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, duration: 0.9, ease: "back.out(1.5)" }, t);
@@ -97,9 +99,9 @@
       out(["#ch1 img", "#bd1"], 4.05);
 
       enter("#ch2 img", 4.6, { x: 260 }); breathe("#ch2 img", 5.6, 3); pop("#bd2", 5.3);
-      out(["#ch2 img", "#bd2"], 10.0);
+      out(["#ch2 img", "#bd2"], 9.5);
 
-      enter("#ch3 img", 10.6, { y: 400 }); breathe("#ch3 img", 11.6, 1); pop("#bd3", 11.2);
+      enter("#ch3 img", 10.1, { y: 400 }); breathe("#ch3 img", 11.1, 1); pop("#bd3", 10.7);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
