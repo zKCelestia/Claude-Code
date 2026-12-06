@@ -1,7 +1,7 @@
 {
   "title": "Cara Kerja AI Agent",
   "format": "9:16",
-  "duration_sec": 45,
+  "duration_sec": 49.8,
   "style_lock": "3D anime cel-shaded, soft rim light, warna pastel biru-ungu, latar bersih, kamera sinematik halus",
   "character": {
     "name": "Ren (nama sementara)",
@@ -11,67 +11,90 @@
   "scenes": [
     {
       "no": 1,
-      "duration": 4,
+      "duration": 5.2,
       "narasi": "Chatbot cuma menjawab. AI agent benar-benar mengerjakan.",
       "visual": "Ren di samping gelembung chat, lalu gelembung berubah jadi daftar tugas yang tercentang.",
       "kamera": "Zoom in pelan",
-      "sfx": "whoosh ringan, ding centang"
+      "sfx": "whoosh ringan, ding centang",
+      "audio_file": "assets/audio/scene01.mp3",
+      "audio_sec": 4.88
     },
     {
       "no": 2,
-      "duration": 6,
+      "duration": 7.7,
       "narasi": "Bedanya satu: agent punya tangan. Dia bisa memakai tool, seperti browser, file, atau kode.",
       "visual": "Ren mengeluarkan tiga tangan hologram membawa ikon browser, folder, dan kode.",
       "kamera": "Pan kiri ke kanan",
-      "sfx": "pop tiga kali"
+      "sfx": "pop tiga kali",
+      "audio_file": "assets/audio/scene02.mp3",
+      "audio_sec": 7.44
     },
     {
       "no": 3,
-      "duration": 6,
+      "duration": 7.2,
       "narasi": "Di dalamnya ada otak, yaitu model bahasa, yang membaca tugasmu lalu menyusun rencana.",
       "visual": "Kepala Ren transparan, otak bercahaya menyusun papan rencana berisi langkah 1, 2, 3.",
       "kamera": "Close-up kepala, orbit pelan",
-      "sfx": "dengung lembut, klik tiap langkah"
+      "sfx": "dengung lembut, klik tiap langkah",
+      "audio_file": "assets/audio/scene03.mp3",
+      "audio_sec": 6.88
     },
     {
       "no": 4,
-      "duration": 6,
+      "duration": 6.1,
       "narasi": "Lalu dia masuk ke siklus: lihat keadaan, putuskan langkah, jalankan tool.",
       "visual": "Tiga ikon (mata, otak, tangan) berputar membentuk lingkaran di sekitar Ren.",
       "kamera": "Top-down, lingkaran berputar",
-      "sfx": "tik berirama"
+      "sfx": "tik berirama",
+      "audio_file": "assets/audio/scene04.mp3",
+      "audio_sec": 5.76
     },
     {
       "no": 5,
-      "duration": 6,
+      "duration": 5.5,
       "narasi": "Hasil tool dikembalikan ke otak, dan siklus berulang sampai tugas selesai.",
       "visual": "Panah hasil kembali ke otak, lingkaran berputar lagi, bar progres terisi penuh.",
       "kamera": "Dolly in",
-      "sfx": "ding saat bar penuh"
+      "sfx": "ding saat bar penuh",
+      "audio_file": "assets/audio/scene05.mp3",
+      "audio_sec": 5.2
     },
     {
       "no": 6,
-      "duration": 6,
+      "duration": 5.4,
       "narasi": "Makin besar akses yang diberikan, makin penting batasan dan izin darimu.",
       "visual": "Ren berdiri di depan gerbang bertuliskan Izin, tangan manusia menekan tombol setuju.",
       "kamera": "Medium shot, sedikit low angle",
-      "sfx": "klik tombol, gembok terbuka"
+      "sfx": "klik tombol, gembok terbuka",
+      "audio_file": "assets/audio/scene06.mp3",
+      "audio_sec": 5.12
     },
     {
       "no": 7,
-      "duration": 6,
+      "duration": 7.0,
       "narasi": "Contoh: kamu minta rangkum berita, agent mencari, membaca, lalu menulis ringkasan.",
       "visual": "Ren mencari di browser hologram, membaca artikel, lalu menulis ringkasan di kertas melayang.",
       "kamera": "Cut cepat tiga shot",
-      "sfx": "ketik, swipe, tulis"
+      "sfx": "ketik, swipe, tulis",
+      "audio_file": "assets/audio/scene07.mp3",
+      "audio_sec": 6.72
     },
     {
       "no": 8,
-      "duration": 5,
+      "duration": 5.7,
       "narasi": "Singkatnya: otak, tangan, dan siklus. Itu AI agent.",
       "visual": "Tiga ikon menyatu di dada Ren, Ren melambai, judul muncul.",
       "kamera": "Pull back, hold di judul",
-      "sfx": "chime penutup"
+      "sfx": "chime penutup",
+      "audio_file": "assets/audio/scene08.mp3",
+      "audio_sec": 5.44
     }
-  ]
+  ],
+  "voice": {
+    "provider": "ElevenLabs",
+    "voice_id": "mwOnF2xepZB583o9934h",
+    "name": "ARSYACASSANO (suara bos)",
+    "model": "eleven_v4",
+    "status": "disetujui bos (Gerbang 3)"
+  }
 }
