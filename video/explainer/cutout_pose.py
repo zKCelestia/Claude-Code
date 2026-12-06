@@ -21,7 +21,7 @@ fg = ndi.binary_fill_holes(fg)
 for i in range(1, n + 1):
     if i in border: continue
     m = lab == i
-    if m.sum() > 1000 and diff[m].mean() < 7.5:
+    if m.sum() > 1000 and diff[m].mean() < 7.5 and a[m].std() < 5.5:   # gelang putih bertekstur (std > 6) jangan dihapus
         fg &= ~ndi.binary_dilation(m, iterations=1)
 cl, k = ndi.label(fg)
 if k > 1:

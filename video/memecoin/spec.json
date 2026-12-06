@@ -1,0 +1,146 @@
+{
+  "audio": "assets/narasi.mp3",
+  "audio_duration": 97.59,
+  "words": "data/whisper.json",
+  "handle": "@arsyacassano",
+  "poses": {
+    "nunjuk": "assets/pose/nunjuk.png",
+    "hitung": "assets/pose/hitung.png",
+    "pingsan": "assets/pose/pingsan.png",
+    "ketawa": "assets/pose/ketawa.png",
+    "what": "assets/pose/what.png",
+    "mikir": "assets/pose/mikir.png",
+    "pusing": "assets/pose/pusing.png",
+    "serius": "assets/pose/serius.png",
+    "dadah": "assets/pose/dadah.png"
+  },
+  "music": [
+    {"src": "assets/music_lofi.mp3", "start": 0, "stop": "Sini, Mas,", "stop_offset": -0.55, "duration": 75, "volume": 0.16, "fade_in": 0.2, "fade_out": 0.05},
+    {"src": "assets/music.mp3", "start": "Sini, Mas,", "offset": -0.25, "duration": 100, "volume": 0.12, "fade_in": 0.3}
+  ],
+  "sfx": [
+    {"kind": "scratch", "at": "Sini, Mas,", "offset": -0.6, "dur": 1.0}
+  ],
+  "chapters": [
+    {
+      "title": "KPR 150 JT?!",
+      "label": "Isi DM",
+      "bg": "#ffe08a", "desk": "#d69a1e",
+      "narration": "Ada orang mau lunasin KPR 150 juta... modalnya 500 ribu... pakai meme coin.",
+      "card": [
+        {"type": "dm", "meta": "DM ke @bevanpramudt · nama disensor", "at": "Ada orang",
+         "lines": ["Saya punya hutang KPR pokok [r]150 juta[/r]. Saya bisa sisihkan [y]500 RB[/y] uang dingin.", "Apakah ada saran buat saya untuk melunasi KPR dengan [r]meme coin[/r]? 🙏"]},
+        {"type": "badge", "text": "Modal 500 RB → KPR 150 JT", "color": "#e5484d", "at": "modalnya"},
+        {"type": "stamp", "text": "Meme coin?!", "at": "meme coin."}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "nunjuk"},
+        {"at": "pakai meme", "pose": "what", "shake": true}
+      ],
+      "zoom": [{"at": "pakai meme", "hold": 1.0}]
+    },
+    {
+      "title": "Hitung dulu, Mas",
+      "label": "Kalkulator",
+      "bg": "#c4ddf4", "desk": "#3a78c2",
+      "narration": "Sini, Mas, kita hitung bareng-bareng, pelan-pelan ya. 150 juta dibagi 500 ribu, itu sama dengan 300 kali lipat. 300 kali, Mas. Modal lu harus naik 29.900 persen. 29.900 persen! Itu bukan trading, Mas. Itu namanya berharap keajaiban.",
+      "card": [
+        {"type": "line", "text": "150.000.000 ÷ 500.000 =", "at": "dibagi"},
+        {"type": "big", "text": "[r]300x[/r] 🧮", "at": "300 kali lipat."},
+        {"type": "row", "label": "BUTUH NAIK", "value": "[r]+29.900%[/r]", "at": "harus naik"},
+        {"type": "stamp", "text": "Bukan trading", "at": "Itu bukan trading,"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "hitung"},
+        {"at": "300 kali, Mas.", "pose": "what"},
+        {"at": "harus naik", "pose": "nunjuk"},
+        {"at": "Itu bukan trading,", "pose": "pingsan", "shake": true},
+        {"at": "namanya berharap", "pose": "ketawa"}
+      ],
+      "zoom": [{"at": "Itu bukan trading,", "hold": 2.4}]
+    },
+    {
+      "title": "Meme coin itu apa",
+      "label": "Siklus meme coin",
+      "bg": "#d8c6f0", "desk": "#8a63c9",
+      "narration": "Meme coin itu koin yang harganya naik karena lucu, terus turun karena... ya udah nggak lucu lagi. Hari ini naik 10 kali lipat, besok developernya kabur, lusa harganya tinggal debu. Lu mau nitipin rumah lu ke koin yang logonya anjing pakai topi? Rumah lu KPR, Mas. Bukan rumah-rumahan di Minecraft yang bisa di-build ulang.",
+      "card": [
+        {"type": "chart", "shape": "pump_dump", "at": "harganya naik", "up_at": "terus turun"},
+        {"type": "row", "label": "HARI INI", "value": "[g]NAIK 10x[/g]", "at": "Hari ini"},
+        {"type": "row", "label": "BESOK", "value": "[r]RUG PULL[/r]", "at": "developernya kabur"},
+        {"type": "row", "label": "LUSA", "value": "DEBU 💨", "at": "tinggal debu"},
+        {"type": "badge", "text": "Logo: 🐶🎩", "color": "#8a63c9", "at": "anjing pakai"},
+        {"type": "stamp", "text": "Bukan Minecraft", "at": "Minecraft"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "ketawa"},
+        {"at": "terus turun", "pose": "what"},
+        {"at": "besok developernya", "pose": "pusing", "shake": true},
+        {"at": "Lu mau nitipin", "pose": "mikir"},
+        {"at": "Rumah lu KPR,", "pose": "nunjuk"}
+      ],
+      "zoom": [{"at": "Rumah lu KPR,", "hold": 2.4}]
+    },
+    {
+      "title": "Uang dingin, otak panas",
+      "label": "Logikanya",
+      "bg": "#f5c6c2", "desk": "#c9443d",
+      "narration": "Dia bilang, saya bisa sisihkan 500 ribu uang dingin. Mas, uangnya dingin, tapi otaknya lagi panas banget. Uang dingin itu artinya uang yang kalau hilang lu nggak nangis. Lah ini lu mau pakai buat lunasin KPR. Kalau 500 ribu lu jadi nol, KPR lu tetap 150 juta. Yang hilang cuma 500 ribu, yang pusing tetap lu. Uang dingin bukan mantra anti rugi, Mas.",
+      "card": [
+        {"type": "row", "label": "UANG DINGIN", "value": "🧊 500 RB", "at": "500 ribu uang"},
+        {"type": "row", "label": "OTAKNYA", "value": "[r]🔥 PANAS[/r]", "at": "otaknya lagi"},
+        {"type": "row", "label": "500 RB JADI", "value": "[r]0[/r]", "at": "jadi nol,"},
+        {"type": "row", "label": "KPR", "value": "[r]TETAP 150 JT[/r]", "at": "tetap 150"},
+        {"type": "strike", "text": "uang dingin = anti rugi", "at": "Uang dingin bukan", "strike_at": "anti rugi,"},
+        {"type": "stamp", "text": "Tetap pusing", "at": "yang pusing"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "mikir"},
+        {"at": "Mas, uangnya", "pose": "what"},
+        {"at": "Lah ini", "pose": "pusing", "shake": true},
+        {"at": "Kalau 500", "pose": "nunjuk"},
+        {"at": "yang pusing", "pose": "pingsan"},
+        {"at": "Uang dingin bukan", "pose": "mikir"}
+      ],
+      "zoom": [{"at": "Lah ini", "hold": 2.0}]
+    },
+    {
+      "title": "Saran beneran",
+      "label": "Gratis",
+      "bg": "#bfe9d4", "desk": "#2f9e6b",
+      "narration": "Nih saran beneran, gratis, tanpa meme coin. Satu: jangan sentuh meme coin pakai duit KPR. Dua: 500 ribu lu tabung, atau buat bayar pokok KPR lu biar bunganya turun. Tiga: kalau mau belajar trading, belajar dulu, jangan belajar sambil bawa utang 150 juta. Bevan aja ditanya gini cuma bisa bilang, ada yang mau kasih saran? Dia juga bingung, Mas.",
+      "card": [
+        {"type": "check", "n": 1, "text": "Jangan sentuh meme coin pakai [r]duit KPR[/r]", "at": "Satu:"},
+        {"type": "check", "n": 2, "text": "Tabung, atau bayar [g]pokok KPR[/g]", "at": "Dua:"},
+        {"type": "check", "n": 3, "text": "[g]Belajar dulu[/g], jangan sambil bawa utang", "at": "Tiga:"},
+        {"type": "small", "text": "Video komedi, bukan saran investasi.", "at": "Bevan aja"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "serius"},
+        {"at": "Satu:", "pose": "hitung"},
+        {"at": "Dua:", "pose": "nunjuk"},
+        {"at": "Tiga:", "pose": "mikir"},
+        {"at": "Bevan aja", "pose": "ketawa"}
+      ]
+    },
+    {
+      "title": "Giliranmu",
+      "label": "Komen dong",
+      "bg": "#ecdcc0", "desk": "#b9823f",
+      "narration": "Jadi menurut lu, ini orang bego, atau orang yang terlalu berharap? Tulis di komentar. Dan tolong, jangan ada yang DM gue minta saran lunasin utang pakai meme coin juga.",
+      "card": [
+        {"type": "heading", "text": "Bego? 🤔", "at": "orang bego,"},
+        {"type": "heading", "text": "[r]Atau terlalu berharap?[/r]", "at": "terlalu berharap?"},
+        {"type": "badge", "text": "Tulis di komentar 👇", "color": "#ff8a1f", "at": "Tulis di"},
+        {"type": "small", "text": "Jangan DM gue minta saran lunasin utang pakai meme coin.", "at": "Dan tolong,"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "what"},
+        {"at": "Tulis di", "pose": "ketawa"},
+        {"at": "jangan ada", "pose": "nunjuk"},
+        {"at": "coin juga.", "pose": "dadah"}
+      ],
+      "zoom": [{"at": "Tulis di", "hold": 1.8}]
+    }
+  ]
+}

@@ -152,6 +152,21 @@ def build(spec_path: Path) -> Path:
                 items_html.append(f'<div id="{iid}" class="it bw"><span class="badge" style="background:{it.get("color", "#ff8a1f")}">{mk(it["text"])}</span></div>')
             elif kind == "stamp":
                 items_html.append(f'<div id="{iid}" class="stamp">{mk(it["text"])}</div>')
+            elif kind == "big":
+                items_html.append(f'<div id="{iid}" class="it big">{mk(it["text"])}</div>')
+            elif kind == "emoji":
+                items_html.append(f'<div id="{iid}" class="it emo">{html.escape(it["text"])}</div>')
+            elif kind == "check":
+                items_html.append(f'<div id="{iid}" class="it chk"><b>{html.escape(str(it["n"]))}</b><span>{mk(it["text"])}</span></div>')
+            elif kind == "dm":
+                lines = "".join(f"<p>{mk(x)}</p>" for x in it["lines"])
+                items_html.append(f'<div id="{iid}" class="it dm"><div class="who"><i></i><span class="bar"></span><em>{html.escape(it.get("meta", ""))}</em></div>{lines}</div>')
+            elif kind == "chart" and it.get("shape") == "pump_dump":
+                items_html.append(
+                    f'<div id="{iid}" class="it chart"><svg viewBox="0 0 860 220" width="860" height="220">'
+                    f'<polyline id="{iid}d" points="10,190 150,180 260,170 360,120 450,40 520,15" fill="none" stroke="#2bb673" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>'
+                    f'<polyline id="{iid}u" points="520,15 560,205 850,208" fill="none" stroke="#e5484d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>'
+                    f'</svg></div>')
             elif kind == "chart":
                 items_html.append(
                     f'<div id="{iid}" class="it chart"><svg viewBox="0 0 860 200" width="860" height="200">'
@@ -194,6 +209,8 @@ def build(spec_path: Path) -> Path:
         for p in ch["poses"]:
             pt = t0 if p["at"] == "_start" else cue.at(p["at"])
             js.append(f'pose("{p["pose"]}",{pt:.3f});')
+            if p.get("shake"):
+                js.append(f'tl.fromTo("#breath",{{x:-14}},{{x:0,duration:0.35,ease:"elastic.out(1.2,0.25)"}},{pt:.3f});')
         # zoom + meja
         for z in ch.get("zoom", []):
             za = cue.at(z["at"])
@@ -230,11 +247,23 @@ def build(spec_path: Path) -> Path:
             js.append(f'tl.set("#w{i}",{{backgroundColor:"#ffffff",color:"#111"}},{times[i][1]:.3f});')
     body.append(f'<div id="caps">{"".join(cap)}</div>')
 
+    def gcue(v):
+        if isinstance(v, (int, float)):
+            return float(v)
+        return Cues(tokens, times, 0, len(tokens)).at(v)
+
     mus = spec.get("music")
-    if mus:
-        mdur = min(float(mus["duration"]), total)
-        audio.insert(0, f'<audio id="bgm" src="{html.escape(mus["src"])}" data-start="0" data-duration="{mdur:.2f}" '
-                        f'data-volume="{mus.get("volume", 0.14)}" data-fade-in="0.8" data-fade-out="1.8" data-track-index="7"></audio>')
+    if isinstance(mus, dict):
+        mus = [dict(mus)]
+    for mi, m in enumerate(mus or []):
+        ms = gcue(m.get("start", 0)) + float(m.get("offset", 0))
+        me = gcue(m["stop"]) + float(m.get("stop_offset", 0)) if "stop" in m else total
+        mdur = min(float(m["duration"]), me - ms)
+        fo = m.get("fade_out", 1.8)
+        audio.insert(0, f'<audio id="bgm{mi}" src="{html.escape(m["src"])}" data-start="{ms:.3f}" data-duration="{mdur:.2f}" '
+                        f'data-volume="{m.get("volume", 0.14)}" data-fade-in="{m.get("fade_in", 0.8)}" data-fade-out="{fo}" data-track-index="{7 - mi}"></audio>')
+    for x in spec.get("sfx", []):
+        sfx(x["kind"], gcue(x["at"]) + float(x.get("offset", 0)), float(x.get("dur", 1.0)))
     audio.insert(0, f'<audio id="vo" src="{html.escape(spec["audio"])}" data-start="0" data-duration="{audio_dur:.2f}" data-track-index="8"></audio>')
 
     page = TEMPLATE.format(
@@ -290,6 +319,16 @@ TEMPLATE = """<!doctype html>
       .bw {{ margin-top: 18px; }}
       .badge {{ display: inline-block; color: #fff; border: 4px solid #151515; border-radius: 40px; font-family: "Archivo Black", sans-serif; font-size: 32px; padding: 6px 26px; box-shadow: 4px 4px 0 #151515; text-transform: uppercase; }}
       .chart {{ margin: 0 0 6px; }}
+      .big {{ font-family: "Archivo Black", sans-serif; font-size: 150px; line-height: 1; letter-spacing: -0.02em; margin: 4px 0 8px; }}
+      .emo {{ font-size: 120px; line-height: 1.1; text-align: center; margin: 6px 0; }}
+      .chk {{ display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 44px; line-height: 1.15; margin: 12px 0; }}
+      .chk b {{ flex: none; width: 76px; height: 76px; border-radius: 50%; background: #2bb673; color: #fff; border: 4px solid #151515; display: flex; align-items: center; justify-content: center; font-family: "Archivo Black", sans-serif; font-size: 40px; }}
+      .dm {{ background: #eef1f6; border: 4px solid #151515; border-radius: 26px 26px 26px 6px; padding: 22px 28px; font-size: 36px; line-height: 1.3; margin: 6px 0 10px; }}
+      .dm .who {{ display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }}
+      .dm .who i {{ width: 54px; height: 54px; border-radius: 50%; background: #9aa3b2; }}
+      .dm .who .bar {{ width: 220px; height: 30px; background: #151515; border-radius: 6px; }}
+      .dm .who em {{ font-style: normal; font-size: 24px; color: #777; }}
+      .dm p {{ margin: 4px 0; }}
       .stamp {{ position: absolute; right: 26px; bottom: -40px; opacity: 0; border: 8px solid #e5484d; color: #e5484d; font-family: "Archivo Black", sans-serif; font-size: 52px; padding: 4px 22px; border-radius: 12px; background: rgba(255,255,255,0.9); text-transform: uppercase; }}
       .cg {{ color: #1f9d5c; }} .cr {{ color: #e5484d; }} .cy {{ background: #ffd43b; padding: 0 8px; border-radius: 6px; }}
       #charwrap {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; z-index: 2; transform-origin: 540px 930px; }}
