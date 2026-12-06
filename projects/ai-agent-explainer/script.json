@@ -4,16 +4,16 @@
   "duration_sec": 45,
   "style_lock": "3D anime cel-shaded, soft rim light, warna pastel biru-ungu, latar bersih, kamera sinematik halus",
   "character": {
-    "name": "Nova",
-    "desc": "Maskot robot kecil bergaya anime 3D, mata besar bercahaya biru, antena kecil, tubuh putih-pastel",
-    "status": "belum dibuat (Gerbang 2)"
+    "name": "Ren (nama sementara)",
+    "desc": "Pemuda anime 3D cel-shaded: wajah tirus dan angular, rahang tegas, ekspresi stoik, mata teal-hijau tajam; rambut spiky berlapis maroon kecokelatan dengan helai panjang membingkai wajah; kaos hitam oversized, celana hitam, sneakers hitam-putih, wristband putih, kalung rantai tipis",
+    "status": "disetujui bos (Gerbang 2). Flow ElevenLabs: m0WUqhcS98HqjZj86CyK, putaran 3 (sheet wajah/rambut)"
   },
   "scenes": [
     {
       "no": 1,
       "duration": 4,
       "narasi": "Chatbot cuma menjawab. AI agent benar-benar mengerjakan.",
-      "visual": "Nova di samping gelembung chat, lalu gelembung berubah jadi daftar tugas yang tercentang.",
+      "visual": "Ren di samping gelembung chat, lalu gelembung berubah jadi daftar tugas yang tercentang.",
       "kamera": "Zoom in pelan",
       "sfx": "whoosh ringan, ding centang"
     },
@@ -21,7 +21,7 @@
       "no": 2,
       "duration": 6,
       "narasi": "Bedanya satu: agent punya tangan. Dia bisa memakai tool, seperti browser, file, atau kode.",
-      "visual": "Nova mengeluarkan tiga tangan hologram membawa ikon browser, folder, dan kode.",
+      "visual": "Ren mengeluarkan tiga tangan hologram membawa ikon browser, folder, dan kode.",
       "kamera": "Pan kiri ke kanan",
       "sfx": "pop tiga kali"
     },
@@ -29,7 +29,7 @@
       "no": 3,
       "duration": 6,
       "narasi": "Di dalamnya ada otak, yaitu model bahasa, yang membaca tugasmu lalu menyusun rencana.",
-      "visual": "Kepala Nova transparan, otak bercahaya menyusun papan rencana berisi langkah 1, 2, 3.",
+      "visual": "Kepala Ren transparan, otak bercahaya menyusun papan rencana berisi langkah 1, 2, 3.",
       "kamera": "Close-up kepala, orbit pelan",
       "sfx": "dengung lembut, klik tiap langkah"
     },
@@ -37,7 +37,7 @@
       "no": 4,
       "duration": 6,
       "narasi": "Lalu dia masuk ke siklus: lihat keadaan, putuskan langkah, jalankan tool.",
-      "visual": "Tiga ikon (mata, otak, tangan) berputar membentuk lingkaran di sekitar Nova.",
+      "visual": "Tiga ikon (mata, otak, tangan) berputar membentuk lingkaran di sekitar Ren.",
       "kamera": "Top-down, lingkaran berputar",
       "sfx": "tik berirama"
     },
@@ -53,7 +53,7 @@
       "no": 6,
       "duration": 6,
       "narasi": "Makin besar akses yang diberikan, makin penting batasan dan izin darimu.",
-      "visual": "Nova berdiri di depan gerbang bertuliskan Izin, tangan manusia menekan tombol setuju.",
+      "visual": "Ren berdiri di depan gerbang bertuliskan Izin, tangan manusia menekan tombol setuju.",
       "kamera": "Medium shot, sedikit low angle",
       "sfx": "klik tombol, gembok terbuka"
     },
@@ -61,7 +61,7 @@
       "no": 7,
       "duration": 6,
       "narasi": "Contoh: kamu minta rangkum berita, agent mencari, membaca, lalu menulis ringkasan.",
-      "visual": "Nova mencari di browser hologram, membaca artikel, lalu menulis ringkasan di kertas melayang.",
+      "visual": "Ren mencari di browser hologram, membaca artikel, lalu menulis ringkasan di kertas melayang.",
       "kamera": "Cut cepat tiga shot",
       "sfx": "ketik, swipe, tulis"
     },
@@ -69,7 +69,7 @@
       "no": 8,
       "duration": 5,
       "narasi": "Singkatnya: otak, tangan, dan siklus. Itu AI agent.",
-      "visual": "Tiga ikon menyatu di dada Nova, Nova melambai, judul muncul.",
+      "visual": "Tiga ikon menyatu di dada Ren, Ren melambai, judul muncul.",
       "kamera": "Pull back, hold di judul",
       "sfx": "chime penutup"
     }
