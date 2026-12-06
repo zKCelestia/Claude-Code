@@ -17,8 +17,11 @@
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
       #root { position: relative; width: 1080px; height: 1920px; font-family: var(--font-display); color: var(--ink); background: radial-gradient(900px 900px at 80% 10%, #1b2250 0%, var(--ground) 70%); }
       .scene { position: absolute; inset: 0; padding: 190px 90px; display: flex; flex-direction: column; justify-content: flex-start; gap: 32px; z-index: 2; }
-      #stage3d { position: absolute; left: 0; top: 840px; width: 1080px; height: 1080px; z-index: 1; }
-      #stage3d canvas { width: 1080px; height: 1080px; display: block; }
+      .char { position: absolute; z-index: 1; }
+      .char::before { content: ""; position: absolute; left: -90%; right: -90%; top: 5%; bottom: 0; background: radial-gradient(closest-side, rgba(129, 140, 248, 0.38), rgba(129, 140, 248, 0) 100%); z-index: -1; }
+      .char img { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
+      .badge { position: absolute; z-index: 1; width: 400px; height: 400px; border-radius: 50%; overflow: hidden; border: 6px solid var(--accent); background: radial-gradient(circle at 50% 30%, #2a3270 0%, #121836 80%); box-shadow: 0 0 60px rgba(110, 231, 183, 0.35); }
+      .badge img { position: absolute; left: 50%; bottom: -6px; width: 330px; transform: translateX(-50%); }
       .kicker { font-size: 38px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
       .big { font-size: 120px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; }
       .big em { font-style: normal; color: var(--accent); }
@@ -34,7 +37,15 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="14" data-width="1080" data-height="1920">
 
-      <div id="stage3d"><canvas id="c3d" width="1080" height="1080"></canvas></div>
+      <!-- Karakter: tampak depan (scene 1 dan 3), tampak samping (scene 2), plus stiker wajah -->
+      <div id="ch1" class="char clip" data-start="0" data-duration="4.5" data-track-index="1" style="left:185px;top:880px;width:350px;height:920px;"><img src="assets/char/front.png" alt="" /></div>
+      <div id="bd1" class="badge clip" data-start="0" data-duration="4.5" data-track-index="2" style="left:610px;top:1080px;"><img src="assets/char/head-neutral.png" alt="" /></div>
+
+      <div id="ch2" class="char clip" data-start="4.5" data-duration="6" data-track-index="1" style="left:790px;top:1040px;width:164px;height:760px;"><img src="assets/char/side.png" alt="" /></div>
+      <div id="bd2" class="badge clip" data-start="4.5" data-duration="6" data-track-index="2" style="left:130px;top:1280px;"><img src="assets/char/head-think.png" alt="" /></div>
+
+      <div id="ch3" class="char clip" data-start="10.5" data-duration="3.5" data-track-index="1" style="left:185px;top:880px;width:350px;height:920px;"><img src="assets/char/front.png" alt="" /></div>
+      <div id="bd3" class="badge clip" data-start="10.5" data-duration="3.5" data-track-index="2" style="left:610px;top:1080px;"><img src="assets/char/head-smile.png" alt="" /></div>
 
       <section id="s1" class="scene clip" data-start="0" data-duration="4.5" data-track-index="0">
         <div class="kicker" id="s1k">Gratis · Dari HP</div>
@@ -58,96 +69,6 @@
 
     </div>
 
-    <script>
-      // Robot 3D dibangun di modul di bawah; promise ini memberi tahu renderer kapan siap.
-      window.__hf = window.__hf || {};
-      window.__hf.buildReady = window.__hf.buildReady || {};
-      window.__hf.buildReady.robot = new Promise((res) => { window.__robotReady = res; });
-    </script>
-
-    <script type="module">
-      import * as THREE from "./lib/three/three.module.js";
-
-      const canvas = document.getElementById("c3d");
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
-      renderer.setPixelRatio(1);
-      renderer.setSize(1080, 1080, false);
-      renderer.setClearColor(0x000000, 0);
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-      camera.position.set(0, 0.2, 10.5);
-      camera.lookAt(0, 0, 0);
-
-      scene.add(new THREE.AmbientLight(0x8890c8, 0.9));
-      const key = new THREE.DirectionalLight(0xfff1de, 2.4); key.position.set(3, 5, 6); scene.add(key);
-      const rim = new THREE.DirectionalLight(0x6ee7b7, 2.0); rim.position.set(-5, 2, -4); scene.add(rim);
-      const fill = new THREE.DirectionalLight(0x818cf8, 0.9); fill.position.set(-4, -1, 5); scene.add(fill);
-
-      const white = new THREE.MeshStandardMaterial({ color: 0xeef0ff, roughness: 0.45, metalness: 0.1 });
-      const indigo = new THREE.MeshStandardMaterial({ color: 0x818cf8, roughness: 0.4, metalness: 0.25 });
-      const dark = new THREE.MeshStandardMaterial({ color: 0x0b1020, roughness: 0.25, metalness: 0.4 });
-      const glow = new THREE.MeshStandardMaterial({ color: 0x6ee7b7, emissive: 0x6ee7b7, emissiveIntensity: 1.6, roughness: 0.3 });
-
-      const mesh = (geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); return m; };
-
-      const robot = new THREE.Group();
-      scene.add(robot);
-
-      // Badan + cincin + lampu dada
-      robot.add(mesh(new THREE.CapsuleGeometry(0.62, 0.7, 12, 24), white, 0, -0.25, 0));
-      const ring = mesh(new THREE.TorusGeometry(0.64, 0.07, 12, 40), indigo, 0, -0.1, 0); ring.rotation.x = Math.PI / 2; robot.add(ring);
-      robot.add(mesh(new THREE.SphereGeometry(0.14, 20, 20), glow, 0, -0.35, 0.6));
-
-      // Kepala
-      const head = new THREE.Group(); head.position.set(0, 0.95, 0); robot.add(head);
-      const skull = mesh(new THREE.SphereGeometry(0.85, 36, 36), white); skull.scale.set(1.15, 0.95, 1); head.add(skull);
-      const visor = mesh(new THREE.SphereGeometry(0.66, 36, 36), dark, 0, 0.02, 0.38); visor.scale.set(1.15, 0.78, 0.7); head.add(visor);
-      const eyeL = mesh(new THREE.SphereGeometry(0.13, 20, 20), glow, -0.3, 0.05, 0.84);
-      const eyeR = mesh(new THREE.SphereGeometry(0.13, 20, 20), glow, 0.3, 0.05, 0.84);
-      head.add(eyeL, eyeR);
-      head.add(mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.5, 12), indigo, 0, 1.0, 0));
-      const bulb = mesh(new THREE.SphereGeometry(0.13, 20, 20), glow, 0, 1.3, 0); head.add(bulb);
-      head.add(mesh(new THREE.SphereGeometry(0.2, 16, 16), indigo, -1.0, 0, 0));
-      head.add(mesh(new THREE.SphereGeometry(0.2, 16, 16), indigo, 1.0, 0, 0));
-
-      // Lengan (pivot di bahu)
-      const makeArm = (x) => {
-        const g = new THREE.Group(); g.position.set(x, 0.2, 0);
-        g.add(mesh(new THREE.CapsuleGeometry(0.17, 0.7, 8, 16), white, 0, -0.45, 0));
-        g.add(mesh(new THREE.SphereGeometry(0.22, 16, 16), indigo, 0, -0.95, 0));
-        robot.add(g); return g;
-      };
-      const armL = makeArm(-0.8);
-      const armR = makeArm(0.8);
-
-      // Kaki
-      robot.add(mesh(new THREE.CapsuleGeometry(0.2, 0.18, 8, 16), indigo, -0.32, -1.55, 0));
-      robot.add(mesh(new THREE.CapsuleGeometry(0.2, 0.18, 8, 16), indigo, 0.32, -1.55, 0));
-
-      // Pose utama digerakkan timeline GSAP. Gerak idle (napas, kedip, goyang) murni fungsi waktu.
-      // Jangan ditimpa: objek ini dibuat skrip timeline dan dipakai bersama.
-      window.__robotState = window.__robotState || { x: 0, y: -0.45, s: 0.01, rotY: 0, wave: 0, tilt: 0 };
-
-      window.__renderRobot = (t) => {
-        const S = window.__robotState;
-        robot.position.set(S.x, S.y + Math.sin(t * 2.2) * 0.07, 0);
-        robot.scale.setScalar(S.s);
-        robot.rotation.y = S.rotY + Math.sin(t * 0.9) * 0.12;
-        head.rotation.z = S.tilt + Math.sin(t * 1.3) * 0.04;
-        head.rotation.y = Math.sin(t * 0.7) * 0.15;
-        armR.rotation.z = -S.wave * (1.9 + Math.sin(t * 9) * 0.3); // melambai
-        armL.rotation.z = 0.12 + Math.sin(t * 2.2) * 0.05;
-        const blink = (t % 2.4) > 2.25 ? 0.12 : 1; // kedip tiap 2,4 dtk
-        eyeL.scale.y = eyeR.scale.y = blink;
-        bulb.scale.setScalar(1 + Math.sin(t * 5) * 0.12);
-        renderer.render(scene, camera);
-      };
-
-      window.__renderRobot(0);
-      window.__robotReady();
-    </script>
 
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -167,23 +88,25 @@
       inUp("#s3k", 10.6); inUp("#s3t", 10.9, 0.8);
       tl.fromTo("#s3bi", { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "power1.inOut" }, 11.4);
 
-      // Karakter 3D: muncul, melambai, mengecil ke kanan saat langkah-langkah, kembali besar di akhir
-      const R = window.__robotState = window.__robotState || { x: 0, y: -0.45, s: 0.01, rotY: 0, wave: 0, tilt: 0 };
-      tl.fromTo(R, { s: 0.01, rotY: -1.2 }, { s: 1, rotY: 0, duration: 0.9, ease: "back.out(1.6)" }, 0.3);
-      tl.to(R, { wave: 1, duration: 0.4, ease: "power2.out" }, 1.3);
-      tl.to(R, { wave: 0, duration: 0.5, ease: "power2.inOut" }, 3.8);
-      tl.to(R, { s: 0.55, x: 1.7, y: -0.9, rotY: -0.5, tilt: 0.12, duration: 0.8, ease: "power3.inOut" }, 4.4);
-      tl.to(R, { s: 1, x: 0, y: -0.45, rotY: 0, tilt: 0, duration: 0.8, ease: "power3.inOut" }, 10.2);
-      tl.to(R, { wave: 1, duration: 0.4, ease: "power2.out" }, 11.2);
-      tl.to(R, { wave: 0, duration: 0.5, ease: "power2.inOut" }, 13.2);
+      // Karakter: masuk dari bawah (bounce), napas pelan, stiker wajah pop-up, lalu keluar
+      const enter = (sel, t, from) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, duration: 0.9, ease: "back.out(1.5)" }, t);
+      const breathe = (sel, t, n) => tl.fromTo(sel, { scaleY: 1 }, { scaleY: 1.014, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: n }, t);
+      const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0, rotation: -10 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.2)" }, t);
+
+      enter("#ch1 img", 0.3, { y: 400 }); breathe("#ch1 img", 1.3, 2); pop("#bd1", 1.4);
+      out(["#ch1 img", "#bd1"], 4.05);
+
+      enter("#ch2 img", 4.6, { x: 260 }); breathe("#ch2 img", 5.6, 3); pop("#bd2", 5.3);
+      out(["#ch2 img", "#bd2"], 10.0);
+
+      enter("#ch3 img", 10.6, { y: 400 }); breathe("#ch3 img", 11.6, 1); pop("#bd3", 11.2);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
 
       window.addEventListener("hf-seek", (e) => {
         const t = e.detail.time;
-        tl.time(t, true); // pose dihitung dari waktu saja
-        if (window.__renderRobot) window.__renderRobot(t);
+        tl.time(t, true); // semua pose dihitung dari waktu saja
       });
       tl.seek(0);
     </script>
