@@ -1,0 +1,5 @@
+{
+  "name": "btc",
+  "private": true,
+  "type": "module"
+}

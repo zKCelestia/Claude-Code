@@ -1,0 +1,135 @@
+{
+  "audio": "assets/narasi.mp3",
+  "audio_duration": 74.1,
+  "words": "data/whisper.json",
+  "handle": "@arsyacassano",
+  "poses": {
+    "point": "assets/pose/point.png",
+    "open": "assets/pose/open.png",
+    "shock": "assets/pose/shock.png",
+    "think": "assets/pose/think.png",
+    "stop": "assets/pose/stop.png",
+    "you": "assets/pose/you.png",
+    "shrug": "assets/pose/shrug.png",
+    "cross": "assets/pose/cross.png"
+  },
+  "chapters": [
+    {
+      "title": "Balik arah?",
+      "label": "Harga BTC",
+      "bg": "#bfe9d4", "desk": "#2f9e6b",
+      "narration": "Sabtu kemarin Bitcoin sempat jatuh ke empat puluh ribu delapan ratus dolar. Minggu malam ini, dia naik ke empat puluh tujuh ribu tiga ratus. Naik hampir enam belas persen dari titik terendah.",
+      "card": [
+        {"type": "chart", "at": "Sabtu kemarin", "up_at": "Minggu malam"},
+        {"type": "row", "label": "LOW SABTU", "value": "[r]$40.833[/r]", "at": "jatuh"},
+        {"type": "row", "label": "HIGH MINGGU", "value": "[g]$47.314[/g]", "at": "naik ke"},
+        {"type": "badge", "text": "+15,9% dari low", "color": "#2bb673", "at": "enam belas persen"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "point"},
+        {"at": "Minggu malam", "pose": "open"},
+        {"at": "Naik hampir", "pose": "shock"}
+      ],
+      "zoom": [{"at": "Naik hampir", "hold": 2.6}]
+    },
+    {
+      "title": "Short squeeze",
+      "label": "Istilahnya",
+      "bg": "#d8c6f0", "desk": "#8a63c9",
+      "narration": "Yang bikin naiknya secepat ini bukan kabar bagus baru. Ini namanya short squeeze. Banyak trader pasang taruhan harga bakal turun, pakai utang. Begitu harga malah naik, taruhan mereka dipaksa tutup, dan penutupan itu justru jadi order beli baru.",
+      "card": [
+        {"type": "strike", "text": "kabar bagus baru?", "at": "Yang bikin", "strike_at": "bukan kabar"},
+        {"type": "heading", "text": "Short squeeze.", "at": "namanya short"},
+        {"type": "line", "text": "SHORT = taruhan harga [r]turun[/r]", "at": "pasang taruhan"},
+        {"type": "line", "text": "harga naik → [r]dipaksa tutup[/r]", "at": "dipaksa tutup"},
+        {"type": "line", "text": "→ jadi order [g]BELI[/g]", "at": "jadi order"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "think"},
+        {"at": "Ini namanya", "pose": "point"},
+        {"at": "Banyak trader", "pose": "shrug"},
+        {"at": "Begitu harga", "pose": "shock"},
+        {"at": "dan penutupan", "pose": "open"}
+      ],
+      "zoom": [{"at": "Ini namanya", "hold": 2.0}]
+    },
+    {
+      "title": "Angka-angkanya",
+      "label": "Likuidasi short",
+      "bg": "#ecdcc0", "desk": "#b9823f",
+      "narration": "Dalam lima belas menit saja, seratus lima belas juta dolar posisi short terlikuidasi. Dalam empat jam, seratus tujuh puluh empat juta. Sehari penuh, hampir satu miliar dolar, seratus tujuh puluh tiga ribu trader kena.",
+      "card": [
+        {"type": "row", "label": "15 MENIT", "value": "[r]$115 JT[/r]", "at": "seratus lima belas"},
+        {"type": "small", "text": "total short crypto, bukan khusus BTC", "at": "posisi short"},
+        {"type": "row", "label": "4 JAM", "value": "[r]$174 JT[/r]", "at": "seratus tujuh puluh empat"},
+        {"type": "row", "label": "24 JAM", "value": "[r]~$947 JT[/r]", "at": "hampir satu miliar"},
+        {"type": "line", "text": "[y]173 rb trader[/y] kena", "at": "seratus tujuh puluh tiga"},
+        {"type": "stamp", "text": "15 menit", "at": "terlikuidasi"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "shock"},
+        {"at": "Dalam empat jam", "pose": "point"},
+        {"at": "Sehari penuh", "pose": "shock"},
+        {"at": "trader kena", "pose": "cross"}
+      ],
+      "zoom": [{"at": "Sehari penuh", "hold": 2.4}]
+    },
+    {
+      "title": "Kenapa naik?",
+      "label": "Penyebabnya",
+      "bg": "#f3e39c", "desk": "#d69a1e",
+      "narration": "Rumor kuantum yang bikin panik sudah dibantah OpenAI, dan bos BitGo bilang tidak ada konfirmasi briefing dari pemerintah Amerika. Pasar juga sudah kelewat jenuh jual, dan akhir pekan pasarnya tipis, jadi sekali harga tembus, naiknya gampang dipercepat.",
+      "card": [
+        {"type": "line", "text": "Rumor kuantum [g]DIBANTAH[/g]", "at": "dibantah"},
+        {"type": "small", "text": "OpenAI · bos BitGo: tak ada konfirmasi briefing", "at": "bos BitGo"},
+        {"type": "line", "text": "Pasar [r]oversold[/r] (jenuh jual)", "at": "jenuh jual"},
+        {"type": "line", "text": "Akhir pekan = pasar [y]tipis[/y]", "at": "pasarnya tipis"},
+        {"type": "badge", "text": "Bukan kabar bagus baru", "color": "#ff8a1f", "at": "gampang dipercepat"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "think"},
+        {"at": "dan bos", "pose": "point"},
+        {"at": "Pasar juga", "pose": "shrug"},
+        {"at": "jadi sekali", "pose": "open"}
+      ]
+    },
+    {
+      "title": "Tapi hati-hati",
+      "label": "Belum aman",
+      "bg": "#f5c6c2", "desk": "#c9443d",
+      "narration": "Tapi jangan buru-buru senang. Dalam lima sesi Bitcoin masih turun dua puluh enam persen, sebulan turun empat puluh dua persen. ETF masih keluar satu koma dua lima miliar dolar dalam dua hari. Dan Rabu besok, The Fed kemungkinan malah naikkan suku bunga.",
+      "card": [
+        {"type": "row", "label": "5 SESI", "value": "[r]-26%[/r]", "at": "dua puluh enam"},
+        {"type": "row", "label": "1 BULAN", "value": "[r]-42%[/r]", "at": "empat puluh dua"},
+        {"type": "row", "label": "ETF KELUAR", "value": "[r]$1,25 M[/r]", "at": "satu koma"},
+        {"type": "row", "label": "FED 9 DES", "value": "NAIK 25 BPS?", "at": "naikkan suku"},
+        {"type": "stamp", "text": "Belum aman", "at": "suku bunga"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "stop"},
+        {"at": "Dalam lima sesi", "pose": "cross"},
+        {"at": "ETF masih", "pose": "point"},
+        {"at": "Dan Rabu", "pose": "think"}
+      ],
+      "zoom": [{"at": "Tapi jangan", "hold": 1.8}]
+    },
+    {
+      "title": "Giliranmu",
+      "label": "Komen dong",
+      "bg": "#c4ddf4", "desk": "#3a78c2",
+      "narration": "Jadi menurut kamu, ini sudah titik balik, atau cuma pantulan sebelum turun lagi? Tulis di komentar!",
+      "card": [
+        {"type": "heading", "text": "Bottom is in?", "at": "titik balik"},
+        {"type": "heading", "text": "[r]Atau dead cat bounce?[/r]", "at": "cuma pantulan"},
+        {"type": "badge", "text": "Tulis di komentar", "color": "#ff8a1f", "at": "Tulis di"},
+        {"type": "small", "text": "Bukan saran investasi, rangkuman berita saja.", "at": "Tulis di"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "you"},
+        {"at": "atau cuma", "pose": "shrug"},
+        {"at": "Tulis di", "pose": "you"}
+      ],
+      "zoom": [{"at": "Tulis di", "hold": 2.2}]
+    }
+  ]
+}

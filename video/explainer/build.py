@@ -1,0 +1,328 @@
+"""Generator video explainer vertikal (gaya kartu + karakter + caption per kata) untuk HyperFrames.
+
+Pakai:
+    python video/explainer/build.py video/btc/spec.json
+lalu render di folder proyek:
+    node .claude/skills/hyperframes/scripts/plugin-cli.mjs render --quality looks -o out.mp4
+
+Masukan (spec.json):
+- audio: file narasi (relatif ke folder proyek), words: timing Whisper [{w, s, e}]
+- chapters: tiap bab punya narasi (teks persis naskah), judul, warna, kartu, pose, zoom.
+Teks caption diambil dari naskah; timing diambil dari Whisper lalu diselaraskan.
+"""
+from __future__ import annotations
+
+import difflib
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+W, H = 1080, 1920
+
+
+# ---------- penyelarasan naskah <-> Whisper ----------
+
+def norm(t: str) -> str:
+    return re.sub(r"[^0-9a-z]", "", t.lower())
+
+
+def align(script_tokens: list[str], whisper: list[dict]) -> list[tuple[float, float]]:
+    """Beri tiap token naskah waktu (mulai, selesai). Token yang tak cocok diinterpolasi."""
+    a = [norm(t) for t in script_tokens]
+    b = [norm(w["w"]) for w in whisper]
+    times: list[tuple[float, float] | None] = [None] * len(a)
+    sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            w = whisper[blk.b + k]
+            times[blk.a + k] = (float(w["s"]), float(w["e"]))
+    # isi celah: bagi rentang di antara jangkar menurut panjang huruf
+    i = 0
+    end_audio = float(whisper[-1]["e"]) if whisper else 0.0
+    while i < len(a):
+        if times[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(a) and times[j] is None:
+            j += 1
+        t0 = times[i - 1][1] if i > 0 else 0.0
+        t1 = times[j][0] if j < len(a) else end_audio
+        lens = [max(1, len(a[k])) for k in range(i, j)]
+        tot = sum(lens)
+        cur = t0
+        for k, ln in zip(range(i, j), lens):
+            d = (t1 - t0) * ln / tot
+            times[k] = (cur, cur + d)
+            cur += d
+        i = j
+    return times  # type: ignore[return-value]
+
+
+# ---------- markup kecil ----------
+
+def mk(text: str) -> str:
+    """[g]hijau[/g], [r]merah[/r], [y]kuning[/y]; sisanya di-escape."""
+    s = html.escape(text)
+    for tag, cls in (("g", "cg"), ("r", "cr"), ("y", "cy")):
+        s = s.replace(f"[{tag}]", f'<span class="{cls}">').replace(f"[/{tag}]", "</span>")
+    return s
+
+
+def caption_word(tok: str) -> str:
+    return re.sub(r"[.,!?;:]+$", "", tok)
+
+
+# ---------- pembangun ----------
+
+class Cues:
+    def __init__(self, tokens, times, start_idx, end_idx):
+        self.tokens, self.times, self.a, self.b = tokens, times, start_idx, end_idx
+
+    def at(self, phrase: str) -> float:
+        p = [norm(x) for x in phrase.split()]
+        toks = [norm(t) for t in self.tokens]
+        for i in range(self.a, self.b - len(p) + 1):
+            if toks[i:i + len(p)] == p:
+                return self.times[i][0]
+        raise SystemExit(f"cue tidak ketemu di bab: {phrase!r}")
+
+
+def build(spec_path: Path) -> Path:
+    spec = json.loads(spec_path.read_text())
+    proj = spec_path.parent
+    whisper = json.loads((proj / spec["words"]).read_text())
+    audio_dur = float(spec["audio_duration"])
+    handle = spec.get("handle", "")
+    poses = spec["poses"]  # {nama: path}
+
+    # token naskah per bab
+    tokens, ranges = [], []
+    for ch in spec["chapters"]:
+        t = ch["narration"].split()
+        ranges.append((len(tokens), len(tokens) + len(t)))
+        tokens += t
+    times = align(tokens, whisper)
+
+    n = len(spec["chapters"])
+    starts = []
+    for k, (a, _) in enumerate(ranges):
+        starts.append(0.0 if k == 0 else max(0.0, times[a][0] - 0.12))
+    total = round(audio_dur + 1.2, 2)
+    ends = starts[1:] + [total]
+
+    css, body, js, audio = [], [], [], []
+    sfx_n = 0
+
+    def sfx(kind: str, t: float, dur: float):
+        nonlocal sfx_n
+        sfx_n += 1
+        audio.append(f'<audio id="sfx{sfx_n}" src="assets/sfx/{kind}.wav" data-start="{t:.3f}" data-duration="{dur}" data-track-index="9"></audio>')
+
+    # --- latar, label, kartu per bab ---
+    for k, ch in enumerate(spec["chapters"]):
+        t0, t1 = starts[k], ends[k]
+        cid = f"c{k}"
+        col, line = ch["bg"], ch.get("stripe", "rgba(0,0,0,0.05)")
+        cue = Cues(tokens, times, *ranges[k])
+        body.append(f'<div id="{cid}bg" class="bg" style="background:repeating-linear-gradient(90deg,{col} 0 34px,{line} 34px 37px);"></div>')
+        body.append(f'<div id="{cid}desk" class="desk" style="background:{ch.get("desk", "#2f9e6b")};"><i></i></div>')
+        body.append(f'<div id="{cid}tag" class="tag">{k:02d} · {html.escape(ch["title"])}</div>')
+        if handle:
+            body.append(f'<div id="{cid}handle" class="handle">• {html.escape(handle)}</div>')
+        body.append(f'<div id="{cid}pill" class="pill">{k + 1}/{n}</div>')
+
+        items_html = []
+        for j, it in enumerate(ch.get("card", [])):
+            iid = f"{cid}i{j}"
+            kind = it["type"]
+            if kind == "heading":
+                items_html.append(f'<div id="{iid}" class="it h">{mk(it["text"])}</div>')
+            elif kind == "line":
+                items_html.append(f'<div id="{iid}" class="it ln">{mk(it["text"])}</div>')
+            elif kind == "small":
+                items_html.append(f'<div id="{iid}" class="it sm">{mk(it["text"])}</div>')
+            elif kind == "strike":
+                items_html.append(f'<div id="{iid}" class="it ln st"><span>{mk(it["text"])}<b id="{iid}x"></b></span></div>')
+            elif kind == "row":
+                items_html.append(f'<div id="{iid}" class="it row"><span class="k">{mk(it["label"])}</span><span class="v">{mk(it["value"])}</span></div>')
+            elif kind == "badge":
+                items_html.append(f'<div id="{iid}" class="it bw"><span class="badge" style="background:{it.get("color", "#ff8a1f")}">{mk(it["text"])}</span></div>')
+            elif kind == "stamp":
+                items_html.append(f'<div id="{iid}" class="stamp">{mk(it["text"])}</div>')
+            elif kind == "chart":
+                items_html.append(
+                    f'<div id="{iid}" class="it chart"><svg viewBox="0 0 860 200" width="860" height="200">'
+                    f'<polyline id="{iid}d" points="10,40 120,70 230,60 330,120 430,175" fill="none" stroke="#e5484d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>'
+                    f'<polyline id="{iid}u" points="430,175 540,140 640,120 740,60 850,15" fill="none" stroke="#2bb673" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>'
+                    f'</svg></div>')
+            else:
+                raise SystemExit(f"jenis kartu tak dikenal: {kind}")
+
+            at = cue.at(it["at"]) if "at" in it else t0 + 0.35
+            if kind == "stamp":
+                js.append(f'tl.fromTo("#{iid}",{{opacity:0,scale:1.8,rotation:-14}},{{opacity:1,scale:1,rotation:-9,duration:0.28,ease:"power4.in"}},{at:.3f});')
+                sfx("stamp", at + 0.25, 0.3)
+            elif kind == "chart":
+                js.append(f'tl.set("#{iid}",{{opacity:1}},{at:.3f});')
+                js.append(f'tl.fromTo("#{iid}d",{{strokeDasharray:1,strokeDashoffset:1}},{{strokeDashoffset:0,duration:0.9,ease:"power2.in"}},{at:.3f});')
+                up = cue.at(it["up_at"]) if "up_at" in it else at + 1.2
+                js.append(f'tl.fromTo("#{iid}u",{{strokeDasharray:1,strokeDashoffset:1}},{{strokeDashoffset:0,duration:0.8,ease:"power2.out"}},{up:.3f});')
+            else:
+                js.append(f'tl.fromTo("#{iid}",{{opacity:0,y:24}},{{opacity:1,y:0,duration:0.3,ease:"back.out(2)"}},{at:.3f});')
+                sfx("pop", at, 0.15)
+            if kind == "strike":
+                sa = cue.at(it["strike_at"])
+                js.append(f'tl.fromTo("#{iid}x",{{scaleX:0}},{{scaleX:1,duration:0.3,ease:"power2.out"}},{sa:.3f});')
+                js.append(f'tl.to("#{iid}",{{color:"#9a9a9a",duration:0.2}},{sa:.3f});')
+
+        body.append(f'<div id="{cid}card" class="card"><div class="lab">{html.escape(ch["label"])}</div>{"".join(items_html)}</div>')
+
+        # tampil/sembunyi bab
+        grp = [f"#{cid}bg", f"#{cid}tag", f"#{cid}pill", f"#{cid}card"] + ([f"#{cid}handle"] if handle else [])
+        js.append(f'tl.set({json.dumps(grp)},{{opacity:1}},{t0:.3f});')
+        if k < n - 1:
+            js.append(f'tl.set({json.dumps(grp + [f"#{cid}desk"])},{{opacity:0}},{t1:.3f});')
+        js.append(f'tl.fromTo("#{cid}tag",{{x:-420}},{{x:0,duration:0.35,ease:"power3.out"}},{t0:.3f});')
+        js.append(f'tl.fromTo("#{cid}card",{{y:-60,rotation:-4,scale:0.92}},{{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"}},{t0 + 0.05:.3f});')
+        if k > 0:
+            sfx("whoosh", max(0.0, t0 - 0.1), 0.6)
+
+        # pose
+        for p in ch["poses"]:
+            pt = t0 if p["at"] == "_start" else cue.at(p["at"])
+            js.append(f'pose("{p["pose"]}",{pt:.3f});')
+        # zoom + meja
+        for z in ch.get("zoom", []):
+            za = cue.at(z["at"])
+            zb = za + float(z.get("hold", 2.5))
+            js.append(f'tl.to("#charwrap",{{scale:1.32,duration:0.25,ease:"power3.out"}},{za:.3f});')
+            js.append(f'tl.fromTo("#{cid}desk",{{opacity:1,y:420}},{{y:0,duration:0.25,ease:"power3.out"}},{za:.3f});')
+            js.append(f'tl.to("#charwrap",{{scale:1,duration:0.3,ease:"power3.inOut"}},{zb:.3f});')
+            js.append(f'tl.to("#{cid}desk",{{y:420,duration:0.3,ease:"power3.inOut"}},{zb:.3f});')
+
+    # --- karakter ---
+    imgs = "".join(f'<img id="p_{name}" class="pose" src="{html.escape(src)}" alt="" />' for name, src in poses.items())
+    body.append(f'<div id="charwrap"><div id="breath">{imgs}</div></div>')
+
+    # --- caption chip per kata ---
+    chunks, cur = [], []
+    for i, tok in enumerate(tokens):
+        cur.append(i)
+        if len(cur) == 3 or re.search(r"[.,!?;:]$", tok) or any(i + 1 == r[0] for r in ranges):
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    cap = []
+    for ci, ch_idx in enumerate(chunks):
+        chips = "".join(f'<span id="w{i}" class="chip">{html.escape(caption_word(tokens[i]))}</span>' for i in ch_idx)
+        cap.append(f'<div id="k{ci}" class="chunk">{chips}</div>')
+        a = times[ch_idx[0]][0]
+        b = times[chunks[ci + 1][0]][0] if ci + 1 < len(chunks) else total
+        b = min(b, times[ch_idx[-1]][1] + 0.9)
+        js.append(f'tl.set("#k{ci}",{{opacity:1}},{a:.3f});tl.set("#k{ci}",{{opacity:0}},{b:.3f});')
+        js.append(f'tl.fromTo("#k{ci}",{{scale:0.9}},{{scale:1,duration:0.15,ease:"back.out(3)"}},{a:.3f});')
+        for i in ch_idx:
+            js.append(f'tl.set("#w{i}",{{backgroundColor:"#ffd43b",color:"#111"}},{times[i][0]:.3f});')
+            js.append(f'tl.set("#w{i}",{{backgroundColor:"#ffffff",color:"#111"}},{times[i][1]:.3f});')
+    body.append(f'<div id="caps">{"".join(cap)}</div>')
+
+    audio.insert(0, f'<audio id="vo" src="{html.escape(spec["audio"])}" data-start="0" data-duration="{audio_dur:.2f}" data-track-index="8"></audio>')
+
+    page = TEMPLATE.format(
+        W=W, H=H, total=total,
+        body="\n      ".join(body + audio),
+        js="\n      ".join(js),
+        first_pose=spec["chapters"][0]["poses"][0]["pose"],
+    )
+    out = proj / "index.html"
+    out.write_text(page)
+    for name, content in (("hyperframes.json", HF_JSON), ("meta.json", json.dumps({"id": proj.name, "name": proj.name})),
+                          ("package.json", json.dumps({"name": proj.name, "private": True, "type": "module"}, indent=2))):
+        p = proj / name
+        if not p.exists():
+            p.write_text(content)
+    print(f"OK {out}  durasi {total}s  bab {n}  kata {len(tokens)}  chunk {len(chunks)}  sfx {sfx_n}")
+    for k in range(n):
+        print(f"  bab {k:02d} {starts[k]:6.2f} - {ends[k]:6.2f}  {spec['chapters'][k]['title']}")
+    return out
+
+
+HF_JSON = json.dumps({
+    "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
+    "paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"},
+    "media": {"autoProxy": True},
+}, indent=2)
+
+TEMPLATE = """<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={W}, height={H}" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: #cfeee0; }}
+      #root {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; font-family: "Poppins", sans-serif; color: #111; }}
+      .bg {{ position: absolute; inset: 0; opacity: 0; }}
+      .tag {{ position: absolute; left: 56px; top: 110px; z-index: 6; opacity: 0; background: #151515; color: #fff; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 50px; letter-spacing: 0.02em; padding: 8px 26px 10px; transform: rotate(-1.2deg); box-shadow: 6px 6px 0 rgba(0,0,0,0.22); text-transform: uppercase; }}
+      .handle {{ position: absolute; left: 62px; top: 196px; z-index: 6; opacity: 0; background: #2f6bff; color: #fff; font-weight: 700; font-size: 24px; padding: 4px 14px; border-radius: 8px; }}
+      .pill {{ position: absolute; right: 56px; top: 118px; z-index: 6; opacity: 0; background: #fff; border: 4px solid #151515; border-radius: 40px; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 36px; padding: 2px 24px; }}
+      .card {{ position: absolute; left: 60px; width: 960px; top: 290px; z-index: 5; opacity: 0; background: #fff; border: 5px solid #151515; border-radius: 20px; box-shadow: 12px 12px 0 #151515; padding: 54px 52px 40px; transform: rotate(-0.8deg); }}
+      .lab {{ position: absolute; top: -26px; left: 44px; background: #fff; border: 4px solid #151515; border-radius: 16px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 26px; padding: 2px 16px; text-transform: uppercase; letter-spacing: 0.06em; }}
+      .it {{ opacity: 0; }}
+      .h {{ font-family: "Archivo Black", sans-serif; font-size: 76px; line-height: 1.04; text-transform: uppercase; margin: 6px 0 10px; }}
+      .ln {{ font-weight: 700; font-size: 46px; line-height: 1.25; margin: 6px 0; }}
+      .sm {{ font-size: 30px; color: #666; margin: 4px 0 8px; }}
+      .st span {{ position: relative; display: inline-block; }}
+      .st b {{ position: absolute; left: -6px; right: -6px; top: 52%; height: 8px; background: #e5484d; border-radius: 4px; transform-origin: left center; transform: scaleX(0); }}
+      .row {{ display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px dashed #d8d8d8; padding: 10px 0; }}
+      .row .k {{ font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; color: #555; }}
+      .row .v {{ font-family: "Archivo Black", sans-serif; font-size: 62px; }}
+      .bw {{ margin-top: 18px; }}
+      .badge {{ display: inline-block; color: #fff; border: 4px solid #151515; border-radius: 40px; font-family: "Archivo Black", sans-serif; font-size: 32px; padding: 6px 26px; box-shadow: 4px 4px 0 #151515; text-transform: uppercase; }}
+      .chart {{ margin: 0 0 6px; }}
+      .stamp {{ position: absolute; right: 26px; bottom: -40px; opacity: 0; border: 8px solid #e5484d; color: #e5484d; font-family: "Archivo Black", sans-serif; font-size: 52px; padding: 4px 22px; border-radius: 12px; background: rgba(255,255,255,0.9); text-transform: uppercase; }}
+      .cg {{ color: #1f9d5c; }} .cr {{ color: #e5484d; }} .cy {{ background: #ffd43b; padding: 0 8px; border-radius: 6px; }}
+      #charwrap {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; z-index: 2; transform-origin: 540px 930px; }}
+      #breath {{ position: absolute; inset: 0; transform-origin: 540px 1920px; }}
+      .pose {{ position: absolute; left: 90px; top: 760px; width: 900px; opacity: 0; transform-origin: 50% 40%; }}
+      .desk {{ position: absolute; left: 0; right: 0; bottom: 0; height: 400px; z-index: 3; opacity: 0; border-top: 10px solid rgba(0,0,0,0.25); }}
+      .desk i {{ position: absolute; left: 0; right: 0; top: 0; height: 26px; background: rgba(255,255,255,0.18); }}
+      #caps {{ position: absolute; left: 0; right: 0; top: 1600px; height: 120px; z-index: 7; }}
+      .chunk {{ position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; gap: 16px; opacity: 0; }}
+      .chip {{ display: inline-block; background: rgba(255,255,255,0.7); color: #8a8a8a; font-weight: 800; font-size: 58px; line-height: 1; padding: 14px 24px 16px; border: 4px solid #151515; border-radius: 16px; box-shadow: 5px 5px 0 #151515; }}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{W}" data-height="{H}">
+      {body}
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {{}};
+      const tl = gsap.timeline({{ paused: true }});
+      const POSES = Array.from(document.querySelectorAll(".pose")).map((e) => "#" + e.id);
+      function pose(name, t) {{
+        tl.set(POSES, {{ opacity: 0 }}, t);
+        tl.set("#p_" + name, {{ opacity: 1 }}, t);
+        tl.fromTo("#p_" + name, {{ y: 26, scale: 0.97 }}, {{ y: 0, scale: 1, duration: 0.25, ease: "back.out(2.4)" }}, t);
+      }}
+      // napas pelan sepanjang video
+      tl.fromTo("#breath", {{ scaleY: 1 }}, {{ scaleY: 1.012, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: Math.floor({total} / 1.4) }}, 0);
+      {js}
+      window.__timelines["main"] = tl;
+      window.addEventListener("hf-seek", (e) => tl.time(e.detail.time, true));
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+"""
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("pakai: python video/explainer/build.py <spec.json>")
+    build(Path(sys.argv[1]))
