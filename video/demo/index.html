@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b1020;
+        --ink: #f4f6ff;
+        --muted: #8f99c2;
+        --accent: #6ee7b7;
+        --accent2: #818cf8;
+        --font-display: sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: var(--font-display); color: var(--ink); background: radial-gradient(900px 900px at 80% 10%, #1b2250 0%, var(--ground) 70%); }
+      .scene { position: absolute; inset: 0; padding: 160px 90px; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+      .kicker { font-size: 38px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+      .big { font-size: 120px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; }
+      .big em { font-style: normal; color: var(--accent); }
+      .sub { font-size: 46px; line-height: 1.3; color: var(--muted); }
+      .step { display: flex; align-items: center; gap: 36px; padding: 34px 40px; border-radius: 28px; background: rgba(129, 140, 248, 0.12); border: 2px solid rgba(129, 140, 248, 0.35); }
+      .num { width: 84px; height: 84px; border-radius: 50%; background: var(--accent2); color: #0b1020; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; flex: none; }
+      .step b { display: block; font-size: 50px; }
+      .step span { font-size: 34px; color: var(--muted); }
+      .bar { height: 10px; width: 100%; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; }
+      .bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform-origin: left center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14" data-width="1080" data-height="1920">
+
+      <section id="s1" class="scene clip" data-start="0" data-duration="4.5" data-track-index="0">
+        <div class="kicker" id="s1k">Gratis · Dari HP</div>
+        <div class="big" id="s1t">Bikin video <em>motion</em> tanpa editor.</div>
+        <div class="sub" id="s1s">Satu link referensi, satu workflow otomatis.</div>
+      </section>
+
+      <section id="s2" class="scene clip" data-start="4.5" data-duration="6" data-track-index="0">
+        <div class="kicker" id="s2k">Alur kerja</div>
+        <div class="step" id="st1"><div class="num">1</div><div><b>Naskah &amp; scene</b><span>Agent menyusun cerita</span></div></div>
+        <div class="step" id="st2"><div class="num">2</div><div><b>Render animasi</b><span>HyperFrames: kode jadi video</span></div></div>
+        <div class="step" id="st3"><div class="num">3</div><div><b>Suara &amp; caption</b><span>Gemini VO + Whisper</span></div></div>
+        <div class="step" id="st4"><div class="num">4</div><div><b>Gabung</b><span>FFmpeg jadi MP4</span></div></div>
+      </section>
+
+      <section id="s3" class="scene clip" data-start="10.5" data-duration="3.5" data-track-index="0">
+        <div class="kicker" id="s3k">Siap pakai</div>
+        <div class="big" id="s3t">Kirim link,<br /><em>terima video.</em></div>
+        <div class="bar" id="s3b"><i id="s3bi"></i></div>
+      </section>
+
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const inUp = (sel, t, d = 0.6) => tl.fromTo(sel, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+      const out = (sels, t) => tl.to(sels, { opacity: 0, y: -40, duration: 0.4, ease: "power2.in" }, t);
+
+      // Scene 1
+      inUp("#s1k", 0.1); inUp("#s1t", 0.4, 0.8); inUp("#s1s", 1.2);
+      out(["#s1k", "#s1t", "#s1s"], 4.0);
+
+      // Scene 2
+      inUp("#s2k", 4.6);
+      ["#st1", "#st2", "#st3", "#st4"].forEach((s, i) => inUp(s, 5.0 + i * 1.0));
+      out(["#s2k", "#st1", "#st2", "#st3", "#st4"], 10.0);
+
+      // Scene 3
+      inUp("#s3k", 10.6); inUp("#s3t", 10.9, 0.8);
+      tl.fromTo("#s3bi", { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "power1.inOut" }, 11.4);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
