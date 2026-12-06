@@ -1,0 +1,397 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 29 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/Claude-Code/projects/ai-agent-explainer/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"caps\"> is a timeline element that contains nested <div id=\"cg0\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#caps",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/Claude-Code/projects/ai-agent-explainer/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"caps\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#cg1",
+        "dataAttributes": {
+          "data-start": "2.18",
+          "data-duration": "3.0"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 190.94,
+          "y": 996.42,
+          "width": 698.12,
+          "height": 286.78
+        },
+        "time": 2.75,
+        "rect": {
+          "left": 190.94,
+          "top": 996.42,
+          "right": 889.06,
+          "bottom": 1283.2,
+          "width": 698.12,
+          "height": 286.78
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AI agent benar-benar mengerjakan.",
+        "message": "<div> \"AI agent benar-benar mengerjakan.\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.75,
+        "lastSeen": 2.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.75
+        ]
+      },
+      {
+        "selector": "#cg7",
+        "dataAttributes": {
+          "data-start": "13.0",
+          "data-duration": "1.78"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 165.81,
+          "y": 1042.61,
+          "width": 748.36,
+          "height": 194.39
+        },
+        "time": 13.75,
+        "rect": {
+          "left": 165.81,
+          "top": 1042.61,
+          "right": 914.17,
+          "bottom": 1237,
+          "width": 748.36,
+          "height": 194.39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Di dalamnya ada otak,",
+        "message": "<div> \"Di dalamnya ada otak,\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.75,
+        "lastSeen": 13.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.75
+        ]
+      },
+      {
+        "selector": "#cg14",
+        "dataAttributes": {
+          "data-start": "24.72",
+          "data-duration": "1.16"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 246.39,
+          "y": 1101.95,
+          "width": 587.22,
+          "height": 98.18
+        },
+        "time": 24.75,
+        "rect": {
+          "left": 246.39,
+          "top": 1101.95,
+          "right": 833.61,
+          "bottom": 1200.13,
+          "width": 587.22,
+          "height": 98.18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "jalankan tool.",
+        "message": "<div> \"jalankan tool.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.75,
+        "lastSeen": 24.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.75
+        ]
+      },
+      {
+        "selector": "#cg17",
+        "dataAttributes": {
+          "data-start": "29.76",
+          "data-duration": "1.62"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 239.78,
+          "y": 1042.61,
+          "width": 600.44,
+          "height": 194.39
+        },
+        "time": 30.25,
+        "rect": {
+          "left": 239.78,
+          "top": 1042.61,
+          "right": 840.22,
+          "bottom": 1237,
+          "width": 600.44,
+          "height": 194.39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "sampai tugas selesai.",
+        "message": "<div> \"sampai tugas selesai.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 30.25,
+        "lastSeen": 30.25,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.25
+        ]
+      },
+      {
+        "selector": "#cg20",
+        "dataAttributes": {
+          "data-start": "35.34",
+          "data-duration": "1.44"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 179.72,
+          "y": 1088.8,
+          "width": 720.56,
+          "height": 102
+        },
+        "time": 35.75,
+        "rect": {
+          "left": 179.72,
+          "top": 1088.8,
+          "right": 900.28,
+          "bottom": 1190.8,
+          "width": 720.56,
+          "height": 102
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "dan izin darimu.",
+        "message": "<div> \"dan izin darimu.\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 35.75,
+        "lastSeen": 35.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.75
+        ]
+      },
+      {
+        "selector": "#cg23",
+        "dataAttributes": {
+          "data-start": "41.22",
+          "data-duration": "2.56"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 224.89,
+          "y": 1013.04,
+          "width": 630.22,
+          "height": 276.03
+        },
+        "time": 41.25,
+        "rect": {
+          "left": 224.89,
+          "top": 1013.04,
+          "right": 855.11,
+          "bottom": 1289.07,
+          "width": 630.22,
+          "height": 276.03
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "membaca, lalu menulis ringkasan.",
+        "message": "<div> \"membaca, lalu menulis ringkasan.\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 41.25,
+        "lastSeen": 41.25,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          41.25
+        ]
+      },
+      {
+        "selector": "#cg25",
+        "dataAttributes": {
+          "data-start": "45.82",
+          "data-duration": "1.67"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 271.7,
+          "y": 1042.61,
+          "width": 536.6,
+          "height": 194.39
+        },
+        "time": 46.75,
+        "rect": {
+          "left": 271.7,
+          "top": 1042.61,
+          "right": 808.3,
+          "bottom": 1237,
+          "width": 536.6,
+          "height": 194.39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "tangan, dan siklus.",
+        "message": "<div> \"tangan, dan siklus.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 46.75,
+        "lastSeen": 46.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          46.75
+        ]
+      }
+    ],
+    "duration": 49.5,
+    "samples": [
+      2.75,
+      8.25,
+      13.75,
+      19.25,
+      24.75,
+      30.25,
+      35.75,
+      41.25,
+      46.75
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 7,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.75,
+      13.75,
+      24.75,
+      35.75,
+      46.75
+    ],
+    "checked": 5,
+    "passed": 5
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 396
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

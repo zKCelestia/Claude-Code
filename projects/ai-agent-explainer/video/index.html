@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground:#07041a; --ink:#ffffff; --accent:#8be9ff; --font-display:"Arial Black","Helvetica Neue",Arial,sans-serif; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:var(--ground); }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--ground); font-family:var(--font-display); }
+      .vid { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+      #shade { position:absolute; left:0; right:0; bottom:0; height:900px; background:linear-gradient(to top, rgba(7,4,26,.78), rgba(7,4,26,0)); }
+      #caps { position:absolute; inset:0; }
+      .cap { position:absolute; left:132px; width:756px; top:1090px; height:150px; display:flex; align-items:center; justify-content:center; text-align:center;
+        font-size:68px; line-height:1.1; font-weight:900; color:var(--ink); letter-spacing:-0.01em;
+        text-shadow:0 0 6px rgba(0,0,0,.9), 0 4px 18px rgba(0,0,0,.7), 0 0 28px rgba(139,233,255,.55); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="49.5" data-width="1080" data-height="1920">
+      <video id="v1" class="clip vid" data-start="0" data-duration="5.2" data-track-index="0" src="assets/clips/scene01.mp4" muted playsinline></video>
+      <video id="v2" class="clip vid" data-start="5.2" data-duration="7.7" data-track-index="0" src="assets/clips/scene02.mp4" muted playsinline></video>
+      <video id="v3" class="clip vid" data-start="12.9" data-duration="7.0" data-track-index="0" src="assets/clips/scene03.mp4" muted playsinline></video>
+      <video id="v4" class="clip vid" data-start="19.9" data-duration="6.0" data-track-index="0" src="assets/clips/scene04.mp4" muted playsinline></video>
+      <video id="v5" class="clip vid" data-start="25.9" data-duration="5.5" data-track-index="0" src="assets/clips/scene05.mp4" muted playsinline></video>
+      <video id="v6" class="clip vid" data-start="31.4" data-duration="5.4" data-track-index="0" src="assets/clips/scene06.mp4" muted playsinline></video>
+      <video id="v7" class="clip vid" data-start="36.8" data-duration="7.0" data-track-index="0" src="assets/clips/scene07.mp4" muted playsinline></video>
+      <video id="v8" class="clip vid" data-start="43.8" data-duration="5.7" data-track-index="0" src="assets/clips/scene08.mp4" muted playsinline></video>
+      <div id="shade" class="clip" data-start="0" data-duration="49.5" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="49.5" data-track-index="3" data-track-kind="captions">
+      <div id="cg0" class="cap clip" data-start="0.1" data-duration="1.83">Chatbot cuma menjawab.</div>
+      <div id="cg1" class="cap clip" data-start="2.18" data-duration="1.9">AI agent benar‑benar</div>
+      <div id="cg2" class="cap clip" data-start="4.1" data-duration="1.08">mengerjakan.</div>
+      <div id="cg3" class="cap clip" data-start="5.3" data-duration="1.11">Bedanya satu:</div>
+      <div id="cg4" class="cap clip" data-start="6.74" data-duration="1.43">agent punya tangan.</div>
+      <div id="cg5" class="cap clip" data-start="8.42" data-duration="0.94">Dia bisa memakai</div>
+      <div id="cg6" class="cap clip" data-start="9.38" data-duration="2.07">tool, seperti browser,</div>
+      <div id="cg7" class="cap clip" data-start="11.5" data-duration="1.38">file, atau kode.</div>
+      <div id="cg8" class="cap clip" data-start="13.0" data-duration="1.06">Di dalamnya ada</div>
+      <div id="cg9" class="cap clip" data-start="14.08" data-duration="1.54">otak, yaitu model</div>
+      <div id="cg10" class="cap clip" data-start="15.64" data-duration="1.66">bahasa, yang membaca</div>
+      <div id="cg11" class="cap clip" data-start="17.32" data-duration="1.74">tugasmu lalu menyusun</div>
+      <div id="cg12" class="cap clip" data-start="19.08" data-duration="0.8">rencana.</div>
+      <div id="cg13" class="cap clip" data-start="20.0" data-duration="0.9">Lalu dia masuk</div>
+      <div id="cg14" class="cap clip" data-start="20.92" data-duration="1.14">ke siklus:</div>
+      <div id="cg15" class="cap clip" data-start="22.08" data-duration="1.26">lihat keadaan,</div>
+      <div id="cg16" class="cap clip" data-start="23.36" data-duration="1.34">putuskan langkah,</div>
+      <div id="cg17" class="cap clip" data-start="24.72" data-duration="1.16">jalankan tool.</div>
+      <div id="cg18" class="cap clip" data-start="26.0" data-duration="1.42">Hasil tool dikembalikan</div>
+      <div id="cg19" class="cap clip" data-start="27.44" data-duration="0.94">ke otak,</div>
+      <div id="cg20" class="cap clip" data-start="28.4" data-duration="1.34">dan siklus berulang</div>
+      <div id="cg21" class="cap clip" data-start="29.76" data-duration="1.62">sampai tugas selesai.</div>
+      <div id="cg22" class="cap clip" data-start="31.5" data-duration="1.1">Makin besar akses</div>
+      <div id="cg23" class="cap clip" data-start="32.62" data-duration="1.22">yang diberikan,</div>
+      <div id="cg24" class="cap clip" data-start="33.86" data-duration="1.46">makin penting batasan</div>
+      <div id="cg25" class="cap clip" data-start="35.34" data-duration="1.44">dan izin darimu.</div>
+      <div id="cg26" class="cap clip" data-start="36.9" data-duration="1.62">Contoh: kamu minta</div>
+      <div id="cg27" class="cap clip" data-start="38.54" data-duration="1.22">rangkum berita,</div>
+      <div id="cg28" class="cap clip" data-start="39.78" data-duration="1.42">agent mencari,</div>
+      <div id="cg29" class="cap clip" data-start="41.22" data-duration="1.66">membaca, lalu menulis</div>
+      <div id="cg30" class="cap clip" data-start="42.9" data-duration="0.88">ringkasan.</div>
+      <div id="cg31" class="cap clip" data-start="43.9" data-duration="1.9">Singkatnya: otak,</div>
+      <div id="cg32" class="cap clip" data-start="45.82" data-duration="1.67">tangan, dan siklus.</div>
+      <div id="cg33" class="cap clip" data-start="47.66" data-duration="1.82">Itu AI agent.</div>
+      </div>
+      <audio id="a1" data-start="0.1" data-duration="4.88" data-track-index="2" src="assets/audio/scene01.mp3"></audio>
+      <audio id="a2" data-start="5.3" data-duration="7.44" data-track-index="2" src="assets/audio/scene02.mp3"></audio>
+      <audio id="a3" data-start="13.0" data-duration="6.88" data-track-index="2" src="assets/audio/scene03.mp3"></audio>
+      <audio id="a4" data-start="20.0" data-duration="5.76" data-track-index="2" src="assets/audio/scene04.mp3"></audio>
+      <audio id="a5" data-start="26.0" data-duration="5.2" data-track-index="2" src="assets/audio/scene05.mp3"></audio>
+      <audio id="a6" data-start="31.5" data-duration="5.12" data-track-index="2" src="assets/audio/scene06.mp3"></audio>
+      <audio id="a7" data-start="36.9" data-duration="6.72" data-track-index="2" src="assets/audio/scene07.mp3"></audio>
+      <audio id="a8" data-start="43.9" data-duration="5.44" data-track-index="2" src="assets/audio/scene08.mp3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#v1",{scale:1.06},{scale:1,duration:.6,ease:"power2.out"},0);
+      tl.to("#v1",{opacity:0,duration:.25,ease:"power1.in"},4.95);
+      tl.fromTo("#v2",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.3,ease:"power2.out"},5.2);
+      tl.to("#v2",{opacity:0,duration:.25,ease:"power1.in"},12.65);
+      tl.fromTo("#v3",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.3,ease:"power2.out"},12.9);
+      tl.to("#v3",{opacity:0,duration:.25,ease:"power1.in"},19.65);
+      tl.fromTo("#v4",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.3,ease:"power2.out"},19.9);
+      tl.to("#v4",{opacity:0,duration:.25,ease:"power1.in"},25.65);
+      tl.fromTo("#v5",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.3,ease:"power2.out"},25.9);
+      tl.to("#v5",{opacity:0,duration:.25,ease:"power1.in"},31.15);
+      tl.fromTo("#v6",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.3,ease:"power2.out"},31.4);
+      tl.to("#v6",{opacity:0,duration:.25,ease:"power1.in"},36.55);
+      tl.fromTo("#v7",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.3,ease:"power2.out"},36.8);
+      tl.to("#v7",{opacity:0,duration:.25,ease:"power1.in"},43.55);
+      tl.fromTo("#v8",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.3,ease:"power2.out"},43.8);
+      tl.fromTo("#cg0",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},0.1);
+      tl.to("#cg0",{opacity:0,duration:.08,ease:"power1.in"},1.85);
+      tl.set("#cg0",{opacity:0},1.93);
+      tl.fromTo("#cg1",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},2.18);
+      tl.to("#cg1",{opacity:0,duration:.08,ease:"power1.in"},4.0);
+      tl.set("#cg1",{opacity:0},4.08);
+      tl.fromTo("#cg2",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},4.1);
+      tl.to("#cg2",{opacity:0,duration:.08,ease:"power1.in"},5.1);
+      tl.set("#cg2",{opacity:0},5.18);
+      tl.fromTo("#cg3",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},5.3);
+      tl.to("#cg3",{opacity:0,duration:.08,ease:"power1.in"},6.33);
+      tl.set("#cg3",{opacity:0},6.41);
+      tl.fromTo("#cg4",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},6.74);
+      tl.to("#cg4",{opacity:0,duration:.08,ease:"power1.in"},8.09);
+      tl.set("#cg4",{opacity:0},8.17);
+      tl.fromTo("#cg5",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},8.42);
+      tl.to("#cg5",{opacity:0,duration:.08,ease:"power1.in"},9.28);
+      tl.set("#cg5",{opacity:0},9.36);
+      tl.fromTo("#cg6",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},9.38);
+      tl.to("#cg6",{opacity:0,duration:.08,ease:"power1.in"},11.37);
+      tl.set("#cg6",{opacity:0},11.45);
+      tl.fromTo("#cg7",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},11.5);
+      tl.to("#cg7",{opacity:0,duration:.08,ease:"power1.in"},12.8);
+      tl.set("#cg7",{opacity:0},12.88);
+      tl.fromTo("#cg8",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},13.0);
+      tl.to("#cg8",{opacity:0,duration:.08,ease:"power1.in"},13.98);
+      tl.set("#cg8",{opacity:0},14.06);
+      tl.fromTo("#cg9",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},14.08);
+      tl.to("#cg9",{opacity:0,duration:.08,ease:"power1.in"},15.54);
+      tl.set("#cg9",{opacity:0},15.62);
+      tl.fromTo("#cg10",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},15.64);
+      tl.to("#cg10",{opacity:0,duration:.08,ease:"power1.in"},17.22);
+      tl.set("#cg10",{opacity:0},17.3);
+      tl.fromTo("#cg11",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},17.32);
+      tl.to("#cg11",{opacity:0,duration:.08,ease:"power1.in"},18.98);
+      tl.set("#cg11",{opacity:0},19.06);
+      tl.fromTo("#cg12",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},19.08);
+      tl.to("#cg12",{opacity:0,duration:.08,ease:"power1.in"},19.8);
+      tl.set("#cg12",{opacity:0},19.88);
+      tl.fromTo("#cg13",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},20.0);
+      tl.to("#cg13",{opacity:0,duration:.08,ease:"power1.in"},20.82);
+      tl.set("#cg13",{opacity:0},20.9);
+      tl.fromTo("#cg14",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},20.92);
+      tl.to("#cg14",{opacity:0,duration:.08,ease:"power1.in"},21.98);
+      tl.set("#cg14",{opacity:0},22.06);
+      tl.fromTo("#cg15",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},22.08);
+      tl.to("#cg15",{opacity:0,duration:.08,ease:"power1.in"},23.26);
+      tl.set("#cg15",{opacity:0},23.34);
+      tl.fromTo("#cg16",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},23.36);
+      tl.to("#cg16",{opacity:0,duration:.08,ease:"power1.in"},24.62);
+      tl.set("#cg16",{opacity:0},24.7);
+      tl.fromTo("#cg17",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},24.72);
+      tl.to("#cg17",{opacity:0,duration:.08,ease:"power1.in"},25.8);
+      tl.set("#cg17",{opacity:0},25.88);
+      tl.fromTo("#cg18",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},26.0);
+      tl.to("#cg18",{opacity:0,duration:.08,ease:"power1.in"},27.34);
+      tl.set("#cg18",{opacity:0},27.42);
+      tl.fromTo("#cg19",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},27.44);
+      tl.to("#cg19",{opacity:0,duration:.08,ease:"power1.in"},28.3);
+      tl.set("#cg19",{opacity:0},28.38);
+      tl.fromTo("#cg20",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},28.4);
+      tl.to("#cg20",{opacity:0,duration:.08,ease:"power1.in"},29.66);
+      tl.set("#cg20",{opacity:0},29.74);
+      tl.fromTo("#cg21",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},29.76);
+      tl.to("#cg21",{opacity:0,duration:.08,ease:"power1.in"},31.3);
+      tl.set("#cg21",{opacity:0},31.38);
+      tl.fromTo("#cg22",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},31.5);
+      tl.to("#cg22",{opacity:0,duration:.08,ease:"power1.in"},32.52);
+      tl.set("#cg22",{opacity:0},32.6);
+      tl.fromTo("#cg23",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},32.62);
+      tl.to("#cg23",{opacity:0,duration:.08,ease:"power1.in"},33.76);
+      tl.set("#cg23",{opacity:0},33.84);
+      tl.fromTo("#cg24",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},33.86);
+      tl.to("#cg24",{opacity:0,duration:.08,ease:"power1.in"},35.24);
+      tl.set("#cg24",{opacity:0},35.32);
+      tl.fromTo("#cg25",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},35.34);
+      tl.to("#cg25",{opacity:0,duration:.08,ease:"power1.in"},36.7);
+      tl.set("#cg25",{opacity:0},36.78);
+      tl.fromTo("#cg26",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},36.9);
+      tl.to("#cg26",{opacity:0,duration:.08,ease:"power1.in"},38.44);
+      tl.set("#cg26",{opacity:0},38.52);
+      tl.fromTo("#cg27",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},38.54);
+      tl.to("#cg27",{opacity:0,duration:.08,ease:"power1.in"},39.68);
+      tl.set("#cg27",{opacity:0},39.76);
+      tl.fromTo("#cg28",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},39.78);
+      tl.to("#cg28",{opacity:0,duration:.08,ease:"power1.in"},41.12);
+      tl.set("#cg28",{opacity:0},41.2);
+      tl.fromTo("#cg29",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},41.22);
+      tl.to("#cg29",{opacity:0,duration:.08,ease:"power1.in"},42.8);
+      tl.set("#cg29",{opacity:0},42.88);
+      tl.fromTo("#cg30",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},42.9);
+      tl.to("#cg30",{opacity:0,duration:.08,ease:"power1.in"},43.7);
+      tl.set("#cg30",{opacity:0},43.78);
+      tl.fromTo("#cg31",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},43.9);
+      tl.to("#cg31",{opacity:0,duration:.08,ease:"power1.in"},45.72);
+      tl.set("#cg31",{opacity:0},45.8);
+      tl.fromTo("#cg32",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},45.82);
+      tl.to("#cg32",{opacity:0,duration:.08,ease:"power1.in"},47.41);
+      tl.set("#cg32",{opacity:0},47.49);
+      tl.fromTo("#cg33",{opacity:0,y:18,scale:.94},{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"},47.66);
+      tl.to("#cg33",{opacity:0,duration:.08,ease:"power1.in"},49.4);
+      tl.set("#cg33",{opacity:0},49.48);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
