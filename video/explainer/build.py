@@ -127,7 +127,9 @@ def build(spec_path: Path) -> Path:
         cid = f"c{k}"
         col, line = ch["bg"], ch.get("stripe", "rgba(0,0,0,0.05)")
         cue = Cues(tokens, times, *ranges[k])
-        body.append(f'<div id="{cid}bg" class="bg" style="background:repeating-linear-gradient(90deg,{col} 0 34px,{line} 34px 37px);"></div>')
+        bgcss = ch.get("bg_css") or f"repeating-linear-gradient(90deg,{col} 0 34px,{line} 34px 37px)"
+        body.append(f'<div id="{cid}bg" class="bg" style="background:{bgcss};"></div>')
+        layout = ch.get("layout", "classic")
         body.append(f'<div id="{cid}desk" class="desk" style="background:{ch.get("desk", "#2f9e6b")};"><i></i></div>')
         body.append(f'<div id="{cid}tag" class="tag">{k:02d} · {html.escape(ch["title"])}</div>')
         if handle:
@@ -152,6 +154,18 @@ def build(spec_path: Path) -> Path:
                 items_html.append(f'<div id="{iid}" class="it bw"><span class="badge" style="background:{it.get("color", "#ff8a1f")}">{mk(it["text"])}</span></div>')
             elif kind == "stamp":
                 items_html.append(f'<div id="{iid}" class="stamp">{mk(it["text"])}</div>')
+            elif kind == "slam":
+                items_html.append(f'<div id="{iid}" class="it slam" style="font-size:{it.get("size", 150)}px">{mk(it["text"])}</div>')
+            elif kind == "paper":
+                items_html.append(f'<div id="{iid}" class="it paper"><div class="pt">{mk(it["title"])}</div><div class="ps">{mk(it.get("sub", ""))}</div><div class="po">{mk(it.get("org", ""))}</div></div>')
+            elif kind == "chips":
+                chips = "".join(f'<span>{mk(x)}</span>' for x in it["items"])
+                items_html.append(f'<div id="{iid}" class="it chips">{chips}</div>')
+            elif kind == "step":
+                arrow = '<div class="arr">↓</div>' if it.get("arrow") else ""
+                items_html.append(f'<div id="{iid}" class="it step">{arrow}<div class="sb"><span class="se">{html.escape(it.get("emoji", ""))}</span><span>{mk(it["text"])}</span></div></div>')
+            elif kind == "stat":
+                items_html.append(f'<div id="{iid}" class="it stat"><div class="sv">{mk(it["value"])}</div><div class="sl">{mk(it["label"])}</div></div>')
             elif kind == "big":
                 items_html.append(f'<div id="{iid}" class="it big">{mk(it["text"])}</div>')
             elif kind == "emoji":
@@ -177,7 +191,14 @@ def build(spec_path: Path) -> Path:
                 raise SystemExit(f"jenis kartu tak dikenal: {kind}")
 
             at = cue.at(it["at"]) if "at" in it else t0 + 0.35
-            if kind == "stamp":
+            if kind == "slam":
+                js.append(f'tl.fromTo("#{iid}",{{opacity:0,scale:2.4,rotation:-6}},{{opacity:1,scale:1,rotation:0,duration:0.26,ease:"power4.in"}},{at:.3f});')
+                js.append(f'tl.fromTo("#root",{{y:-10}},{{y:0,duration:0.3,ease:"elastic.out(1.2,0.3)"}},{at + 0.26:.3f});')
+                sfx("stamp", at + 0.22, 0.3)
+            elif kind == "stat":
+                js.append(f'tl.fromTo("#{iid}",{{opacity:0,scale:0.6,y:30}},{{opacity:1,scale:1,y:0,duration:0.35,ease:"back.out(2.2)"}},{at:.3f});')
+                sfx("pop", at, 0.15)
+            elif kind == "stamp":
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,scale:1.8,rotation:-14}},{{opacity:1,scale:1,rotation:-9,duration:0.28,ease:"power4.in"}},{at:.3f});')
                 sfx("stamp", at + 0.25, 0.3)
             elif kind == "chart":
@@ -193,7 +214,7 @@ def build(spec_path: Path) -> Path:
                 js.append(f'tl.fromTo("#{iid}x",{{scaleX:0}},{{scaleX:1,duration:0.3,ease:"power2.out"}},{sa:.3f});')
                 js.append(f'tl.to("#{iid}",{{color:"#9a9a9a",duration:0.2}},{sa:.3f});')
 
-        body.append(f'<div id="{cid}card" class="card"><div class="lab">{html.escape(ch["label"])}</div>{"".join(items_html)}</div>')
+        body.append(f'<div id="{cid}card" class="card {layout}"><div class="lab">{html.escape(ch["label"])}</div>{"".join(items_html)}</div>')
 
         # tampil/sembunyi bab
         grp = [f"#{cid}bg", f"#{cid}tag", f"#{cid}pill", f"#{cid}card"] + ([f"#{cid}handle"] if handle else [])
@@ -204,6 +225,15 @@ def build(spec_path: Path) -> Path:
         js.append(f'tl.fromTo("#{cid}card",{{y:-60,rotation:-4,scale:0.92}},{{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"}},{t0 + 0.05:.3f});')
         if k > 0:
             sfx("whoosh", max(0.0, t0 - 0.1), 0.6)
+            wcol = ch.get("wipe", ch.get("desk", "#151515"))
+            js.append(f'tl.set("#wipe",{{backgroundColor:"{wcol}"}},{t0 - 0.3:.3f});')
+            js.append(f'tl.fromTo("#wipe",{{x:1400}},{{x:0,duration:0.28,ease:"power3.in",immediateRender:false}},{t0 - 0.3:.3f});')
+            js.append(f'tl.to("#wipe",{{x:-1400,duration:0.34,ease:"power3.out"}},{t0 + 0.02:.3f});')
+        cx, cy, cs = LAYOUT_CHAR.get(layout, (0, 0, 1))
+        if k == 0:
+            js.append(f'tl.set("#charpos",{{x:{cx},y:{cy},scale:{cs}}},0);')
+        else:
+            js.append(f'tl.set("#charpos",{{x:{cx},y:{cy},scale:{cs}}},{t0:.3f});')
 
         # pose
         for p in ch["poses"]:
@@ -222,7 +252,8 @@ def build(spec_path: Path) -> Path:
 
     # --- karakter ---
     imgs = "".join(f'<img id="p_{name}" class="pose" src="{html.escape(src)}" alt="" />' for name, src in poses.items())
-    body.append(f'<div id="charwrap"><div id="breath">{imgs}</div></div>')
+    body.append(f'<div id="charpos"><div id="charwrap"><div id="breath">{imgs}</div></div></div>')
+    body.append('<div id="wipe"></div>')
 
     # --- caption chip per kata ---
     chunks, cur = [], []
@@ -285,6 +316,8 @@ def build(spec_path: Path) -> Path:
     return out
 
 
+LAYOUT_CHAR = {"classic": (0, 0, 1), "split": (-255, 70, 0.84), "hero": (0, -30, 0.82)}
+
 HF_JSON = json.dumps({
     "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
     "paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"},
@@ -319,6 +352,29 @@ TEMPLATE = """<!doctype html>
       .bw {{ margin-top: 18px; }}
       .badge {{ display: inline-block; color: #fff; border: 4px solid #151515; border-radius: 40px; font-family: "Archivo Black", sans-serif; font-size: 32px; padding: 6px 26px; box-shadow: 4px 4px 0 #151515; text-transform: uppercase; }}
       .chart {{ margin: 0 0 6px; }}
+      #charpos {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; z-index: 2; transform-origin: 540px 1920px; }}
+      #wipe {{ position: absolute; left: -110px; top: 0; width: 1300px; height: {H}px; z-index: 6; background: #151515; }}
+      .card.split {{ left: 470px; width: 560px; top: 300px; padding: 46px 34px 32px; transform: rotate(0.8deg); }}
+      .split .h {{ font-size: 56px; }} .split .ln {{ font-size: 36px; }} .split .sm {{ font-size: 26px; }}
+      .split .row .k {{ font-size: 24px; }} .split .row .v {{ font-size: 44px; }}
+      .card.hero {{ background: none; border: none; box-shadow: none; left: 30px; width: 1020px; top: 300px; padding: 0; text-align: center; transform: none; }}
+      .card.hero .lab {{ display: none; }}
+      .slam {{ font-family: "Archivo Black", sans-serif; line-height: 0.98; text-transform: uppercase; letter-spacing: -0.02em; color: #fff; -webkit-text-stroke: 8px #151515; paint-order: stroke fill; text-shadow: 10px 10px 0 #151515; margin: 6px 0; }}
+      .slam .cy {{ background: none; color: #ffd43b; padding: 0; }} .slam .cr {{ color: #ff5a5f; }} .slam .cg {{ color: #3ddc84; }}
+      .paper {{ border: 3px solid #d6d6d6; background: #fbfbf8; padding: 26px 30px; margin: 6px 0 14px; text-align: center; box-shadow: 0 10px 24px rgba(0,0,0,0.12); }}
+      .paper .pt {{ font-family: Georgia, "Times New Roman", serif; font-size: 54px; line-height: 1.1; }}
+      .paper .ps {{ font-family: Georgia, serif; font-style: italic; font-size: 28px; color: #444; margin-top: 8px; }}
+      .paper .po {{ font-family: Georgia, serif; font-size: 28px; margin-top: 12px; }}
+      .chips {{ display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0; }}
+      .chips span {{ background: #151515; color: #fff; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 34px; padding: 4px 20px 8px; border-radius: 12px; }}
+      .step {{ margin: 0; }}
+      .step .arr {{ text-align: center; font-size: 40px; font-weight: 800; line-height: 1; color: #999; margin: 2px 0; }}
+      .step .sb {{ display: flex; align-items: center; gap: 18px; background: #f3f4f8; border: 4px solid #151515; border-radius: 18px; padding: 12px 20px; font-weight: 800; font-size: 34px; line-height: 1.15; }}
+      .step .se {{ font-size: 50px; flex: none; }}
+      .stat {{ display: inline-block; vertical-align: top; width: 48%; margin: 10px 0; padding: 18px 14px; text-align: center; background: #f3f4f8; border: 4px solid #151515; border-radius: 18px; box-shadow: 5px 5px 0 #151515; }}
+      .stat:nth-of-type(odd) {{ margin-right: 3%; }}
+      .stat .sv {{ font-family: "Archivo Black", sans-serif; font-size: 66px; line-height: 1.05; }}
+      .stat .sl {{ font-family: "Space Mono", monospace; font-weight: 700; font-size: 24px; color: #555; margin-top: 6px; text-transform: uppercase; }}
       .big {{ font-family: "Archivo Black", sans-serif; font-size: 150px; line-height: 1; letter-spacing: -0.02em; margin: 4px 0 8px; }}
       .emo {{ font-size: 120px; line-height: 1.1; text-align: center; margin: 6px 0; }}
       .chk {{ display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 44px; line-height: 1.15; margin: 12px 0; }}
@@ -356,6 +412,7 @@ TEMPLATE = """<!doctype html>
       }}
       // napas pelan sepanjang video
       tl.fromTo("#breath", {{ scaleY: 1 }}, {{ scaleY: 1.012, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: Math.floor({total} / 1.4) }}, 0);
+      if (document.querySelector("#wipe")) tl.set("#wipe", {{ x: 1400, skewX: -12 }}, 0);
       {js}
       window.__timelines["main"] = tl;
       window.addEventListener("hf-seek", (e) => tl.time(e.detail.time, true));

@@ -1,0 +1,151 @@
+{
+  "audio": "assets/narasi.mp3",
+  "audio_duration": 78.45,
+  "words": "data/whisper.json",
+  "handle": "@arsyacassano",
+  "poses": {
+    "point": "assets/pose/point.png", "open": "assets/pose/open.png", "shock": "assets/pose/shock.png",
+    "think": "assets/pose/think.png", "stop": "assets/pose/stop.png", "you": "assets/pose/you.png",
+    "shrug": "assets/pose/shrug.png", "cross": "assets/pose/cross.png", "hitung": "assets/pose/hitung.png",
+    "mikir": "assets/pose/mikir.png", "serius": "assets/pose/serius.png", "ketawa": "assets/pose/ketawa.png"
+  },
+  "music": {"src": "assets/music.mp3", "duration": 90, "volume": 0.13},
+  "chapters": [
+    {
+      "title": "Berakhir?",
+      "label": "Hook",
+      "layout": "hero",
+      "bg": "#0d1130", "desk": "#3b4bd1", "wipe": "#3b4bd1",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.06) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.06) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(900px 760px at 50% 28%, #2a3a8c 0%, #0d1130 72%)",
+      "narration": "Katanya, ancaman komputer kuantum buat Bitcoin udah berakhir. Beneran? Belum. Tapi ada kabar bagus.",
+      "card": [
+        {"type": "slam", "text": "Ancaman kuantum", "size": 104, "at": "ancaman komputer"},
+        {"type": "slam", "text": "[y]berakhir?[/y]", "size": 150, "at": "berakhir."},
+        {"type": "slam", "text": "[r]Belum.[/r]", "size": 210, "at": "Belum."},
+        {"type": "badge", "text": "Tapi ada kabar bagus ✨", "color": "#2bb673", "at": "kabar bagus."}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "shock"},
+        {"at": "Beneran?", "pose": "think"},
+        {"at": "Belum.", "pose": "stop", "shake": true},
+        {"at": "kabar bagus.", "pose": "open"}
+      ]
+    },
+    {
+      "title": "Paper baru",
+      "label": "Desember 2026",
+      "bg": "#c4ddf4", "desk": "#3a78c2",
+      "narration": "Awal Desember, Espresso Systems, bareng peneliti dari Yale dan NYU, rilis paper namanya Practical Quantum Safe Bitcoin. Isinya: cara bikin transaksi Bitcoin yang tahan komputer kuantum, tanpa ngubah aturan Bitcoin sama sekali.",
+      "card": [
+        {"type": "chips", "items": ["Espresso Systems", "Yale", "NYU"], "at": "Espresso Systems,"},
+        {"type": "paper", "title": "Practical Quantum Safe Bitcoin", "sub": "Hash-Based One-Time Signatures for Bitcoin Script", "org": "Espresso Systems · Desember 2026", "at": "Practical Quantum"},
+        {"type": "line", "text": "Transaksi tahan [g]komputer kuantum[/g]", "at": "tahan komputer"},
+        {"type": "badge", "text": "Tanpa ubah aturan Bitcoin", "color": "#2bb673", "at": "tanpa ngubah"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "point"},
+        {"at": "rilis paper", "pose": "open"},
+        {"at": "tanpa ngubah", "pose": "you"}
+      ],
+      "zoom": [{"at": "tanpa ngubah", "hold": 1.8}]
+    },
+    {
+      "title": "Ancamannya",
+      "label": "Kenapa rawan",
+      "layout": "split",
+      "bg": "#f5c6c2", "desk": "#c9443d",
+      "narration": "Masalahnya gini. Dompet Bitcoin sekarang pakai tanda tangan kurva eliptik. Komputer kuantum yang cukup kuat, suatu hari bisa nebak kunci privat dari kunci publik yang kelihatan. Kalau itu kejadian, koinnya bisa dicuri.",
+      "card": [
+        {"type": "step", "emoji": "🔑", "text": "Tanda tangan kurva eliptik", "at": "tanda tangan kurva"},
+        {"type": "step", "emoji": "⚛️", "text": "Komputer kuantum yang kuat", "arrow": true, "at": "Komputer kuantum yang"},
+        {"type": "step", "emoji": "👁️", "text": "Kunci publik → [r]kunci privat[/r]", "arrow": true, "at": "nebak kunci"},
+        {"type": "step", "emoji": "🚨", "text": "[r]Koin bisa dicuri[/r]", "arrow": true, "at": "koinnya bisa"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "think"},
+        {"at": "Komputer kuantum yang", "pose": "mikir"},
+        {"at": "Kalau itu", "pose": "shock", "shake": true}
+      ]
+    },
+    {
+      "title": "Solusinya",
+      "label": "Cara kerjanya",
+      "bg": "#bfe9d4", "desk": "#2f9e6b",
+      "narration": "Solusi mereka: tanda tangan sekali pakai berbasis hash. Kekuatannya dari fungsi hash, bukan dari matematika kurva. Satu tanda tangan, cuma buat satu transaksi. Ganti penerimanya, teka-tekinya ikut berubah.",
+      "card": [
+        {"type": "heading", "text": "Tanda tangan [g]sekali pakai[/g]", "at": "sekali pakai"},
+        {"type": "row", "label": "KEKUATAN", "value": "[g]fungsi hash[/g]", "at": "fungsi hash,"},
+        {"type": "strike", "text": "matematika kurva", "at": "bukan dari matematika", "strike_at": "kurva."},
+        {"type": "line", "text": "1 tanda tangan = [y]1 transaksi[/y]", "at": "Satu tanda"},
+        {"type": "line", "text": "Ganti penerima → teka-teki [g]berubah[/g]", "at": "Ganti penerimanya,"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "open"},
+        {"at": "Kekuatannya", "pose": "point"},
+        {"at": "Satu tanda", "pose": "hitung"},
+        {"at": "Ganti penerimanya,", "pose": "you"}
+      ],
+      "zoom": [{"at": "Satu tanda", "hold": 1.6}]
+    },
+    {
+      "title": "Udah dites",
+      "label": "Mainnet Bitcoin",
+      "bg": "#ecdcc0", "desk": "#b9823f",
+      "narration": "Dan ini bukan cuma teori. Mereka udah kirim transaksi beneran di jaringan utama Bitcoin, masuk blok lewat MARA Pool dan F2Pool. Tanda tangannya di bawah 20 detik di laptop M3, sekitar 2 detik di RTX 5090. Biaya jaringannya sekitar 2 dolar.",
+      "card": [
+        {"type": "strike", "text": "cuma teori", "at": "bukan cuma", "strike_at": "teori."},
+        {"type": "chips", "items": ["✅ Mainnet", "MARA Pool", "F2Pool"], "at": "masuk blok"},
+        {"type": "stat", "value": "<20 dtk", "label": "Laptop M3", "at": "20 detik"},
+        {"type": "stat", "value": "~2 dtk", "label": "RTX 5090", "at": "2 detik di"},
+        {"type": "stat", "value": "[g]~$2[/g]", "label": "Biaya jaringan", "at": "2 dolar."}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "point"},
+        {"at": "Mereka udah", "pose": "open"},
+        {"at": "Tanda tangannya", "pose": "hitung"},
+        {"at": "Biaya jaringannya", "pose": "ketawa"}
+      ]
+    },
+    {
+      "title": "Tapi hati-hati",
+      "label": "Belum final",
+      "layout": "split",
+      "bg": "#f3e39c", "desk": "#d69a1e",
+      "narration": "Tapi tunggu dulu. Kodenya masih eksperimen dan belum diaudit. Koin di alamat lama nggak otomatis aman, harus dipindah dulu ke alamat model baru. Dan ini belum bisa gantiin upgrade besar Bitcoin buat era kuantum.",
+      "card": [
+        {"type": "row", "label": "KODE", "value": "[r]eksperimen[/r]", "at": "masih eksperimen"},
+        {"type": "small", "text": "belum diaudit", "at": "dan belum"},
+        {"type": "row", "label": "ALAMAT LAMA", "value": "[r]tetap rawan[/r]", "at": "alamat lama"},
+        {"type": "line", "text": "Harus [y]pindah[/y] ke alamat baru", "at": "harus dipindah"},
+        {"type": "line", "text": "Bukan pengganti [r]upgrade besar[/r]", "at": "upgrade besar"},
+        {"type": "stamp", "text": "Belum final", "at": "era kuantum."}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "stop"},
+        {"at": "Koin di", "pose": "cross"},
+        {"at": "harus dipindah", "pose": "point"},
+        {"at": "Dan ini", "pose": "serius"}
+      ]
+    },
+    {
+      "title": "Giliranmu",
+      "label": "Komen",
+      "layout": "hero",
+      "bg": "#1d1240", "desk": "#8a63c9", "wipe": "#8a63c9",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.06) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.06) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(900px 760px at 50% 26%, #5b3fa8 0%, #1d1240 74%)",
+      "narration": "Jadi, ancaman kuantumnya belum berakhir. Tapi sekarang udah ada pintu darurat yang bisa dipakai hari ini. Menurut kamu, Bitcoin harus buru-buru upgrade, atau santai dulu? Tulis di komentar!",
+      "card": [
+        {"type": "slam", "text": "Belum [r]berakhir[/r]", "size": 108, "at": "belum berakhir."},
+        {"type": "slam", "text": "[y]Tapi ada pintu darurat[/y] 🚪", "size": 92, "at": "pintu darurat"},
+        {"type": "badge", "text": "Upgrade sekarang 🚀 atau santai 😎?", "color": "#ff8a1f", "at": "Menurut kamu,"},
+        {"type": "badge", "text": "Tulis di komentar 👇", "color": "#2f6bff", "at": "Tulis di"}
+      ],
+      "poses": [
+        {"at": "_start", "pose": "shrug"},
+        {"at": "Tapi sekarang", "pose": "open"},
+        {"at": "Menurut kamu,", "pose": "you"},
+        {"at": "Tulis di", "pose": "point"}
+      ]
+    }
+  ]
+}

@@ -46,3 +46,15 @@ Buat instrumental di ElevenLabs Music (eleven_music_v2_5), panjangnya sama denga
 ```bash
 ffmpeg -i out.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aac -b:a 192k out_norm.mp4
 ```
+
+## Variasi gaya per bab
+
+Tiap bab bisa diberi `"layout"`:
+
+- `classic` (bawaan): kartu di atas, karakter di bawah.
+- `split`: kartu sempit di kanan, karakter di kiri.
+- `hero`: tanpa kartu, teks raksasa dibanting masuk (`slam`), karakter lebih kecil. Cocok untuk hook dan penutup.
+
+`"bg_css"` mengganti latar dengan CSS bebas, misalnya latar gelap bergrid. Antarbab ada sapuan warna miring (`"wipe"` mengatur warnanya).
+
+Jenis kartu tambahan: `slam`, `paper`, `chips`, `step` (alur dengan panah), `stat` (grid angka), `big`, `emoji`, `check`, `dm`, serta `chart` dengan `"shape": "pump_dump"`. Pose bisa diberi `"shake": true`.
