@@ -1,0 +1,366 @@
+{
+  "audio": "assets/narasi.mp3",
+  "audio_duration": 65.31,
+  "words": "data/whisper.json",
+  "handle": "@arsyacassano",
+  "poses": {
+    "hp": "assets/pose/hp.png",
+    "nangis": "assets/pose/nangis.png",
+    "facepalm": "assets/pose/facepalm.png",
+    "smug": "assets/pose/smug.png",
+    "ngamuk": "assets/pose/ngamuk.png",
+    "lirik": "assets/pose/lirik.png",
+    "dadah2": "assets/pose/dadah2.png",
+    "ngeledek": "assets/pose/ngeledek.png",
+    "serius": "assets/pose/serius.png",
+    "mikir": "assets/pose/mikir.png",
+    "what": "assets/pose/what.png",
+    "nunjuk": "assets/pose/nunjuk.png",
+    "hitung": "assets/pose/hitung.png"
+  },
+  "music": {
+    "src": "assets/music.mp3",
+    "duration": 90,
+    "volume": 0.11,
+    "fade_out": 2.0
+  },
+  "chapters": [
+    {
+      "title": "Jujur aja",
+      "label": "Hook",
+      "layout": "hero",
+      "bg": "#14161c",
+      "desk": "#6b7280",
+      "wipe": "#6b7280",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(900px 760px at 50% 28%, #2b2f3a 0%, #14161c 72%)",
+      "narration": "Oke, Google salah kurs. Tapi jujur aja, mau Google salah atau nggak, rupiah kita emang udah anjlok.",
+      "card": [
+        {
+          "type": "slam",
+          "text": "Google salah kurs?",
+          "size": 96,
+          "at": "Google salah kurs."
+        },
+        {
+          "type": "slam",
+          "text": "Salah atau nggak,",
+          "size": 104,
+          "at": "mau Google"
+        },
+        {
+          "type": "slam",
+          "text": "[r]rupiah udah anjlok.[/r]",
+          "size": 112,
+          "at": "rupiah kita"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "lirik"
+        },
+        {
+          "at": "Tapi jujur",
+          "pose": "serius"
+        },
+        {
+          "at": "emang udah",
+          "pose": "facepalm",
+          "shake": true
+        }
+      ]
+    },
+    {
+      "title": "Angka beneran",
+      "label": "Kurs JISDOR",
+      "bg": "#d7dde8",
+      "desk": "#4b5563",
+      "narration": "2 Januari 2026, kurs JISDOR masih 16.725. Sekarang? 18.400-an. Melemah hampir 1.700 perak dalam setahun. Rekor terlemah sepanjang sejarah.",
+      "card": [
+        {
+          "type": "stat",
+          "value": "Rp16.725",
+          "label": "2 Jan 2026",
+          "at": "2 Januari"
+        },
+        {
+          "type": "stat",
+          "value": "[r]Rp18.400[/r]",
+          "label": "Des 2026 · kisaran",
+          "at": "Sekarang?"
+        },
+        {
+          "type": "big",
+          "text": "1 dolar [r]+Rp1.700[/r]",
+          "at": "Melemah hampir"
+        },
+        {
+          "type": "stamp",
+          "text": "Rekor terlemah",
+          "at": "Rekor terlemah"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "hitung"
+        },
+        {
+          "at": "Sekarang?",
+          "pose": "what"
+        },
+        {
+          "at": "Melemah hampir",
+          "pose": "nunjuk"
+        },
+        {
+          "at": "Rekor terlemah",
+          "pose": "nangis",
+          "shake": true
+        }
+      ],
+      "zoom": [
+        {
+          "at": "Rekor terlemah",
+          "hold": 1.6
+        }
+      ]
+    },
+    {
+      "title": "Yang diributin",
+      "label": "Perbandingan",
+      "bg": "#f5c6c2",
+      "desk": "#c9443d",
+      "narration": "Terus yang diributin apa? Google salah 383 perak. Komdigi langsung ngamuk, langsung buka peluang sanksi. Rupiahnya sendiri melemah 1.700 perak, gue nggak denger ada yang semarah itu.",
+      "card": [
+        {
+          "type": "row",
+          "label": "SALAH GOOGLE",
+          "value": "Rp383",
+          "at": "Google salah"
+        },
+        {
+          "type": "person",
+          "photo": "assets/tokoh/angga.jpg",
+          "name": "Angga Raka Prabowo",
+          "role": "Wamen Komdigi",
+          "quote": "Sudah berulang kali masalahnya.",
+          "credit": "Foto: Komdigi / Wikimedia Commons (domain publik)",
+          "at": "Komdigi langsung"
+        },
+        {
+          "type": "badge",
+          "text": "Buka peluang sanksi ⚠️",
+          "color": "#e5484d",
+          "at": "buka peluang"
+        },
+        {
+          "type": "row",
+          "label": "RUPIAH MELEMAH",
+          "value": "[r]Rp1.700[/r]",
+          "at": "Rupiahnya sendiri"
+        },
+        {
+          "type": "line",
+          "text": "Yang marah soal ini? [r]🦗[/r]",
+          "at": "gue nggak"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "lirik"
+        },
+        {
+          "at": "Komdigi langsung",
+          "pose": "ngamuk"
+        },
+        {
+          "at": "Rupiahnya sendiri",
+          "pose": "hitung"
+        },
+        {
+          "at": "gue nggak",
+          "pose": "facepalm",
+          "shake": true
+        }
+      ]
+    },
+    {
+      "title": "Gercep negur",
+      "label": "Prioritas?",
+      "layout": "hero",
+      "bg": "#14161c",
+      "desk": "#e5484d",
+      "wipe": "#e5484d",
+      "bg_css": "repeating-linear-gradient(-45deg, #2a1418 0 40px, #33181d 40px 80px)",
+      "narration": "Gercep banget kalau negur Google. Coba segercep itu ngurus rupiah. Masalahnya bukan screenshot-nya, Pak. Yang bikin rupiah segini, bukan Google.",
+      "card": [
+        {
+          "type": "slam",
+          "text": "Negur Google: [g]gercep[/g] ⚡",
+          "size": 76,
+          "at": "Gercep banget"
+        },
+        {
+          "type": "slam",
+          "text": "Ngurus rupiah: [y]???[/y]",
+          "size": 76,
+          "at": "segercep itu"
+        },
+        {
+          "type": "slam",
+          "text": "Bukan screenshot-nya,",
+          "size": 80,
+          "at": "Masalahnya bukan"
+        },
+        {
+          "type": "slam",
+          "text": "[r]Pak.[/r]",
+          "size": 200,
+          "at": "Pak."
+        },
+        {
+          "type": "badge",
+          "text": "Yang bikin rupiah segini, bukan Google",
+          "color": "#3a78c2",
+          "at": "Yang bikin"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "smug"
+        },
+        {
+          "at": "Coba segercep",
+          "pose": "nunjuk"
+        },
+        {
+          "at": "Masalahnya bukan",
+          "pose": "ngamuk",
+          "shake": true
+        },
+        {
+          "at": "Yang bikin",
+          "pose": "serius"
+        }
+      ]
+    },
+    {
+      "title": "Dompet kita",
+      "label": "Yang kerasa",
+      "bg": "#ecdcc0",
+      "desk": "#b9823f",
+      "narration": "Buat kita, ini kerasa. Barang impor makin mahal, HP makin mahal, liburan ke luar negeri makin jauh. Google salah atau bener, dompet kita tetap nangis.",
+      "card": [
+        {
+          "type": "check",
+          "n": "📦",
+          "text": "Barang impor [r]makin mahal[/r]",
+          "at": "Barang impor"
+        },
+        {
+          "type": "check",
+          "n": "📱",
+          "text": "HP [r]makin mahal[/r]",
+          "at": "HP makin"
+        },
+        {
+          "type": "check",
+          "n": "✈️",
+          "text": "Liburan ke LN [r]makin jauh[/r]",
+          "at": "liburan ke"
+        },
+        {
+          "type": "stamp",
+          "text": "Dompet nangis",
+          "at": "dompet kita"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "mikir"
+        },
+        {
+          "at": "Barang impor",
+          "pose": "hp"
+        },
+        {
+          "at": "liburan ke",
+          "pose": "what"
+        },
+        {
+          "at": "dompet kita",
+          "pose": "nangis",
+          "shake": true
+        }
+      ],
+      "zoom": [
+        {
+          "at": "dompet kita",
+          "hold": 1.6
+        }
+      ]
+    },
+    {
+      "title": "Giliranmu",
+      "label": "Komen dong",
+      "layout": "split",
+      "bg": "#d7dde8",
+      "desk": "#4b5563",
+      "narration": "Jadi, daripada sibuk marahin mesin pencari, mending urusin yang bikin angkanya beneran naik. Menurut lu, mana yang lebih malu-maluin: Google salah kurs, atau kurs kita yang emang segini? Tulis di komentar.",
+      "card": [
+        {
+          "type": "strike",
+          "text": "Marahin mesin pencari",
+          "at": "daripada sibuk",
+          "strike_at": "mending urusin"
+        },
+        {
+          "type": "line",
+          "text": "Urusin [g]angkanya[/g]",
+          "at": "mending urusin"
+        },
+        {
+          "type": "heading",
+          "text": "Lebih malu-maluin? 🤔",
+          "at": "Menurut lu,"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Google salah kurs",
+            "Kurs kita segini"
+          ],
+          "at": "Google salah kurs,"
+        },
+        {
+          "type": "badge",
+          "text": "Tulis di komentar 👇",
+          "color": "#ff8a1f",
+          "at": "Tulis di"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "serius"
+        },
+        {
+          "at": "mending urusin",
+          "pose": "nunjuk"
+        },
+        {
+          "at": "Menurut lu,",
+          "pose": "mikir"
+        },
+        {
+          "at": "Tulis di",
+          "pose": "dadah2"
+        }
+      ]
+    }
+  ]
+}
