@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #bfe9d4; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+        background: repeating-linear-gradient(-45deg, #bfe9d4 0 38px, #b2e2ca 38px 76px); font-family: "Archivo Black", sans-serif; color: #151515; }
+      .clip { position: absolute; inset: 0; }
+      #chart { position: absolute; left: 0; top: 760px; width: 1080px; height: 560px; opacity: 0.9; }
+      #desk { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: #2f9e6b; border-top: 6px solid #151515; }
+      #char { position: absolute; left: 430px; top: 880px; width: 700px; filter: drop-shadow(10px 10px 0 rgba(0,0,0,0.25)); }
+      .tag { position: absolute; left: 60px; top: 270px; background: #151515; color: #fff; font-family: "Oswald", sans-serif; font-weight: 700;
+        font-size: 64px; letter-spacing: 0.03em; padding: 6px 30px 12px; transform: rotate(-2deg); box-shadow: 8px 8px 0 rgba(0,0,0,0.22); text-transform: uppercase; }
+      .tag b { color: #ffd43b; }
+      .head { position: absolute; left: 56px; top: 400px; width: 980px; line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase; }
+      .head .l1 { font-size: 150px; }
+      .head .l2 { font-size: 230px; color: #2bb673; -webkit-text-stroke: 8px #151515; paint-order: stroke fill; text-shadow: 10px 10px 0 #151515; }
+      .q { position: absolute; left: 60px; top: 920px; background: #ffd43b; border: 6px solid #151515; border-radius: 22px; box-shadow: 10px 10px 0 #151515;
+        font-size: 96px; padding: 10px 34px 18px; transform: rotate(-3deg); text-transform: uppercase; }
+      .card { position: absolute; left: 60px; top: 1130px; width: 520px; background: #fff; border: 5px solid #151515; border-radius: 20px;
+        box-shadow: 10px 10px 0 #151515; padding: 26px 30px 24px; transform: rotate(1.5deg); }
+      .card .k { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.04em; color: #555; text-transform: uppercase; }
+      .card .v { font-size: 86px; color: #e5484d; line-height: 1.05; }
+      .card .s { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 30px; line-height: 1.2; }
+      .handle { position: absolute; left: 60px; bottom: 380px; background: #3a78c2; color: #fff; font-family: "Oswald", sans-serif; font-weight: 700;
+        font-size: 40px; padding: 4px 20px 8px; border: 4px solid #151515; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="1" data-track-index="0">
+        <svg id="chart" viewBox="0 0 1080 560">
+          <polyline points="20,80 200,150 360,130 520,330 640,470" fill="none" stroke="#e5484d" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+          <polyline points="640,470 760,380 860,330 960,170 1070,40" fill="none" stroke="#2bb673" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+        </svg>
+        <div id="desk"></div>
+        <img id="char" src="assets/shock.png" alt="" />
+        <div class="tag">Short <b>squeeze</b> 🔥</div>
+        <div class="head"><div class="l1">BTC naik</div><div class="l2">+15,9%</div></div>
+        <div class="q">Balik arah?</div>
+        <div class="card">
+          <div class="k">15 menit</div>
+          <div class="v">$115 JT</div>
+          <div class="s">short crypto terlikuidasi</div>
+        </div>
+        <div class="handle">@arsyacassano</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#char", { y: 0 }, { y: -4, duration: 1, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
