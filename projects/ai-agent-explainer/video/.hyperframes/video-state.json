@@ -150,7 +150,6 @@
         {
           "id": "be62d2df-12db-4021-a34d-aae4145ad014",
           "scope": "project",
-          "report": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/checks/be62d2df-12db-4021-a34d-aae4145ad014.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -180,14 +179,15 @@
           "revision": "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238",
           "inputFingerprint": "27dff330be82fc1d1996aedde84676c99eb4c1b8e16598dd0a90ccbb71eb07a2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         }
       ],
       "201ad425-838c-4ba4-a801-1341c2e70790": [
         {
           "id": "1fceb917-22fd-4937-9208-5c95c0b1cb89",
           "scope": "project",
-          "report": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/checks/1fceb917-22fd-4937-9208-5c95c0b1cb89.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -217,7 +217,9 @@
           "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
           "inputFingerprint": "24f9e3b237925c18589fe9b1ee05a34bf81663eeb5984af4378ba42f6be4e921",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         }
       ],
       "3caf07cf-198b-4b66-9ab1-e4aef1eb2959": [
@@ -297,16 +299,12 @@
     ]
   },
   "snapshots": {
-    "latest": {
-      "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
-      "id": "9e96f351-6e9b-4824-ac91-6f4a233a3503-9"
-    },
+    "latest": null,
     "revisions": {
       "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238": [
         {
           "scope": "full",
           "id": "d9ad0830-8e7c-4e6e-8554-a8f2ef9607e5-0",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/ef243755-69c7-4245-8876-fff44639785c/frame-00-at-0.5s.png",
           "time": 0.5,
           "metadata": {
             "width": 1080,
@@ -321,12 +319,13 @@
           "revision": "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238",
           "inputFingerprint": "27dff330be82fc1d1996aedde84676c99eb4c1b8e16598dd0a90ccbb71eb07a2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "d9ad0830-8e7c-4e6e-8554-a8f2ef9607e5-1",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/ef243755-69c7-4245-8876-fff44639785c/frame-01-at-3s.png",
           "time": 3,
           "metadata": {
             "width": 1080,
@@ -341,12 +340,13 @@
           "revision": "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238",
           "inputFingerprint": "27dff330be82fc1d1996aedde84676c99eb4c1b8e16598dd0a90ccbb71eb07a2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "d9ad0830-8e7c-4e6e-8554-a8f2ef9607e5-2",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/ef243755-69c7-4245-8876-fff44639785c/frame-02-at-9s.png",
           "time": 9,
           "metadata": {
             "width": 1080,
@@ -361,12 +361,13 @@
           "revision": "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238",
           "inputFingerprint": "27dff330be82fc1d1996aedde84676c99eb4c1b8e16598dd0a90ccbb71eb07a2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "d9ad0830-8e7c-4e6e-8554-a8f2ef9607e5-3",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/ef243755-69c7-4245-8876-fff44639785c/frame-03-at-16s.png",
           "time": 16,
           "metadata": {
             "width": 1080,
@@ -381,12 +382,13 @@
           "revision": "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238",
           "inputFingerprint": "27dff330be82fc1d1996aedde84676c99eb4c1b8e16598dd0a90ccbb71eb07a2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "d9ad0830-8e7c-4e6e-8554-a8f2ef9607e5-4",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/ef243755-69c7-4245-8876-fff44639785c/frame-04-at-22s.png",
           "time": 22,
           "metadata": {
             "width": 1080,
@@ -401,12 +403,13 @@
           "revision": "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238",
           "inputFingerprint": "27dff330be82fc1d1996aedde84676c99eb4c1b8e16598dd0a90ccbb71eb07a2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "d9ad0830-8e7c-4e6e-8554-a8f2ef9607e5-5",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/ef243755-69c7-4245-8876-fff44639785c/frame-05-at-28s.png",
           "time": 28,
           "metadata": {
             "width": 1080,
@@ -421,12 +424,13 @@
           "revision": "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238",
           "inputFingerprint": "27dff330be82fc1d1996aedde84676c99eb4c1b8e16598dd0a90ccbb71eb07a2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "d9ad0830-8e7c-4e6e-8554-a8f2ef9607e5-6",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/ef243755-69c7-4245-8876-fff44639785c/frame-06-at-34s.png",
           "time": 34,
           "metadata": {
             "width": 1080,
@@ -441,12 +445,13 @@
           "revision": "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238",
           "inputFingerprint": "27dff330be82fc1d1996aedde84676c99eb4c1b8e16598dd0a90ccbb71eb07a2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "d9ad0830-8e7c-4e6e-8554-a8f2ef9607e5-7",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/ef243755-69c7-4245-8876-fff44639785c/frame-07-at-40s.png",
           "time": 40,
           "metadata": {
             "width": 1080,
@@ -461,12 +466,13 @@
           "revision": "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238",
           "inputFingerprint": "27dff330be82fc1d1996aedde84676c99eb4c1b8e16598dd0a90ccbb71eb07a2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "d9ad0830-8e7c-4e6e-8554-a8f2ef9607e5-8",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/ef243755-69c7-4245-8876-fff44639785c/frame-08-at-47s.png",
           "time": 47,
           "metadata": {
             "width": 1080,
@@ -481,12 +487,13 @@
           "revision": "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238",
           "inputFingerprint": "27dff330be82fc1d1996aedde84676c99eb4c1b8e16598dd0a90ccbb71eb07a2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "d9ad0830-8e7c-4e6e-8554-a8f2ef9607e5-9",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/ef243755-69c7-4245-8876-fff44639785c/frame-09-at-49.25s.png",
           "time": 49.25,
           "metadata": {
             "width": 1080,
@@ -501,14 +508,15 @@
           "revision": "4a0009e6-b1ac-4ce1-95cd-8e8e03c79238",
           "inputFingerprint": "27dff330be82fc1d1996aedde84676c99eb4c1b8e16598dd0a90ccbb71eb07a2",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         }
       ],
       "201ad425-838c-4ba4-a801-1341c2e70790": [
         {
           "scope": "full",
           "id": "9e96f351-6e9b-4824-ac91-6f4a233a3503-0",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/f9b2175b-f548-4e09-8349-2f51301d09a5/frame-00-at-0.5s.png",
           "time": 0.5,
           "metadata": {
             "width": 1080,
@@ -523,12 +531,13 @@
           "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
           "inputFingerprint": "24f9e3b237925c18589fe9b1ee05a34bf81663eeb5984af4378ba42f6be4e921",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "9e96f351-6e9b-4824-ac91-6f4a233a3503-1",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/f9b2175b-f548-4e09-8349-2f51301d09a5/frame-01-at-3s.png",
           "time": 3,
           "metadata": {
             "width": 1080,
@@ -543,12 +552,13 @@
           "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
           "inputFingerprint": "24f9e3b237925c18589fe9b1ee05a34bf81663eeb5984af4378ba42f6be4e921",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "9e96f351-6e9b-4824-ac91-6f4a233a3503-2",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/f9b2175b-f548-4e09-8349-2f51301d09a5/frame-02-at-9s.png",
           "time": 9,
           "metadata": {
             "width": 1080,
@@ -563,12 +573,13 @@
           "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
           "inputFingerprint": "24f9e3b237925c18589fe9b1ee05a34bf81663eeb5984af4378ba42f6be4e921",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "9e96f351-6e9b-4824-ac91-6f4a233a3503-3",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/f9b2175b-f548-4e09-8349-2f51301d09a5/frame-03-at-16s.png",
           "time": 16,
           "metadata": {
             "width": 1080,
@@ -583,12 +594,13 @@
           "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
           "inputFingerprint": "24f9e3b237925c18589fe9b1ee05a34bf81663eeb5984af4378ba42f6be4e921",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "9e96f351-6e9b-4824-ac91-6f4a233a3503-4",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/f9b2175b-f548-4e09-8349-2f51301d09a5/frame-04-at-22s.png",
           "time": 22,
           "metadata": {
             "width": 1080,
@@ -603,12 +615,13 @@
           "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
           "inputFingerprint": "24f9e3b237925c18589fe9b1ee05a34bf81663eeb5984af4378ba42f6be4e921",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "9e96f351-6e9b-4824-ac91-6f4a233a3503-5",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/f9b2175b-f548-4e09-8349-2f51301d09a5/frame-05-at-28s.png",
           "time": 28,
           "metadata": {
             "width": 1080,
@@ -623,12 +636,13 @@
           "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
           "inputFingerprint": "24f9e3b237925c18589fe9b1ee05a34bf81663eeb5984af4378ba42f6be4e921",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "9e96f351-6e9b-4824-ac91-6f4a233a3503-6",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/f9b2175b-f548-4e09-8349-2f51301d09a5/frame-06-at-34s.png",
           "time": 34,
           "metadata": {
             "width": 1080,
@@ -643,12 +657,13 @@
           "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
           "inputFingerprint": "24f9e3b237925c18589fe9b1ee05a34bf81663eeb5984af4378ba42f6be4e921",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "9e96f351-6e9b-4824-ac91-6f4a233a3503-7",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/f9b2175b-f548-4e09-8349-2f51301d09a5/frame-07-at-40s.png",
           "time": 40,
           "metadata": {
             "width": 1080,
@@ -663,12 +678,13 @@
           "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
           "inputFingerprint": "24f9e3b237925c18589fe9b1ee05a34bf81663eeb5984af4378ba42f6be4e921",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "9e96f351-6e9b-4824-ac91-6f4a233a3503-8",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/f9b2175b-f548-4e09-8349-2f51301d09a5/frame-08-at-47s.png",
           "time": 47,
           "metadata": {
             "width": 1080,
@@ -683,12 +699,13 @@
           "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
           "inputFingerprint": "24f9e3b237925c18589fe9b1ee05a34bf81663eeb5984af4378ba42f6be4e921",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         },
         {
           "scope": "full",
           "id": "9e96f351-6e9b-4824-ac91-6f4a233a3503-9",
-          "image": "/home/user/Claude-Code/projects/ai-agent-explainer/video/.hyperframes/artifacts/snapshots/f9b2175b-f548-4e09-8349-2f51301d09a5/frame-09-at-49.25s.png",
           "time": 49.25,
           "metadata": {
             "width": 1080,
@@ -703,10 +720,25 @@
           "revision": "201ad425-838c-4ba4-a801-1341c2e70790",
           "inputFingerprint": "24f9e3b237925c18589fe9b1ee05a34bf81663eeb5984af4378ba42f6be4e921",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823"
         }
       ]
     },
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "47ed1fac-a43c-4c64-b1ed-e9a0473f2823",
+      "completedAt": 1796552518855,
+      "output": "/home/user/Claude-Code/projects/ai-agent-explainer/video/renders/ai-agent-explainer.mp4",
+      "status": "completed",
+      "revision": "3caf07cf-198b-4b66-9ab1-e4aef1eb2959"
+    },
+    "retainedRevisions": [
+      "3caf07cf-198b-4b66-9ab1-e4aef1eb2959"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }

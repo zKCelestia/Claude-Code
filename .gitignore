@@ -16,3 +16,8 @@ delphi/submissions.jsonl
 # monitor (state lokal)
 monitor/watchlist.json
 monitor/state.json
+
+# hyperframes: artefak lokal & hasil render
+projects/*/video/.hyperframes/
+projects/*/video/renders/
+projects/*/video/node_modules/
