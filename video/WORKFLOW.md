@@ -90,3 +90,27 @@ Atur di `proyek.json` tanpa generate ulang:
 
 ## Kebutuhan
 `ffmpeg` (dengan drawtext, ≥ 6.1) dan Python 3.12+. Tidak perlu library tambahan.
+
+## Jalur tanpa klip video: `render_pov.py` (gaya claymation cut-out)
+
+Dipakai untuk "POV Jadi Barista" karena klip Veo belum ada. Bahannya cuma gambar
+tokoh Gemini, latar kafe, dan audio per kalimat.
+
+1. Potong latar abu-abu tokoh:
+   `python3 video/tools/potong_latar.py video/barista/aset/karakter video/barista/aset/potong`
+2. Latar kafe (`aset/latar/kafe_depan.png`, `kafe_bar.png`) dan SFX (`aset/sfx/`:
+   ambience, boom, pop, whoosh) dari ElevenLabs.
+3. Atur `adegan.json`:
+   - per scene: `sampai` (potong buntut kalimat), `skakmat` (awal kalimat skakmat),
+     `punch` (detik kata makian), semuanya dalam detik file audio asli (timestamp per kata ElevenLabs)
+   - layout customer: `lebar`, `atas`, `latar_x`; `warna` = seberapa sore/oranye
+   - `tempo` (1.06), `jeda_dialog`, `jeda_skakmat` (0.5 dtk persis sebelum skakmat)
+4. Cek lalu render:
+   ```
+   python3 video/tools/render_pov.py video/barista/adegan.json --cek   # contact sheet, ±30 dtk
+   python3 video/tools/render_pov.py video/barista/adegan.json         # penuh, ±10 menit
+   ```
+   Hasil: `output/pov-barista.mp4` (besar, crf 17). Versi kirim (±90 MB):
+   `ffmpeg -i pov-barista.mp4 -c:v libx264 -preset slow -crf 21 -maxrate 7M -bufsize 14M -c:a aac -b:a 192k -movflags +faststart pov-barista-final.mp4`
+
+Butuh `pip install scipy` (untuk `potong_latar.py`).

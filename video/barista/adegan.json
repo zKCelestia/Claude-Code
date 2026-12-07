@@ -1,0 +1,66 @@
+{
+  "judul": "POV Jadi Barista: Customer Selalu Benar (Katanya)",
+  "output": "output/pov-barista.mp4",
+  "ukuran": [1080, 1920],
+  "fps": 30,
+  "tempo": 1.06,
+  "jeda_dialog": 0.3,
+  "jeda_skakmat": 0.5,
+  "hitam": 0.12,
+  "hitam_akhir": 0.8,
+  "latar": { "depan": "aset/latar/kafe_depan.png", "bar": "aset/latar/kafe_bar.png" },
+  "arsya": { "wajah": "aset/potong/1_arsya_face.png", "punggung": "aset/potong/1_arsya_back.png" },
+  "sfx": {
+    "ambience": ["aset/sfx/ambience.wav", 0.16],
+    "boom": ["aset/sfx/boom.wav", 0.55],
+    "pop": ["aset/sfx/pop.wav", 1.6],
+    "whoosh": ["aset/sfx/whoosh.wav", 0.22]
+  },
+  "scene": [
+    { "id": "00", "nama": "Hook",
+      "arsya": { "file": "00_hook.wav", "punch": [8.88] },
+      "teks": "POV: JADI BARISTA", "gaya_teks": "stiker", "teks_mulai": 0.0,
+      "arsya_atas": 430, "latar_bar_x": 0.5, "warna": 0.0, "tahan": 0.8 },
+
+    { "id": "01", "nama": "Gula nol",
+      "customer": { "file": "01_gula_customer.wav", "gambar": "aset/potong/2_cewek_gula_face.png",
+                    "lebar": 1180, "atas": 190, "latar_x": 0.42 },
+      "arsya": { "file": "01_gula_arsya.wav", "sampai": 7.70, "skakmat": 4.78, "punch": [6.88] },
+      "teks": "ITU KOPI, BUKAN SIRUP", "latar_bar_x": 0.45, "warna": 0.0, "tahan": 0.8 },
+
+    { "id": "02", "nama": "Latte art pacar",
+      "customer": { "file": "02_latte_customer.wav", "gambar": "aset/potong/3_cowok_latte_face.png",
+                    "lebar": 1180, "atas": 170, "latar_x": 0.55 },
+      "arsya": { "file": "02_latte_arsya.wav", "sampai": 6.88, "skakmat": 0.16, "punch": [2.80] },
+      "teks": "SAYA BARISTA, BUKAN PELUKIS", "latar_bar_x": 0.55, "warna": 0.05, "tahan": 0.8 },
+
+    { "id": "03", "nama": "Kopi yang biasa",
+      "customer": { "file": "03_biasa_customer.wav", "gambar": "aset/potong/4_cowok_biasa_face.png",
+                    "lebar": 1160, "atas": 160, "latar_x": 0.8 },
+      "arsya": { "file": "03_biasa_arsya.wav", "sampai": 9.52, "skakmat": 6.55, "punch": [8.88] },
+      "teks": "SAYA BUKAN CENAYANG", "latar_bar_x": 0.4, "warna": 0.1, "tahan": 0.8 },
+
+    { "id": "04", "nama": "Nongkrong 5 jam",
+      "customer": { "file": "04_nongkrong_customer.wav", "gambar": "aset/potong/5_cowok_wfc_face.png",
+                    "lebar": 1150, "atas": 230, "latar_x": 0.22, "senja": true },
+      "arsya": { "file": "04_nongkrong_arsya.wav", "sampai": 9.55, "skakmat": 5.84, "punch": [8.64] },
+      "teks": "INI COFFEE SHOP, BUKAN KANTOR", "latar_bar_x": 0.6, "warna": 0.5, "tahan": 0.8 },
+
+    { "id": "05", "nama": "Harga warung",
+      "customer": { "file": "05_warung_customer.wav", "gambar": "aset/potong/6_bapak_face.png",
+                    "lebar": 1200, "atas": 260, "latar_x": 0.5 },
+      "arsya": { "file": "05_warung_arsya.wav", "skakmat": 9.50, "punch": [12.99] },
+      "teks": "KALAU MAU HARGA WARUNG, DUDUK DI TIKAR", "latar_bar_x": 0.5, "warna": 0.25, "tahan": 0.8 },
+
+    { "id": "06", "nama": "Minta cepat",
+      "customer": { "file": "06_cepat_customer.wav", "gambar": "aset/potong/7_cewek_buru_face.png",
+                    "lebar": 1150, "atas": 240, "latar_x": 0.62, "antrean": "aset/potong/8_antrean.png" },
+      "arsya": { "file": "06_cepat_arsya.wav", "sampai": 9.80, "skakmat": 6.38, "punch": [8.85], "punch_kecil": [4.20] },
+      "teks": "KOPI ITU DISEDUH, BUKAN DISULAP", "latar_bar_x": 0.45, "warna": 0.3, "tahan": 0.8 },
+
+    { "id": "07", "nama": "Penutup",
+      "arsya": { "file": "07_penutup.wav" },
+      "teks": "PART 2? KOMEN MAU SKAKMAT APA LAGI", "gaya_teks": "penutup", "teks_mulai": -2.2,
+      "arsya_atas": 330, "latar_bar_x": 0.5, "warna": 0.6, "tahan": 1.6 }
+  ]
+}
