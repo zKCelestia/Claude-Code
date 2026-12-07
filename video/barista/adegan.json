@@ -3,6 +3,7 @@
   "output": "output/pov-barista.mp4",
   "ukuran": [1080, 1920],
   "fps": 30,
+  "folder_klip": "aset/klip",
   "tempo": 1.06,
   "jeda_dialog": 0.3,
   "jeda_skakmat": 0.5,
@@ -18,7 +19,8 @@
   },
   "scene": [
     { "id": "00", "nama": "Hook",
-      "arsya": { "file": "00_hook.wav", "punch": [8.88] },
+      "arsya": { "file": "00_hook.wav", "punch": [8.88], "ganti": 4.72 },
+      "klip": { "b1": "00_arsya_a.mp4", "b2": "00_arsya_b.mp4" },
       "teks": "POV: JADI BARISTA", "gaya_teks": "stiker", "teks_mulai": 0.0,
       "arsya_atas": 430, "latar_bar_x": 0.5, "warna": 0.0, "tahan": 0.8 },
 
@@ -31,7 +33,7 @@
     { "id": "02", "nama": "Latte art pacar",
       "customer": { "file": "02_latte_customer.wav", "gambar": "aset/potong/3_cowok_latte_face.png",
                     "lebar": 1180, "atas": 170, "latar_x": 0.55 },
-      "arsya": { "file": "02_latte_arsya.wav", "sampai": 6.88, "skakmat": 0.16, "punch": [2.80] },
+      "arsya": { "file": "02_latte_arsya.wav", "sampai": 6.88, "skakmat": 0.16, "punch": [2.80], "ganti": 3.84 },
       "teks": "SAYA BARISTA, BUKAN PELUKIS", "latar_bar_x": 0.55, "warna": 0.05, "tahan": 0.8 },
 
     { "id": "03", "nama": "Kopi yang biasa",
@@ -60,6 +62,7 @@
 
     { "id": "07", "nama": "Penutup",
       "arsya": { "file": "07_penutup.wav" },
+      "klip": { "b1": "07_arsya.mp4" },
       "teks": "PART 2? KOMEN MAU SKAKMAT APA LAGI", "gaya_teks": "penutup", "teks_mulai": -2.2,
       "arsya_atas": 330, "latar_bar_x": 0.5, "warna": 0.6, "tahan": 1.6 }
   ]

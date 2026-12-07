@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Render video POV gaya "claymation cut-out" dari gambar tokoh + audio per kalimat.
+"""Render video POV dari klip Veo (atau, kalau klip belum ada, gambar tokoh cut-out) + audio per kalimat.
+
+Klip dicari di `folder_klip` dengan nama <id>_a_customer.mp4, <id>_b1_arsya.mp4,
+<id>_b2_arsya.mp4, <id>_r_customer.mp4 (bisa ditimpa lewat "klip" di scene). b1 dipakai
+sampai titik `ganti` (default = awal kalimat skakmat), lalu b2. Suara klip dibuang.
 
     python3 video/tools/render_pov.py video/barista/adegan.json            # render penuh
     python3 video/tools/render_pov.py video/barista/adegan.json --cek      # contact sheet saja
@@ -284,6 +288,8 @@ def rencana(cfg: dict, base: Path) -> tuple[list[dict], np.ndarray, list[tuple]]
         E = A + len(xa) / SR
         info.update(A=A, E=E)
         info["skakmat"] = A + peta(a["skakmat"]) if "skakmat" in a else None
+        g = a.get("ganti", a.get("skakmat"))
+        info["ganti"] = A + peta(g) if g is not None else None
         info["punch"] = [A + peta(p) for p in a.get("punch", [])]
         info["punch_kecil"] = [A + peta(p) for p in a.get("punch_kecil", [])]
         if "teks_mulai" in sc:
@@ -308,6 +314,47 @@ def rencana(cfg: dict, base: Path) -> tuple[list[dict], np.ndarray, list[tuple]]
 
 # ---------------------------------------------------------------- render
 
+class Klip:
+    """Baca klip video berurutan, sudah di-scale/crop ke ukuran frame, fps proyek.
+
+    get(t) mengembalikan frame pada detik t (waktu nyata dalam klip). Lewat ujung klip,
+    frame terakhir ditahan. Hanya boleh maju (render memang berurutan).
+    """
+
+    def __init__(self, path: Path, W: int, H: int, fps: int, mulai: float = 0.0):
+        self.W, self.H, self.fps = W, H, fps
+        vf = (f"fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+              f"crop={W}:{H},setsar=1")
+        self.proc = subprocess.Popen(
+            ["ffmpeg", "-v", "error", "-ss", f"{mulai:.3f}", "-i", str(path), "-an", "-vf", vf,
+             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL)
+        self.idx, self.terakhir, self.habis = -1, None, False
+
+    def get(self, t: float) -> Image.Image:
+        mau = max(0, int(t * self.fps))
+        n = self.W * self.H * 3
+        while self.idx < mau and not self.habis:
+            buf = self.proc.stdout.read(n)
+            if len(buf) < n:
+                self.habis = True
+                break
+            self.terakhir = buf
+            self.idx += 1
+        if self.terakhir is None:
+            return Image.new("RGB", (self.W, self.H))
+        return Image.frombuffer("RGB", (self.W, self.H), self.terakhir, "raw", "RGB", 0, 1)
+
+
+def nama_klip(sc: dict) -> dict:
+    """Nama file klip per peran: a (customer), b1/b2 (Arsya), r (reaksi)."""
+    if "klip" in sc:
+        return sc["klip"]
+    i = sc["id"]
+    return {"a": f"{i}_a_customer.mp4", "b1": f"{i}_b1_arsya.mp4",
+            "b2": f"{i}_b2_arsya.mp4", "r": f"{i}_r_customer.mp4"}
+
+
 class Pelukis:
     def __init__(self, cfg: dict, base: Path, info: dict):
         self.cfg, self.base, self.info = cfg, base, info
@@ -322,6 +369,12 @@ class Pelukis:
         self.arsya_atas = sc.get("arsya_atas", 170)
         self.teks = gambar_teks(sc["teks"], sc.get("gaya_teks", "skakmat"), 1040)
         self.gaya = sc.get("gaya_teks", "skakmat")
+        folder_klip = base / cfg.get("folder_klip", "aset/klip")
+        self.klip, self._berkas = {}, {}
+        for peran, nama in nama_klip(sc).items():
+            if nama and (folder_klip / nama).exists():
+                self._berkas[peran] = folder_klip / nama
+        self.pakai_klip = bool(self._berkas)
         if "customer" in sc:
             c = sc["customer"]
             depan = Image.open(base / cfg["latar"]["depan"]).convert("RGB")
@@ -388,6 +441,15 @@ class Pelukis:
         return canvas.transform((W, H), Image.AFFINE, (a, 0, c, 0, a, f), resample=Image.BILINEAR)
 
     # --- shot
+    def frame_klip(self, peran: str, t_mulai: float, tp: float) -> Image.Image | None:
+        """Frame klip `peran` untuk waktu pra-tempo tp; shot dimulai di t_mulai."""
+        if peran not in self._berkas:
+            return None
+        if peran not in self.klip:
+            mulai = self.info["sc"].get("klip_mulai", {}).get(peran, 0.0)
+            self.klip[peran] = Klip(self._berkas[peran], self.W, self.H, self.cfg["fps"], mulai)
+        return self.klip[peran].get((tp - t_mulai) / self.cfg["tempo"]).convert("RGBA")
+
     def shot_customer(self, tp: float, reaksi: float) -> Image.Image:
         canvas = self.latar_depan.convert("RGBA")
         if self.antrean is not None:
@@ -409,21 +471,31 @@ class Pelukis:
         A, E = info["A"], info["E"]
         z, dx, dy, flash = 1.04, 0.0, 0.0, 0.0
         punya_c = "customer" in sc
+        G = info.get("ganti")
         if punya_c and tp < A - 0.02:
-            img = self.shot_customer(tp, 0)
+            img = self.frame_klip("a", info["mulai"], tp) or self.shot_customer(tp, 0)
             u = (tp - info["mulai"]) / max(0.1, A - info["mulai"])
             z = 1.04 + 0.05 * u
-        elif punya_c and tp >= E + 0.12:
-            img = self.shot_customer(tp, 1)
+        elif punya_c and tp >= E + 0.12 and ("r" in self._berkas or not self.pakai_klip):
+            img = self.frame_klip("r", E + 0.12, tp) or self.shot_customer(tp, 1)
             u = (tp - E) / max(0.1, info["akhir"] - E)
-            z = 1.22 + 0.12 * u  # reaksi: dorong pelan ke muka customer yang kena skakmat
-            dy = -60
+            # reaksi: dorong pelan ke muka customer yang kena skakmat
+            z = (1.04 + 0.08 * u) if self.pakai_klip else (1.22 + 0.12 * u)
+            dy = 0 if self.pakai_klip else -60
         else:
-            img = self.shot_arsya(tp)
+            img = None
+            if self.pakai_klip:
+                if G is not None and tp >= G - 0.04 and "b2" in self._berkas:
+                    img = self.frame_klip("b2", G - 0.04, tp)
+                else:
+                    img = self.frame_klip("b1", A - 0.1, tp) or self.frame_klip("b2", A - 0.1, tp)
+            if img is None:
+                img = self.shot_arsya(tp)
             u = (tp - A) / max(0.1, E - A)
             z = 1.04 + 0.05 * u
             if info["skakmat"] is not None and tp >= info["skakmat"] - 0.25:
-                z = 1.17 + 0.03 * (tp - info["skakmat"])  # lompat-zoom: masuk ke mode skakmat
+                # lompat-zoom: masuk ke mode skakmat
+                z = (1.12 if self.pakai_klip else 1.17) + 0.03 * (tp - info["skakmat"])
                 dy = -40
         for p in info["punch"]:
             k = pulsa(tp, p, 0.05, 0.45)
@@ -440,7 +512,7 @@ class Pelukis:
         a = np.asarray(out).astype(np.float32)
         # warna: hangat dasar + makin sore makin oranye
         senja = sc.get("warna", 0.0)
-        if punya_c and sc["customer"].get("senja") and tp < A:
+        if punya_c and sc["customer"].get("senja") and tp < A and not self.pakai_klip:
             senja = 0.05 + 0.6 * min(1.0, max(0.0, (tp - info["mulai"]) / max(0.1, A - info["mulai"])))
         if punya_c and tp >= E + 0.12:
             a = a * 0.92 + a.mean(-1, keepdims=True) * 0.08
@@ -489,6 +561,8 @@ def render_scene(args) -> str:
             enc.stdin.write(p.frame(tp).tobytes())
     enc.stdin.close()
     enc.wait()
+    for k in p.klip.values():
+        k.proc.kill()
     return out
 
 
