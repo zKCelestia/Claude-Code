@@ -93,6 +93,18 @@ Ganti-ganti layout antarbab biar bervariasi. Zoom (meja naik) cuma jalan di `cla
 - sfx yang tersedia: `pop`, `stamp`, `whoosh`, `scratch`. Simpan di `assets/sfx/*.wav`.
 - Musik baru dibikin di ElevenLabs `creative_generate_in_flow`, model `eleven_music_v2_5`, instrumental. Cek pakai Whisper bahwa nggak ada vokalnya. Kalau kependekan, sambung pakai acrossfade.
 
+**Meme reaction (wajib, minimal 1 per video):** taruh di bab yang punchline-nya paling kuat.
+```json
+"meme": [{"at": "frasa", "pose": "facepalm", "top": "GOOGLE SALAH 383 PERAK", "bottom": "RUPIAH: AKU MAH UDAH BIASA", "hold": 1.6}]
+```
+Bingkai meme (teks Impact putih ber-stroke di atas dan bawah, pose karakter di tengah) muncul di atas kartu, ada guncangan dan sfx `boom` (`assets/sfx/boom.wav`; salin dari `video/kurs2/assets/sfx/`). Opsional: `offset` dan `sfx`. Template memenya selalu karakter bos, jangan pakai gambar meme berhak cipta atau foto orang asli.
+
+**Ilustrasi kejadian (kalau diperlukan):** kartu `{"type": "illus", "src": "assets/illus/nama.jpg", "caption": "teks opsional", "at": "frasa"}`. Ada label "ILUSTRASI" di pojok gambar.
+- Gambar dibikin pakai `creative_generate_image`, rasio 4:3 atau 16:9, simpan di `assets/illus/`.
+- Gaya konsisten: kartun 3D cerah ala anime, warna senada dengan bab, tanpa teks di gambar.
+- Tanpa wajah orang asli yang dikenali, tanpa logo atau merek, dan jangan menggambarkan kejadian yang nggak ada di sumber.
+- Maksimal 1–2 per video, taruh di layout `classic`.
+
 **Ritme:** kasih jeda sekitar 0,5 detik setelah punchline. Satu bab kira-kira 8–20 detik. Pose ganti tiap kalimat penting, pakai `shake` buat momen kaget atau kesal.
 
 ## Foto tokoh asli

@@ -51,6 +51,18 @@
 - Penutup selalu pertanyaan dua pilihan, ditutup "Tulis di komentar".
 - Topik uang selalu ada "bukan saran investasi". Di narasi atau caption cukup salah satu.
 - Handle **@arsyacassano**.
+- **Wajib ada meme reaction**, minimal 1 per video (idealnya 2–3, di punchline paling kuat). Bentuknya bingkai meme klasik: teks putih besar di atas dan bawah, pose karakter bos di tengah, muncul sekitar 1,5 detik dengan bunyi "boom".
+  Di naskah tulis begini di bab yang bersangkutan:
+  ```
+  Meme: (saat frasa "...") atas: "TEKS ATAS" / bawah: "TEKS BAWAH" / ekspresi: facepalm
+  ```
+  Teks meme maksimal sekitar 4 kata per baris. Template meme selalu pakai karakter bos, bukan foto meme populer (film, orang asli, dll.), biar aman dari hak cipta dan tetap jadi ciri khas.
+- **Ilustrasi kejadian kalau diperlukan**, yaitu kalau kejadiannya susah dibayangin cuma dari angka. Contohnya hacker nguras dompet, antre panik di bank, server down, developer kabur bawa duit, atau rapat yang lagi marah-marah.
+  Di naskah tulis begini di bab yang bersangkutan:
+  ```
+  Ilustrasi: (saat frasa "...") adegan: deskripsi singkat kejadiannya / teks bawah: (opsional)
+  ```
+  Liz yang bikin gambarnya pakai AI, gaya kartun konsisten dan cerah. Tanpa wajah orang asli, tanpa logo merek, dan selalu ada label "ILUSTRASI" biar nggak dikira foto asli. Maksimal 1–2 ilustrasi per video.
 
 ## 5. Batasan
 

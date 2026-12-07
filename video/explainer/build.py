@@ -177,6 +177,11 @@ def build(spec_path: Path) -> Path:
                     f'<div id="{iid}" class="it search"><div class="sq"><span>🔍</span>{html.escape(it["query"])}</div>'
                     f'<div class="sr"><div class="s1">{mk(it.get("from", "1 Dolar AS sama dengan"))}</div><div class="s2">{mk(it["result"])}</div>'
                     f'<div class="s3">{mk(it.get("note", ""))}</div></div></div>')
+            elif kind == "illus":
+                cap = f'<div class="ic">{mk(it["caption"])}</div>' if it.get("caption") else ""
+                items_html.append(
+                    f'<div id="{iid}" class="it illus"><div class="iw"><img src="{html.escape(it["src"])}" alt="" />'
+                    f'<span class="il">ILUSTRASI</span></div>{cap}</div>')
             elif kind == "big":
                 items_html.append(f'<div id="{iid}" class="it big">{mk(it["text"])}</div>')
             elif kind == "emoji":
@@ -256,6 +261,21 @@ def build(spec_path: Path) -> Path:
             if p.get("shake"):
                 js.append(f'tl.fromTo("#breath",{{x:-14}},{{x:0,duration:0.35,ease:"elastic.out(1.2,0.25)"}},{pt:.3f});')
         # zoom + meja
+        # meme reaction: bingkai meme (teks atas/bawah) dengan pose karakter, muncul sebentar di atas kartu
+        for j, m in enumerate(ch.get("meme", [])):
+            mid = f"{cid}m{j}"
+            ma = cue.at(m["at"]) + float(m.get("offset", 0))
+            mb = ma + float(m.get("hold", 1.6))
+            src = poses[m["pose"]]
+            body.append(
+                f'<div id="{mid}" class="meme"><div class="mt">{mk(m.get("top", ""))}</div>'
+                f'<div class="mi" style="background-image:url(\'{html.escape(src)}\')"></div>'
+                f'<div class="mb">{mk(m.get("bottom", ""))}</div></div>')
+            js.append(f'tl.set("#{mid}",{{opacity:1}},{ma:.3f});')
+            js.append(f'tl.fromTo("#{mid}",{{scale:1.6,rotation:-8}},{{scale:1,rotation:-2.5,duration:0.22,ease:"power4.in"}},{ma:.3f});')
+            js.append(f'tl.fromTo("#{mid}",{{x:-16}},{{x:0,duration:0.4,ease:"elastic.out(1.3,0.25)"}},{ma + 0.22:.3f});')
+            js.append(f'tl.to("#{mid}",{{opacity:0,scale:0.85,duration:0.18,ease:"power2.in"}},{mb:.3f});')
+            sfx(m.get("sfx", "boom"), ma + 0.18, 1.2)
         # zoom (meja naik) cuma cocok di layout classic: di split/hero karakter lebih kecil dan ketutup meja
         for z in (ch.get("zoom", []) if layout == "classic" else []):
             za = cue.at(z["at"])
@@ -407,6 +427,15 @@ TEMPLATE = """<!doctype html>
       .search .s1 {{ font-family: "Poppins", sans-serif; font-size: 30px; color: #555; }}
       .search .s2 {{ font-family: "Archivo Black", sans-serif; font-size: 88px; line-height: 1.05; }}
       .search .s3 {{ font-family: "Space Mono", monospace; font-size: 22px; color: #777; margin-top: 6px; }}
+      .illus {{ margin: 8px 0 14px; }}
+      .illus .iw {{ position: relative; border: 5px solid #151515; border-radius: 18px; overflow: hidden; box-shadow: 6px 6px 0 #151515; background: #eee; }}
+      .illus img {{ display: block; width: 100%; max-height: 560px; object-fit: cover; }}
+      .illus .il {{ position: absolute; right: 12px; bottom: 12px; background: rgba(21,21,21,0.82); color: #fff; font-family: "Space Mono", monospace; font-weight: 700; font-size: 20px; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 8px; }}
+      .illus .ic {{ font-family: "Poppins", sans-serif; font-weight: 700; font-size: 32px; line-height: 1.25; margin-top: 12px; }}
+      .meme {{ position: absolute; left: 140px; top: 330px; width: 800px; height: 1000px; z-index: 8; opacity: 0; background: #000; border: 10px solid #fff; outline: 6px solid #151515; box-shadow: 18px 18px 0 rgba(0,0,0,0.45); overflow: hidden; }}
+      .meme .mi {{ position: absolute; inset: 0; background-size: 115% auto; background-position: 50% 6%; background-repeat: no-repeat; background-color: #2a2d36; }}
+      .meme .mt, .meme .mb {{ position: absolute; left: 20px; right: 20px; z-index: 2; text-align: center; font-family: Impact, "Anton", "Archivo Black", sans-serif; font-size: 84px; line-height: 1.0; color: #fff; text-transform: uppercase; -webkit-text-stroke: 6px #000; paint-order: stroke fill; letter-spacing: 0.01em; }}
+      .meme .mt {{ top: 22px; }} .meme .mb {{ bottom: 26px; }}
       .dm {{ background: #eef1f6; border: 4px solid #151515; border-radius: 26px 26px 26px 6px; padding: 22px 28px; font-size: 36px; line-height: 1.3; margin: 6px 0 10px; }}
       .dm .who {{ display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }}
       .dm .who i {{ width: 54px; height: 54px; border-radius: 50%; background: #9aa3b2; }}
