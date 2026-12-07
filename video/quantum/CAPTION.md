@@ -1,29 +1,28 @@
-Bitcoin dan Ancaman Komputer Kuantum: Solusi Baru Tanpa Perubahan Protokol
+Quantum threat ke Bitcoin belum selesai. Tapi sekarang udah ada "pintu darurat" yang bisa dipakai hari ini. 🧵
 
-Pada awal Desember 2026, Espresso Systems bersama kriptografer Ben Fisch (Yale University) dan Benedikt Bünz (New York University) memublikasikan riset berjudul "Practical Quantum Safe Bitcoin". Riset ini menunjukkan bahwa transaksi Bitcoin dapat dilindungi dari serangan komputer kuantum tanpa mengubah aturan protokol Bitcoin.
+Espresso Systems bareng Ben Fisch (Yale) dan Benedikt Bünz (NYU) baru rilis paper "Practical Quantum Safe Bitcoin". Intinya: transaksi BTC bisa dibikin tahan komputer kuantum tanpa soft fork, tanpa ubah protokol sama sekali.
 
-Latar Belakang
-Dompet Bitcoin saat ini mengandalkan tanda tangan digital berbasis kurva eliptik. Secara teori, komputer kuantum yang cukup kuat dapat menurunkan kunci privat dari kunci publik yang telah terekspos, sehingga aset di alamat tersebut berisiko dicuri.
+Kenapa ini penting?
+Wallet BTC sekarang pakai signature kurva eliptik. Begitu public key kebuka, quantum computer yang cukup kuat secara teori bisa nurunin private key-nya. Game over buat coin di alamat itu.
 
-Pendekatan yang Ditawarkan
-Para peneliti menggunakan tanda tangan sekali pakai berbasis fungsi hash. Keamanannya tidak bergantung pada matematika kurva eliptik, dan setiap tanda tangan hanya berlaku untuk satu transaksi dengan penerima tertentu.
+Solusinya:
+→ One-time signature berbasis hash. Security-nya dari hash function, bukan kurva.
+→ 1 signature = 1 transaksi. Ganti penerima, puzzle-nya ikut berubah.
 
-Hasil Uji Coba
-- Transaksi berhasil dikonfirmasi di mainnet Bitcoin melalui F2Pool (blok 978.542) dan MARA Pool (blok 978.560).
-- Waktu pembuatan tanda tangan: di bawah 20 detik pada Apple M3, sekitar 2 detik pada GPU RTX 5090.
-- Biaya jaringan sekitar US$2 per transaksi.
+Dan ini bukan cuma teori:
+→ Udah live di mainnet, masuk blok lewat F2Pool (#978.542) dan MARA Pool (#978.560)
+→ Signing <20 detik di MacBook M3, ~2 detik di RTX 5090
+→ Fee jaringan sekitar $2
 
-Keterbatasan
-- Kode masih bersifat eksperimental dan belum melalui audit keamanan.
-- Aset di alamat lama tidak otomatis terlindungi dan perlu dipindahkan ke format alamat baru.
-- Pendekatan ini bukan pengganti peningkatan protokol pasca-kuantum Bitcoin dalam jangka panjang.
+Tapi jangan FOMO dulu:
+→ Kodenya masih eksperimen dan belum diaudit
+→ Coin di alamat lama nggak otomatis aman, harus dipindah dulu
+→ Ini bukan pengganti upgrade post-quantum jangka panjang
 
-Kesimpulan
-Ancaman komputer kuantum terhadap Bitcoin belum berakhir. Namun, riset ini menghadirkan opsi perlindungan yang dapat diterapkan saat ini, sambil menunggu solusi permanen di tingkat protokol.
+TL;DR: ancamannya masih ada, tapi opsi mitigasinya udah nyata dan bisa dites sekarang.
 
-Bagaimana pandangan Anda: apakah Bitcoin perlu segera melakukan peningkatan pasca-kuantum? Sampaikan di kolom komentar.
+Menurut lo, Bitcoin perlu buru-buru upgrade post-quantum, atau masih ada waktu? Drop di kolom komentar 👇
 
-Sumber: Espresso Systems, KuCoin News, Crypto Briefing, Blockonomi (Desember 2026).
-Disclaimer: Konten ini bersifat edukatif dan bukan merupakan saran investasi.
+Sumber: Espresso Systems, KuCoin, Crypto Briefing, Blockonomi (Des 2026). NFA, DYOR.
 
-#Bitcoin #QuantumComputing #Kriptografi #KeamananSiber #Blockchain #arsyacassano
+#Bitcoin #BTC #QuantumComputing #Crypto #Web3 #arsyacassano
