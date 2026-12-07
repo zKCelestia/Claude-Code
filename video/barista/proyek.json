@@ -22,7 +22,7 @@
     },
     {
       "id": "01", "nama": "Gula nol", "tipe": "dialog",
-      "audio": "01_gula.wav", "perkiraan_detik": [2.5, 8.5], "tahan": 0.6,
+      "audio": ["01_gula_customer.wav", "01_gula_raka.wav"], "perkiraan_detik": [2.5, 8.5], "tahan": 0.6,
       "shot": [
         { "klip": "01_a_customer.mp4", "label": "Cewek nyeruput es kopi, masam" },
         { "klip": ["01_b1_raka.mp4", "01_b2_raka.mp4"], "label": "Raka close-up skakmat, pegang struk",
@@ -31,7 +31,7 @@
     },
     {
       "id": "02", "nama": "Latte art pacar", "tipe": "dialog",
-      "audio": "02_latte.wav", "perkiraan_detik": [2.5, 9], "tahan": 0.6,
+      "audio": ["02_latte_customer.wav", "02_latte_raka.wav"], "perkiraan_detik": [2.5, 9], "tahan": 0.6,
       "shot": [
         { "klip": "02_a_customer.mp4", "label": "Cowok nunjukin foto pacar di HP" },
         { "klip": ["02_b1_raka.mp4", "02_b2_raka.mp4"], "label": "Raka close-up skakmat, pegang milk jug",
@@ -40,7 +40,7 @@
     },
     {
       "id": "03", "nama": "Kopi yang biasa", "tipe": "dialog",
-      "audio": "03_biasa.wav", "perkiraan_detik": [2.5, 10], "tahan": 0.6,
+      "audio": ["03_biasa_customer.wav", "03_biasa_raka.wav"], "perkiraan_detik": [2.5, 10], "tahan": 0.6,
       "shot": [
         { "klip": "03_a_customer.mp4", "label": "Cowok kantoran di meja, kecewa" },
         { "klip": ["03_b1_raka.mp4", "03_b2_raka.mp4"], "label": "Raka berdiri di samping meja, skakmat",
@@ -49,7 +49,7 @@
     },
     {
       "id": "04", "nama": "Nongkrong 5 jam", "tipe": "dialog",
-      "audio": "04_nongkrong.wav", "perkiraan_detik": [2.5, 10], "tahan": 0.6,
+      "audio": ["04_nongkrong_customer.wav", "04_nongkrong_raka.wav"], "perkiraan_detik": [2.5, 10], "tahan": 0.6,
       "shot": [
         { "klip": "04_a_customer.mp4", "label": "Anak WFC + laptop, cahaya siang ke sore" },
         { "klip": ["04_b1_raka.mp4", "04_b2_raka.mp4"], "label": "Raka lap meja, ketawa sinis, skakmat",
@@ -58,7 +58,7 @@
     },
     {
       "id": "05", "nama": "Harga warung", "tipe": "dialog",
-      "audio": "05_warung.wav", "perkiraan_detik": [3.5, 9], "tahan": 0.6,
+      "audio": ["05_warung_customer.wav", "05_warung_raka.wav"], "perkiraan_detik": [3.5, 9], "tahan": 0.6,
       "shot": [
         { "klip": "05_a_customer.mp4", "label": "Bapak-bapak kaget lihat struk" },
         { "klip": ["05_b1_raka.mp4", "05_b2_raka.mp4"], "label": "Raka di meja kasir, skakmat",
@@ -67,7 +67,7 @@
     },
     {
       "id": "06", "nama": "Minta cepat", "tipe": "dialog",
-      "audio": "06_cepat.wav", "perkiraan_detik": [2.5, 9.5], "tahan": 0.6,
+      "audio": ["06_cepat_customer.wav", "06_cepat_raka.wav"], "perkiraan_detik": [2.5, 9.5], "tahan": 0.6,
       "shot": [
         { "klip": "06_a_customer.mp4", "label": "Antrean panjang, cewek nunjuk jam di HP" },
         { "klip": ["06_b1_raka.mp4", "06_b2_raka.mp4"], "label": "Raka bikin 3 gelas, skakmat",

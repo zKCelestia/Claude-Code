@@ -7,7 +7,9 @@ Pemakaian:
     python3 video/tools/rakit.py video/barista/proyek.json --animatik # boleh ada aset kosong
 
 Aturan:
-- Scene "dialog": satu file audio berisi Customer lalu Raka. Jeda di antara
+- Scene "dialog": "audio" berisi 2 file [customer, raka] (disarankan; hening di
+  tepi tiap file dibuang, lalu disisipkan jeda pasti), atau 1 file berisi
+  Customer lalu Raka. Untuk 1 file, jeda di antara
   keduanya dicari otomatis (silencedetect) lalu diganti jeda pasti
   (`jeda_skakmat`, default 0,5 dtk). Bisa dipaksa dengan "potong": [mulai, selesai].
   Shot pertama tampil selama bagian customer + jeda, shot kedua selama skakmat.
@@ -98,11 +100,16 @@ class Perakit:
         k = shot["klip"]
         return k if isinstance(k, list) else [k]
 
+    def daftar_audio(self, sc: dict) -> list[Path]:
+        a = sc["audio"]
+        return [self.dir_audio / x for x in (a if isinstance(a, list) else [a])]
+
     def cek(self) -> list[str]:
         hilang = []
         for sc in self.p["scene"]:
-            if not (self.dir_audio / sc["audio"]).exists():
-                hilang.append(f"audio  {sc['audio']}  (scene {sc['id']})")
+            for au in self.daftar_audio(sc):
+                if not au.exists():
+                    hilang.append(f"audio  {au.name}  (scene {sc['id']})")
             for shot in sc["shot"]:
                 for k in self.daftar_klip(shot):
                     if not (self.dir_klip / k).exists():
@@ -112,15 +119,16 @@ class Perakit:
     # ---------- audio ----------
     def siapkan_audio(self, sc: dict) -> tuple[Path, list[float]]:
         """Kembalikan wav scene dan durasi tiap shot."""
-        sumber = self.dir_audio / sc["audio"]
+        daftar = self.daftar_audio(sc)
+        sumber = daftar[0]
         keluar = self.tmp / f"{sc['id']}.wav"
         tahan = sc.get("tahan", 0.0)
         tipe = sc.get("tipe", "dialog")
         kira = sc.get("perkiraan_detik")
 
-        if not sumber.exists():
+        if not all(au.exists() for au in daftar):
             if not self.animatik:
-                sys.exit(f"Audio hilang: {sumber}")
+                sys.exit(f"Audio hilang: {', '.join(str(au) for au in daftar if not au.exists())}")
             bagian = kira if isinstance(kira, list) else [kira or 5]
             if tipe == "dialog":
                 durs = [bagian[0] + self.jeda, bagian[1] + tahan]
@@ -134,6 +142,21 @@ class Perakit:
             jalankan(["ffmpeg", "-y", "-i", str(sumber), "-af",
                       f"aresample={SR},apad=pad_dur={tahan}", "-ac", "1", str(keluar)])
             return keluar, [durasi(keluar)]
+
+        if len(daftar) == 2:
+            # customer & Raka file terpisah: buang hening tepi, sisipkan jeda pasti
+            rapi = ("aresample={sr},silenceremove=start_periods=1:start_threshold=-45dB,"
+                    "areverse,silenceremove=start_periods=1:start_threshold=-45dB,"
+                    "areverse,asetpts=PTS-STARTPTS").format(sr=SR)
+            bagian1 = self.tmp / f"{sc['id']}_c.wav"
+            jalankan(["ffmpeg", "-y", "-i", str(daftar[0]), "-af", rapi, "-ac", "1",
+                      str(bagian1)])
+            fc = (f"[0:a]{rapi}[a1];[1:a]{rapi},apad=pad_dur={tahan}[a2];"
+                  f"aevalsrc=0:d={self.jeda}:s={SR}[j];[a1][j][a2]concat=n=3:v=0:a=1[a]")
+            jalankan(["ffmpeg", "-y", "-i", str(daftar[0]), "-i", str(daftar[1]),
+                      "-filter_complex", fc, "-map", "[a]", "-ac", "1", str(keluar)])
+            dur_a = durasi(bagian1) + self.jeda
+            return keluar, [dur_a, durasi(keluar) - dur_a]
 
         potong = sc.get("potong") or cari_jeda(
             sumber, self.p.get("ambang_hening_db", -35), self.p.get("min_hening", 0.15))
