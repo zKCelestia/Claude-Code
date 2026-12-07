@@ -91,7 +91,12 @@ Ganti-ganti layout antarbab biar bervariasi. Zoom (meja naik) cuma jalan di `cla
 **Musik dan sfx:**
 - `music` bisa berupa list segmen: `{src, start (frasa/angka), offset, stop (frasa), stop_offset, duration, volume, fade_in, fade_out}`. Trik komedi: musik lo-fi berhenti mendadak, efek `scratch`, lalu masuk musik komedi.
 - sfx yang tersedia: `pop`, `stamp`, `whoosh`, `scratch`. Simpan di `assets/sfx/*.wav`.
-- Musik baru dibikin di ElevenLabs `creative_generate_in_flow`, model `eleven_music_v2_5`, instrumental. Cek pakai Whisper bahwa nggak ada vokalnya. Kalau kependekan, sambung pakai acrossfade.
+- **Musik: JANGAN generate di ElevenLabs (hemat kredit).** ElevenLabs cuma buat narasi (suara) dan SFX. Musik pakai ulang dari perpustakaan yang udah ada:
+  - `video/memecoin/assets/music_lofi.mp3` (lo-fi santai, 75 dtk)
+  - `video/memecoin/assets/music.mp3` (komedi, 96 dtk)
+  - `video/quantum/assets/music.mp3` (serius/teknologi, 90 dtk)
+  - `video/btc/assets/music.mp3` (upbeat, 75 dtk)
+  Kalau kependekan, sambung pakai acrossfade di titik ketukan. Opsi lain: bos upload musik sendiri, atau video dikirim tanpa musik lalu bos tambah lagu dari audio library IG pas posting.
 
 **Meme reaction (wajib, minimal 1 per video):** taruh di bab yang punchline-nya paling kuat.
 ```json

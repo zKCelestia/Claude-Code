@@ -21,3 +21,4 @@
   `agent_config.json`, `sessions.json`, `uploaded_skills.json`, `delphi/submissions.jsonl`.
 - Transaksi burner hanya lewat guard di `burner/`. Jangan menambah jalan pintas yang melewatinya.
 - Delphi: hanya fakta bertanggal dan bersumber yang sudah dibaca sendiri; jangan mengarang data.
+- ElevenLabs hanya untuk suara (narasi) dan SFX, jangan untuk musik (hemat kredit). Musik pakai ulang dari `video/*/assets/music*.mp3`.

@@ -35,7 +35,7 @@ cd video/btc && node ../../.claude/skills/hyperframes/scripts/plugin-cli.mjs ren
 
 ## Musik latar (opsional)
 
-Buat instrumental di ElevenLabs Music (eleven_music_v2_5), panjangnya sama dengan video. Simpan di `assets/music.mp3`, lalu tambahkan ke spec:
+Jangan generate musik di ElevenLabs (hemat kredit; ElevenLabs cuma buat suara dan SFX). Pakai ulang musik yang udah ada: `memecoin/assets/music_lofi.mp3` (lo-fi), `memecoin/assets/music.mp3` (komedi), `quantum/assets/music.mp3` (serius), `btc/assets/music.mp3` (upbeat). Salin ke `assets/music.mp3`, lalu tambahkan ke spec:
 
 ```json
 "music": {"src": "assets/music.mp3", "duration": 75.02, "volume": 0.14}
