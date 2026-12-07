@@ -268,14 +268,14 @@ def build(spec_path: Path) -> Path:
             mb = ma + float(m.get("hold", 1.6))
             src = poses[m["pose"]]
             body.append(
-                f'<div id="{mid}" class="meme"><div class="mt">{mk(m.get("top", ""))}</div>'
+                f'<div id="{mid}" class="meme" data-layout-allow-overlap><div class="mt">{mk(m.get("top", ""))}</div>'
                 f'<div class="mi" style="background-image:url(\'{html.escape(src)}\')"></div>'
                 f'<div class="mb">{mk(m.get("bottom", ""))}</div></div>')
             js.append(f'tl.set("#{mid}",{{opacity:1}},{ma:.3f});')
             js.append(f'tl.fromTo("#{mid}",{{scale:1.6,rotation:-8}},{{scale:1,rotation:-2.5,duration:0.22,ease:"power4.in"}},{ma:.3f});')
             js.append(f'tl.fromTo("#{mid}",{{x:-16}},{{x:0,duration:0.4,ease:"elastic.out(1.3,0.25)"}},{ma + 0.22:.3f});')
             js.append(f'tl.to("#{mid}",{{opacity:0,scale:0.85,duration:0.18,ease:"power2.in"}},{mb:.3f});')
-            sfx(m.get("sfx", "boom"), ma + 0.18, 1.2)
+            sfx(m.get("sfx", "boom"), ma + 0.18, 1.0)
         # zoom (meja naik) cuma cocok di layout classic: di split/hero karakter lebih kecil dan ketutup meja
         for z in (ch.get("zoom", []) if layout == "classic" else []):
             za = cue.at(z["at"])
@@ -434,7 +434,7 @@ TEMPLATE = """<!doctype html>
       .illus .ic {{ font-family: "Poppins", sans-serif; font-weight: 700; font-size: 32px; line-height: 1.25; margin-top: 12px; }}
       .meme {{ position: absolute; left: 140px; top: 330px; width: 800px; height: 1000px; z-index: 8; opacity: 0; background: #000; border: 10px solid #fff; outline: 6px solid #151515; box-shadow: 18px 18px 0 rgba(0,0,0,0.45); overflow: hidden; }}
       .meme .mi {{ position: absolute; inset: 0; background-size: 115% auto; background-position: 50% 6%; background-repeat: no-repeat; background-color: #2a2d36; }}
-      .meme .mt, .meme .mb {{ position: absolute; left: 20px; right: 20px; z-index: 2; text-align: center; font-family: Impact, "Anton", "Archivo Black", sans-serif; font-size: 84px; line-height: 1.0; color: #fff; text-transform: uppercase; -webkit-text-stroke: 6px #000; paint-order: stroke fill; letter-spacing: 0.01em; }}
+      .meme .mt, .meme .mb {{ position: absolute; left: 20px; right: 20px; z-index: 2; text-align: center; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 92px; line-height: 1.0; color: #fff; text-transform: uppercase; -webkit-text-stroke: 6px #000; paint-order: stroke fill; letter-spacing: 0.01em; }}
       .meme .mt {{ top: 22px; }} .meme .mb {{ bottom: 26px; }}
       .dm {{ background: #eef1f6; border: 4px solid #151515; border-radius: 26px 26px 26px 6px; padding: 22px 28px; font-size: 36px; line-height: 1.3; margin: 6px 0 10px; }}
       .dm .who {{ display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }}

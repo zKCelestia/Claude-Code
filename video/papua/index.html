@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #cfeee0; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Poppins", sans-serif; color: #111; }
+      .bg { position: absolute; inset: 0; opacity: 0; }
+      .tag { position: absolute; left: 56px; top: 110px; z-index: 6; opacity: 0; background: #151515; color: #fff; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 50px; letter-spacing: 0.02em; padding: 8px 26px 10px; transform: rotate(-1.2deg); box-shadow: 6px 6px 0 rgba(0,0,0,0.22); text-transform: uppercase; }
+      .handle { position: absolute; left: 62px; top: 196px; z-index: 6; opacity: 0; background: #2f6bff; color: #fff; font-weight: 700; font-size: 24px; padding: 4px 14px; border-radius: 8px; }
+      .pill { position: absolute; right: 56px; top: 118px; z-index: 6; opacity: 0; background: #fff; border: 4px solid #151515; border-radius: 40px; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 36px; padding: 2px 24px; }
+      .card { position: absolute; left: 60px; width: 960px; top: 290px; z-index: 5; opacity: 0; background: #fff; border: 5px solid #151515; border-radius: 20px; box-shadow: 12px 12px 0 #151515; padding: 54px 52px 40px; transform: rotate(-0.8deg); }
+      .lab { position: absolute; top: -26px; left: 44px; background: #fff; border: 4px solid #151515; border-radius: 16px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 26px; padding: 2px 16px; text-transform: uppercase; letter-spacing: 0.06em; }
+      .it { opacity: 0; }
+      .h { font-family: "Archivo Black", sans-serif; font-size: 76px; line-height: 1.04; text-transform: uppercase; margin: 6px 0 10px; }
+      .ln { font-weight: 700; font-size: 46px; line-height: 1.25; margin: 6px 0; }
+      .sm { font-size: 30px; color: #666; margin: 4px 0 8px; }
+      .st span { position: relative; display: inline-block; }
+      .st b { position: absolute; left: -6px; right: -6px; top: 52%; height: 8px; background: #e5484d; border-radius: 4px; transform-origin: left center; transform: scaleX(0); }
+      .row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px dashed #d8d8d8; padding: 10px 0; }
+      .row .k { font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px; color: #555; }
+      .row .v { font-family: "Archivo Black", sans-serif; font-size: 62px; }
+      .bw { margin-top: 18px; }
+      .badge { display: inline-block; color: #fff; border: 4px solid #151515; border-radius: 40px; font-family: "Archivo Black", sans-serif; font-size: 32px; padding: 6px 26px; box-shadow: 4px 4px 0 #151515; text-transform: uppercase; }
+      .chart { margin: 0 0 6px; }
+      #charpos { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; transform-origin: 540px 1920px; }
+      #wipe { position: absolute; left: -110px; top: 0; width: 1300px; height: 1920px; z-index: 6; background: #151515; }
+      .card.split { left: 470px; width: 560px; top: 300px; padding: 46px 34px 32px; transform: rotate(0.8deg); }
+      .split .h { font-size: 56px; } .split .ln { font-size: 36px; } .split .sm { font-size: 26px; }
+      .split .row .k { font-size: 24px; } .split .row .v { font-size: 44px; }
+      .card.hero { background: none; border: none; box-shadow: none; left: 30px; width: 1020px; top: 300px; padding: 0; text-align: center; transform: none; }
+      .card.hero .lab { display: none; }
+      .slam { font-family: "Archivo Black", sans-serif; line-height: 0.98; text-transform: uppercase; letter-spacing: -0.02em; color: #fff; -webkit-text-stroke: 8px #151515; paint-order: stroke fill; text-shadow: 10px 10px 0 #151515; margin: 6px 0; }
+      .slam .cy { background: none; color: #ffd43b; padding: 0; } .slam .cr { color: #ff5a5f; } .slam .cg { color: #3ddc84; }
+      .paper { border: 3px solid #d6d6d6; background: #fbfbf8; padding: 26px 30px; margin: 6px 0 14px; text-align: center; box-shadow: 0 10px 24px rgba(0,0,0,0.12); }
+      .paper .pt { font-family: Georgia, "Times New Roman", serif; font-size: 54px; line-height: 1.1; }
+      .paper .ps { font-family: Georgia, serif; font-style: italic; font-size: 28px; color: #444; margin-top: 8px; }
+      .paper .po { font-family: Georgia, serif; font-size: 28px; margin-top: 12px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0; }
+      .chips span { background: #151515; color: #fff; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 34px; padding: 4px 20px 8px; border-radius: 12px; }
+      .step { margin: 0; }
+      .step .arr { text-align: center; font-size: 40px; font-weight: 800; line-height: 1; color: #999; margin: 2px 0; }
+      .step .sb { display: flex; align-items: center; gap: 18px; background: #f3f4f8; border: 4px solid #151515; border-radius: 18px; padding: 12px 20px; font-weight: 800; font-size: 34px; line-height: 1.15; }
+      .step .se { font-size: 50px; flex: none; }
+      .stat { display: inline-block; vertical-align: top; width: 48%; margin: 10px 0; padding: 18px 14px; text-align: center; background: #f3f4f8; border: 4px solid #151515; border-radius: 18px; box-shadow: 5px 5px 0 #151515; }
+      .stat:nth-of-type(odd) { margin-right: 3%; }
+      .stat .sv { font-family: "Archivo Black", sans-serif; font-size: 66px; line-height: 1.05; }
+      .stat .sl { font-family: "Space Mono", monospace; font-weight: 700; font-size: 24px; color: #555; margin-top: 6px; text-transform: uppercase; }
+      .big { font-family: "Archivo Black", sans-serif; font-size: 150px; line-height: 1; letter-spacing: -0.02em; margin: 4px 0 8px; }
+      .emo { font-size: 120px; line-height: 1.1; text-align: center; margin: 6px 0; }
+      .chk { display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 44px; line-height: 1.15; margin: 12px 0; }
+      .chk b { flex: none; width: 76px; height: 76px; border-radius: 50%; background: #2bb673; color: #fff; border: 4px solid #151515; display: flex; align-items: center; justify-content: center; font-family: "Archivo Black", sans-serif; font-size: 40px; }
+      .person { display: flex; gap: 26px; align-items: flex-start; margin: 8px 0 14px; padding: 18px; background: #f3f4f8; border: 4px solid #151515; border-radius: 20px; box-shadow: 6px 6px 0 #151515; }
+      .person .pf { flex: 0 0 230px; }
+      .person img { display: block; width: 230px; height: 280px; object-fit: cover; object-position: 50% 18%; border: 4px solid #151515; border-radius: 14px; background: #ddd; }
+      .person .pc { font-family: "Space Mono", monospace; font-size: 15px; line-height: 1.2; color: #666; margin-top: 6px; }
+      .person .pn { font-family: "Archivo Black", sans-serif; font-size: 46px; line-height: 1.02; }
+      .person .pr { font-family: "Space Mono", monospace; font-weight: 700; font-size: 23px; color: #555; margin-top: 8px; text-transform: uppercase; }
+      .person .pq { font-family: "Poppins", sans-serif; font-weight: 700; font-style: italic; font-size: 32px; line-height: 1.25; margin-top: 14px; }
+      .search { margin: 8px 0 14px; }
+      .search .sq { display: flex; gap: 14px; align-items: center; background: #fff; border: 4px solid #151515; border-radius: 60px; padding: 14px 28px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 34px; }
+      .search .sr { margin-top: 14px; background: #fff; border: 4px solid #151515; border-radius: 20px; padding: 20px 28px; box-shadow: 6px 6px 0 #151515; }
+      .search .s1 { font-family: "Poppins", sans-serif; font-size: 30px; color: #555; }
+      .search .s2 { font-family: "Archivo Black", sans-serif; font-size: 88px; line-height: 1.05; }
+      .search .s3 { font-family: "Space Mono", monospace; font-size: 22px; color: #777; margin-top: 6px; }
+      .illus { margin: 8px 0 14px; }
+      .illus .iw { position: relative; border: 5px solid #151515; border-radius: 18px; overflow: hidden; box-shadow: 6px 6px 0 #151515; background: #eee; }
+      .illus img { display: block; width: 100%; max-height: 560px; object-fit: cover; }
+      .illus .il { position: absolute; right: 12px; bottom: 12px; background: rgba(21,21,21,0.82); color: #fff; font-family: "Space Mono", monospace; font-weight: 700; font-size: 20px; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 8px; }
+      .illus .ic { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 32px; line-height: 1.25; margin-top: 12px; }
+      .meme { position: absolute; left: 140px; top: 330px; width: 800px; height: 1000px; z-index: 8; opacity: 0; background: #000; border: 10px solid #fff; outline: 6px solid #151515; box-shadow: 18px 18px 0 rgba(0,0,0,0.45); overflow: hidden; }
+      .meme .mi { position: absolute; inset: 0; background-size: 115% auto; background-position: 50% 6%; background-repeat: no-repeat; background-color: #2a2d36; }
+      .meme .mt, .meme .mb { position: absolute; left: 20px; right: 20px; z-index: 2; text-align: center; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 92px; line-height: 1.0; color: #fff; text-transform: uppercase; -webkit-text-stroke: 6px #000; paint-order: stroke fill; letter-spacing: 0.01em; }
+      .meme .mt { top: 22px; } .meme .mb { bottom: 26px; }
+      .dm { background: #eef1f6; border: 4px solid #151515; border-radius: 26px 26px 26px 6px; padding: 22px 28px; font-size: 36px; line-height: 1.3; margin: 6px 0 10px; }
+      .dm .who { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+      .dm .who i { width: 54px; height: 54px; border-radius: 50%; background: #9aa3b2; }
+      .dm .who .bar { width: 220px; height: 30px; background: #151515; border-radius: 6px; }
+      .dm .who em { font-style: normal; font-size: 24px; color: #777; }
+      .dm p { margin: 4px 0; }
+      .stamp { position: absolute; right: 26px; bottom: -40px; opacity: 0; border: 8px solid #e5484d; color: #e5484d; font-family: "Archivo Black", sans-serif; font-size: 52px; padding: 4px 22px; border-radius: 12px; background: rgba(255,255,255,0.9); text-transform: uppercase; }
+      .cg { color: #1f9d5c; } .cr { color: #e5484d; } .cy { background: #ffd43b; padding: 0 8px; border-radius: 6px; }
+      #charwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; transform-origin: 540px 930px; }
+      #breath { position: absolute; inset: 0; transform-origin: 540px 1920px; }
+      .pose { position: absolute; left: 90px; top: 760px; width: 900px; opacity: 0; transform-origin: 50% 40%; }
+      .desk { position: absolute; left: 0; right: 0; bottom: 0; height: 400px; z-index: 3; opacity: 0; border-top: 10px solid rgba(0,0,0,0.25); }
+      .desk i { position: absolute; left: 0; right: 0; top: 0; height: 26px; background: rgba(255,255,255,0.18); }
+      #caps { position: absolute; left: 0; right: 0; top: 1600px; height: 120px; z-index: 7; }
+      .chunk { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; gap: 16px; opacity: 0; }
+      .chip { display: inline-block; background: rgba(255,255,255,0.7); color: #8a8a8a; font-weight: 800; font-size: 58px; line-height: 1; padding: 14px 24px 16px; border: 4px solid #151515; border-radius: 16px; box-shadow: 5px 5px 0 #151515; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="63.4" data-width="1080" data-height="1920">
+      <div id="c0bg" class="bg" style="background:linear-gradient(rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(900px 760px at 50% 28%, #3a2228 0%, #14161c 72%);"></div>
+      <div id="c0desk" class="desk" style="background:#e5484d;"><i></i></div>
+      <div id="c0tag" class="tag">00 · Hoaks 18 mahasiswa</div>
+      <div id="c0handle" class="handle">• @arsyacassano</div>
+      <div id="c0pill" class="pill">1/8</div>
+      <div id="c0card" class="card hero"><div class="lab">Hook</div><div id="c0i0" class="it slam" style="font-size:88px">“18 mahasiswa Papua tewas”</div><div id="c0i1" class="it bw"><span class="badge" style="background:#3a78c2">Lokasi: Kendari</span></div><div id="c0i2" class="it slam" style="font-size:200px"><span class="cr">HOAKS.</span></div><div id="c0i3" class="it sm">Menurut Polri</div></div>
+      <div id="c0m0" class="meme" data-layout-allow-overlap><div class="mt">BELUM CEK FAKTA</div><div class="mi" style="background-image:url('assets/pose/shock.png')"></div><div class="mb">UDAH DISHARE DULUAN</div></div>
+      <div id="c1bg" class="bg" style="background:repeating-linear-gradient(90deg,#d7dde8 0 34px,rgba(0,0,0,0.05) 34px 37px);"></div>
+      <div id="c1desk" class="desk" style="background:#4b5563;"><i></i></div>
+      <div id="c1tag" class="tag">01 · Disebar 5 hari</div>
+      <div id="c1handle" class="handle">• @arsyacassano</div>
+      <div id="c1pill" class="pill">2/8</div>
+      <div id="c1card" class="card classic"><div class="lab">2–6 Des 2026</div><div id="c1i0" class="it row"><span class="k">DISEBAR</span><span class="v">2–6 Des 2026</span></div><div id="c1i1" class="it big"><span class="cr">41 akun</span> 📢</div><div id="c1i2" class="it row"><span class="k">AKUN ASLI</span><span class="v">27</span></div><div id="c1i3" class="it row"><span class="k">AKUN ANONIM</span><span class="v">14</span></div></div>
+      <div id="c1m0" class="meme" data-layout-allow-overlap><div class="mt">41 AKUN NYEBAR HOAKS</div><div class="mi" style="background-image:url('assets/pose/facepalm.png')"></div><div class="mb">CEK FAKTA: NANTI DULU</div></div>
+      <div id="c2bg" class="bg" style="background:linear-gradient(rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, #1b2433;"></div>
+      <div id="c2desk" class="desk" style="background:#2c3649;"><i></i></div>
+      <div id="c2tag" class="tag">02 · Harga hoaksnya</div>
+      <div id="c2handle" class="handle">• @arsyacassano</div>
+      <div id="c2pill" class="pill">3/8</div>
+      <div id="c2card" class="card classic"><div class="lab">Data Polri per 4 Des 2026</div><div id="c2i0" class="it illus"><div class="iw"><img src="assets/illus/peta.svg" alt="" /><span class="il">ILUSTRASI</span></div></div><div id="c2i1" class="it sm">Diduga ikut memicu, menurut Polri</div><div id="c2i2" class="it stat"><div class="sv">62</div><div class="sl">Meninggal</div></div><div id="c2i3" class="it stat"><div class="sv">69</div><div class="sl">Luka</div></div><div id="c2i4" class="it row"><span class="k">MENGUNGSI</span><span class="v">11.111 warga</span></div></div>
+      <div id="c3bg" class="bg" style="background:repeating-linear-gradient(90deg,#c4ddf4 0 34px,rgba(0,0,0,0.05) 34px 37px);"></div>
+      <div id="c3desk" class="desk" style="background:#3a78c2;"><i></i></div>
+      <div id="c3tag" class="tag">03 · 8 ditangkap</div>
+      <div id="c3handle" class="handle">• @arsyacassano</div>
+      <div id="c3pill" class="pill">4/8</div>
+      <div id="c3card" class="card split"><div class="lab">Penangkapan</div><div id="c3i0" class="it h">8 tersangka</div><div id="c3i1" class="it ln">📍 Bekasi → Banda Aceh</div><div id="c3i2" class="it row"><span class="k">3–5 DES</span><span class="v">6 orang</span></div><div id="c3i3" class="it row"><span class="k">6 DES</span><span class="v">2 orang</span></div><div id="c3i4" class="it sm">Status tersangka, belum terbukti bersalah.</div></div>
+      <div id="c4bg" class="bg" style="background:repeating-linear-gradient(90deg,#ecdcc0 0 34px,rgba(0,0,0,0.05) 34px 37px);"></div>
+      <div id="c4desk" class="desk" style="background:#b9823f;"><i></i></div>
+      <div id="c4tag" class="tag">04 · 2 masih buron</div>
+      <div id="c4handle" class="handle">• @arsyacassano</div>
+      <div id="c4pill" class="pill">5/8</div>
+      <div id="c4card" class="card classic"><div class="lab">DPO</div><div id="c4i0" class="it big">2 DPO 🔎</div><div id="c4i1" class="it ln">Diduga <span class="cy">pengunggah pertama</span></div><div id="c4i2" class="it sm">Menurut polisi. Masih buron.</div><div id="c4i3" class="it bw"><span class="badge" style="background:#151515">Sebby Sambom · jubir TPNPB-OPM</span></div></div>
+      <div id="c5bg" class="bg" style="background:repeating-linear-gradient(90deg,#d8c6f0 0 34px,rgba(0,0,0,0.05) 34px 37px);"></div>
+      <div id="c5desk" class="desk" style="background:#8a63c9;"><i></i></div>
+      <div id="c5tag" class="tag">05 · Dijerat UU ITE</div>
+      <div id="c5handle" class="handle">• @arsyacassano</div>
+      <div id="c5pill" class="pill">6/8</div>
+      <div id="c5card" class="card split"><div class="lab">Pasalnya</div><div id="c5i0" class="it paper"><div class="pt">UU ITE</div><div class="ps">Pasal 45A ayat (2) jo. Pasal 28 ayat (2)</div><div class="po">Jeratan untuk para tersangka</div></div><div id="c5i1" class="stamp">Berlapis</div></div>
+      <div id="c5m0" class="meme" data-layout-allow-overlap><div class="mt">SATU POSTINGAN DOANG</div><div class="mi" style="background-image:url('assets/pose/ngeledek.png')"></div><div class="mb">PASALNYA BERLAPIS-LAPIS</div></div>
+      <div id="c6bg" class="bg" style="background:linear-gradient(rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(900px 760px at 50% 28%, #1f3a2e 0%, #14161c 72%);"></div>
+      <div id="c6desk" class="desk" style="background:#2f9e6b;"><i></i></div>
+      <div id="c6tag" class="tag">06 · Cek dulu</div>
+      <div id="c6handle" class="handle">• @arsyacassano</div>
+      <div id="c6pill" class="pill">7/8</div>
+      <div id="c6card" class="card hero"><div class="lab">Pelajaran</div><div id="c6i0" class="it slam" style="font-size:110px"><span class="cg">Cek dulu,</span> baru share.</div><div id="c6i1" class="it slam" style="font-size:84px"><span class="cr">Nyawa orang taruhannya.</span></div></div>
+      <div id="c7bg" class="bg" style="background:repeating-linear-gradient(90deg,#bfe9d4 0 34px,rgba(0,0,0,0.05) 34px 37px);"></div>
+      <div id="c7desk" class="desk" style="background:#2f9e6b;"><i></i></div>
+      <div id="c7tag" class="tag">07 · Lu pilih mana</div>
+      <div id="c7handle" class="handle">• @arsyacassano</div>
+      <div id="c7pill" class="pill">8/8</div>
+      <div id="c7card" class="card classic"><div class="lab">Komen dong</div><div id="c7i0" class="it chk"><b>1</b><span>Share dulu, <span class="cr">baru nyesel</span>?</span></div><div id="c7i1" class="it chk"><b>2</b><span>Cek dulu, <span class="cg">baru share</span>?</span></div><div id="c7i2" class="it bw"><span class="badge" style="background:#ff8a1f">Tulis di komentar 👇</span></div></div>
+      <div id="charpos"><div id="charwrap"><div id="breath"><img id="p_shock" class="pose" src="assets/pose/shock.png" alt="" /><img id="p_ngeledek" class="pose" src="assets/pose/ngeledek.png" alt="" /><img id="p_facepalm" class="pose" src="assets/pose/facepalm.png" alt="" /><img id="p_serius" class="pose" src="assets/pose/serius.png" alt="" /><img id="p_nunjuk" class="pose" src="assets/pose/nunjuk.png" alt="" /><img id="p_mikir" class="pose" src="assets/pose/mikir.png" alt="" /><img id="p_what" class="pose" src="assets/pose/what.png" alt="" /><img id="p_lirik" class="pose" src="assets/pose/lirik.png" alt="" /><img id="p_hp" class="pose" src="assets/pose/hp.png" alt="" /><img id="p_dadah2" class="pose" src="assets/pose/dadah2.png" alt="" /></div></div></div>
+      <div id="wipe"></div>
+      <div id="caps"><div id="k0" class="chunk"><span id="w0" class="chip">Satu</span><span id="w1" class="chip">kabar</span><span id="w2" class="chip">bohong</span></div><div id="k1" class="chunk"><span id="w3" class="chip">bilang</span><span id="w4" class="chip">18</span><span id="w5" class="chip">mahasiswa</span></div><div id="k2" class="chunk"><span id="w6" class="chip">Papua</span><span id="w7" class="chip">tewas</span><span id="w8" class="chip">di</span></div><div id="k3" class="chunk"><span id="w9" class="chip">Kendari</span></div><div id="k4" class="chunk"><span id="w10" class="chip">Nggak</span><span id="w11" class="chip">ada</span><span id="w12" class="chip">yang</span></div><div id="k5" class="chunk"><span id="w13" class="chip">cek</span><span id="w14" class="chip">dulu</span></div><div id="k6" class="chunk"><span id="w15" class="chip">langsung</span><span id="w16" class="chip">disebar</span></div><div id="k7" class="chunk"><span id="w17" class="chip">2</span><span id="w18" class="chip">sampai</span><span id="w19" class="chip">6</span></div><div id="k8" class="chunk"><span id="w20" class="chip">Desember</span></div><div id="k9" class="chunk"><span id="w21" class="chip">kontennya</span><span id="w22" class="chip">disebar</span><span id="w23" class="chip">masif</span></div><div id="k10" class="chunk"><span id="w24" class="chip">41</span><span id="w25" class="chip">akun</span><span id="w26" class="chip">ikut</span></div><div id="k11" class="chunk"><span id="w27" class="chip">nyebar</span></div><div id="k12" class="chunk"><span id="w28" class="chip">27</span><span id="w29" class="chip">akun</span><span id="w30" class="chip">asli</span></div><div id="k13" class="chunk"><span id="w31" class="chip">14</span><span id="w32" class="chip">akun</span><span id="w33" class="chip">anonim</span></div><div id="k14" class="chunk"><span id="w34" class="chip">Polisi</span><span id="w35" class="chip">menduga</span><span id="w36" class="chip">hoaks</span></div><div id="k15" class="chunk"><span id="w37" class="chip">ini</span><span id="w38" class="chip">ikut</span><span id="w39" class="chip">memicu</span></div><div id="k16" class="chunk"><span id="w40" class="chip">kerusuhan</span><span id="w41" class="chip">di</span><span id="w42" class="chip">Papua</span></div><div id="k17" class="chunk"><span id="w43" class="chip">Data</span><span id="w44" class="chip">Polri</span><span id="w45" class="chip">per</span></div><div id="k18" class="chunk"><span id="w46" class="chip">4</span><span id="w47" class="chip">Desember</span></div><div id="k19" class="chunk"><span id="w48" class="chip">62</span><span id="w49" class="chip">orang</span><span id="w50" class="chip">meninggal</span></div><div id="k20" class="chunk"><span id="w51" class="chip">69</span><span id="w52" class="chip">luka</span></div><div id="k21" class="chunk"><span id="w53" class="chip">11.111</span><span id="w54" class="chip">warga</span><span id="w55" class="chip">ngungsi</span></div><div id="k22" class="chunk"><span id="w56" class="chip">Polisi</span><span id="w57" class="chip">nangkep</span><span id="w58" class="chip">8</span></div><div id="k23" class="chunk"><span id="w59" class="chip">tersangka</span></div><div id="k24" class="chunk"><span id="w60" class="chip">dari</span><span id="w61" class="chip">Bekasi</span><span id="w62" class="chip">sampai</span></div><div id="k25" class="chunk"><span id="w63" class="chip">Banda</span><span id="w64" class="chip">Aceh</span></div><div id="k26" class="chunk"><span id="w65" class="chip">6</span><span id="w66" class="chip">ditangkep</span><span id="w67" class="chip">3</span></div><div id="k27" class="chunk"><span id="w68" class="chip">sampai</span><span id="w69" class="chip">5</span><span id="w70" class="chip">Desember</span></div><div id="k28" class="chunk"><span id="w71" class="chip">2</span><span id="w72" class="chip">lagi</span><span id="w73" class="chip">6</span></div><div id="k29" class="chunk"><span id="w74" class="chip">Desember</span></div><div id="k30" class="chunk"><span id="w75" class="chip">2</span><span id="w76" class="chip">lagi</span><span id="w77" class="chip">masuk</span></div><div id="k31" class="chunk"><span id="w78" class="chip">DPO</span></div><div id="k32" class="chunk"><span id="w79" class="chip">menurut</span><span id="w80" class="chip">polisi</span><span id="w81" class="chip">diduga</span></div><div id="k33" class="chunk"><span id="w82" class="chip">yang</span><span id="w83" class="chip">pertama</span><span id="w84" class="chip">kali</span></div><div id="k34" class="chunk"><span id="w85" class="chip">ngunggah</span></div><div id="k35" class="chunk"><span id="w86" class="chip">Salah</span><span id="w87" class="chip">satunya</span><span id="w88" class="chip">Sebby</span></div><div id="k36" class="chunk"><span id="w89" class="chip">Sambom</span></div><div id="k37" class="chunk"><span id="w90" class="chip">jubir</span><span id="w91" class="chip">TPNPB-OPM</span></div><div id="k38" class="chunk"><span id="w92" class="chip">Mereka</span><span id="w93" class="chip">dijerat</span><span id="w94" class="chip">Pasal</span></div><div id="k39" class="chunk"><span id="w95" class="chip">45A</span><span id="w96" class="chip">ayat</span><span id="w97" class="chip">2</span></div><div id="k40" class="chunk"><span id="w98" class="chip">juncto</span><span id="w99" class="chip">Pasal</span><span id="w100" class="chip">28</span></div><div id="k41" class="chunk"><span id="w101" class="chip">ayat</span><span id="w102" class="chip">2</span><span id="w103" class="chip">UU</span></div><div id="k42" class="chunk"><span id="w104" class="chip">ITE</span></div><div id="k43" class="chunk"><span id="w105" class="chip">Satu</span><span id="w106" class="chip">postingan</span></div><div id="k44" class="chunk"><span id="w107" class="chip">satu</span><span id="w108" class="chip">pasal</span><span id="w109" class="chip">berlapis</span></div><div id="k45" class="chunk"><span id="w110" class="chip">Jadi</span><span id="w111" class="chip">sebelum</span><span id="w112" class="chip">share</span></div><div id="k46" class="chunk"><span id="w113" class="chip">kabar</span><span id="w114" class="chip">yang</span><span id="w115" class="chip">bikin</span></div><div id="k47" class="chunk"><span id="w116" class="chip">emosi</span></div><div id="k48" class="chunk"><span id="w117" class="chip">cek</span><span id="w118" class="chip">dulu</span></div><div id="k49" class="chunk"><span id="w119" class="chip">Karena</span><span id="w120" class="chip">yang</span><span id="w121" class="chip">lu</span></div><div id="k50" class="chunk"><span id="w122" class="chip">share</span><span id="w123" class="chip">bisa</span><span id="w124" class="chip">jadi</span></div><div id="k51" class="chunk"><span id="w125" class="chip">nyawa</span><span id="w126" class="chip">orang</span></div><div id="k52" class="chunk"><span id="w127" class="chip">Lu</span><span id="w128" class="chip">pilih</span><span id="w129" class="chip">yang</span></div><div id="k53" class="chunk"><span id="w130" class="chip">mana</span></div><div id="k54" class="chunk"><span id="w131" class="chip">share</span><span id="w132" class="chip">dulu</span><span id="w133" class="chip">baru</span></div><div id="k55" class="chunk"><span id="w134" class="chip">nyesel</span></div><div id="k56" class="chunk"><span id="w135" class="chip">atau</span><span id="w136" class="chip">cek</span><span id="w137" class="chip">dulu</span></div><div id="k57" class="chunk"><span id="w138" class="chip">baru</span><span id="w139" class="chip">share</span></div><div id="k58" class="chunk"><span id="w140" class="chip">Tulis</span><span id="w141" class="chip">di</span><span id="w142" class="chip">komentar</span></div></div>
+      <audio id="vo" src="assets/narasi.mp3" data-start="0" data-duration="62.20" data-track-index="8"></audio>
+      <audio id="bgm0" src="assets/music.mp3" data-start="0.000" data-duration="63.40" data-volume="0.09" data-fade-in="0.8" data-fade-out="2.0" data-track-index="7"></audio>
+      <audio id="sfx1" src="assets/sfx/stamp.wav" data-start="1.520" data-duration="0.3" data-track-index="9"></audio>
+      <audio id="sfx2" src="assets/sfx/pop.wav" data-start="3.400" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx3" src="assets/sfx/stamp.wav" data-start="4.340" data-duration="0.3" data-track-index="9"></audio>
+      <audio id="sfx4" src="assets/sfx/pop.wav" data-start="4.760" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx5" src="assets/sfx/boom.wav" data-start="5.860" data-duration="1.0" data-track-index="9"></audio>
+      <audio id="sfx6" src="assets/sfx/pop.wav" data-start="7.020" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx7" src="assets/sfx/pop.wav" data-start="10.320" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx8" src="assets/sfx/pop.wav" data-start="12.260" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx9" src="assets/sfx/pop.wav" data-start="13.880" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx10" src="assets/sfx/whoosh.wav" data-start="6.800" data-duration="0.6" data-track-index="9"></audio>
+      <audio id="sfx11" src="assets/sfx/boom.wav" data-start="11.580" data-duration="1.0" data-track-index="9"></audio>
+      <audio id="sfx12" src="assets/sfx/pop.wav" data-start="15.520" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx13" src="assets/sfx/pop.wav" data-start="16.980" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx14" src="assets/sfx/pop.wav" data-start="21.080" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx15" src="assets/sfx/pop.wav" data-start="22.600" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx16" src="assets/sfx/pop.wav" data-start="24.960" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx17" src="assets/sfx/whoosh.wav" data-start="15.300" data-duration="0.6" data-track-index="9"></audio>
+      <audio id="sfx18" src="assets/sfx/pop.wav" data-start="27.220" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx19" src="assets/sfx/pop.wav" data-start="28.220" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx20" src="assets/sfx/pop.wav" data-start="30.440" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx21" src="assets/sfx/pop.wav" data-start="32.740" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx22" src="assets/sfx/pop.wav" data-start="32.740" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx23" src="assets/sfx/whoosh.wav" data-start="26.020" data-duration="0.6" data-track-index="9"></audio>
+      <audio id="sfx24" src="assets/sfx/pop.wav" data-start="34.380" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx25" src="assets/sfx/pop.wav" data-start="36.680" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx26" src="assets/sfx/pop.wav" data-start="35.940" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx27" src="assets/sfx/pop.wav" data-start="38.680" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx28" src="assets/sfx/whoosh.wav" data-start="34.160" data-duration="0.6" data-track-index="9"></audio>
+      <audio id="sfx29" src="assets/sfx/pop.wav" data-start="42.740" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx30" src="assets/sfx/stamp.wav" data-start="50.250" data-duration="0.3" data-track-index="9"></audio>
+      <audio id="sfx31" src="assets/sfx/whoosh.wav" data-start="42.180" data-duration="0.6" data-track-index="9"></audio>
+      <audio id="sfx32" src="assets/sfx/boom.wav" data-start="48.333" data-duration="1.0" data-track-index="9"></audio>
+      <audio id="sfx33" src="assets/sfx/stamp.wav" data-start="53.840" data-duration="0.3" data-track-index="9"></audio>
+      <audio id="sfx34" src="assets/sfx/stamp.wav" data-start="54.740" data-duration="0.3" data-track-index="9"></audio>
+      <audio id="sfx35" src="assets/sfx/whoosh.wav" data-start="50.920" data-duration="0.6" data-track-index="9"></audio>
+      <audio id="sfx36" src="assets/sfx/pop.wav" data-start="58.080" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx37" src="assets/sfx/pop.wav" data-start="59.340" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx38" src="assets/sfx/pop.wav" data-start="60.980" data-duration="0.15" data-track-index="9"></audio>
+      <audio id="sfx39" src="assets/sfx/whoosh.wav" data-start="56.760" data-duration="0.6" data-track-index="9"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const POSES = Array.from(document.querySelectorAll(".pose")).map((e) => "#" + e.id);
+      function pose(name, t) {
+        tl.set(POSES, { opacity: 0 }, t);
+        tl.set("#p_" + name, { opacity: 1 }, t);
+        tl.fromTo("#p_" + name, { y: 26, scale: 0.97 }, { y: 0, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, t);
+      }
+      // napas pelan sepanjang video
+      tl.fromTo("#breath", { scaleY: 1 }, { scaleY: 1.012, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: Math.floor(63.4 / 1.4) }, 0);
+      if (document.querySelector("#wipe")) tl.set("#wipe", { x: 1400, skewX: -12 }, 0);
+      tl.fromTo("#c0i0",{opacity:0,scale:2.4,rotation:-6},{opacity:1,scale:1,rotation:0,duration:0.26,ease:"power4.in"},1.300);
+      tl.fromTo("#root",{y:-10},{y:0,duration:0.3,ease:"elastic.out(1.2,0.3)"},1.560);
+      tl.fromTo("#c0i1",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},3.400);
+      tl.fromTo("#c0i2",{opacity:0,scale:2.4,rotation:-6},{opacity:1,scale:1,rotation:0,duration:0.26,ease:"power4.in"},4.120);
+      tl.fromTo("#root",{y:-10},{y:0,duration:0.3,ease:"elastic.out(1.2,0.3)"},4.380);
+      tl.fromTo("#c0i3",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},4.760);
+      tl.set(["#c0bg", "#c0tag", "#c0pill", "#c0card", "#c0handle"],{opacity:1},0.000);
+      tl.set(["#c0bg", "#c0tag", "#c0pill", "#c0card", "#c0handle", "#c0desk"],{opacity:0},6.900);
+      tl.fromTo("#c0tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},0.000);
+      tl.fromTo("#c0card",{y:-60,rotation:-4,scale:0.92},{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"},0.050);
+      tl.set("#charpos",{x:0,y:-30,scale:0.82},0);
+      pose("hp",0.000);
+      pose("shock",4.120);
+      tl.fromTo("#breath",{x:-14},{x:0,duration:0.35,ease:"elastic.out(1.2,0.25)"},4.120);
+      tl.set("#c0m0",{opacity:1},5.680);
+      tl.fromTo("#c0m0",{scale:1.6,rotation:-8},{scale:1,rotation:-2.5,duration:0.22,ease:"power4.in"},5.680);
+      tl.fromTo("#c0m0",{x:-16},{x:0,duration:0.4,ease:"elastic.out(1.3,0.25)"},5.900);
+      tl.to("#c0m0",{opacity:0,scale:0.85,duration:0.18,ease:"power2.in"},6.980);
+      tl.fromTo("#c1i0",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},7.020);
+      tl.fromTo("#c1i1",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},10.320);
+      tl.fromTo("#c1i2",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},12.260);
+      tl.fromTo("#c1i3",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},13.880);
+      tl.set(["#c1bg", "#c1tag", "#c1pill", "#c1card", "#c1handle"],{opacity:1},6.900);
+      tl.set(["#c1bg", "#c1tag", "#c1pill", "#c1card", "#c1handle", "#c1desk"],{opacity:0},15.400);
+      tl.fromTo("#c1tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},6.900);
+      tl.fromTo("#c1card",{y:-60,rotation:-4,scale:0.92},{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"},6.950);
+      tl.set("#wipe",{backgroundColor:"#4b5563"},6.600);
+      tl.fromTo("#wipe",{x:1400},{x:0,duration:0.28,ease:"power3.in",immediateRender:false},6.600);
+      tl.to("#wipe",{x:-1400,duration:0.34,ease:"power3.out"},6.920);
+      tl.set("#charpos",{x:0,y:0,scale:1},6.900);
+      pose("ngeledek",6.900);
+      pose("facepalm",10.320);
+      tl.fromTo("#breath",{x:-14},{x:0,duration:0.35,ease:"elastic.out(1.2,0.25)"},10.320);
+      pose("lirik",12.260);
+      tl.set("#c1m0",{opacity:1},11.400);
+      tl.fromTo("#c1m0",{scale:1.6,rotation:-8},{scale:1,rotation:-2.5,duration:0.22,ease:"power4.in"},11.400);
+      tl.fromTo("#c1m0",{x:-16},{x:0,duration:0.4,ease:"elastic.out(1.3,0.25)"},11.620);
+      tl.to("#c1m0",{opacity:0,scale:0.85,duration:0.18,ease:"power2.in"},12.700);
+      tl.fromTo("#c2i0",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},15.520);
+      tl.fromTo("#c2i1",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},16.980);
+      tl.fromTo("#c2i2",{opacity:0,scale:0.6,y:30},{opacity:1,scale:1,y:0,duration:0.35,ease:"back.out(2.2)"},21.080);
+      tl.fromTo("#c2i3",{opacity:0,scale:0.6,y:30},{opacity:1,scale:1,y:0,duration:0.35,ease:"back.out(2.2)"},22.600);
+      tl.fromTo("#c2i4",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},24.960);
+      tl.set(["#c2bg", "#c2tag", "#c2pill", "#c2card", "#c2handle"],{opacity:1},15.400);
+      tl.set(["#c2bg", "#c2tag", "#c2pill", "#c2card", "#c2handle", "#c2desk"],{opacity:0},26.120);
+      tl.fromTo("#c2tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},15.400);
+      tl.fromTo("#c2card",{y:-60,rotation:-4,scale:0.92},{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"},15.450);
+      tl.set("#wipe",{backgroundColor:"#2c3649"},15.100);
+      tl.fromTo("#wipe",{x:1400},{x:0,duration:0.28,ease:"power3.in",immediateRender:false},15.100);
+      tl.to("#wipe",{x:-1400,duration:0.34,ease:"power3.out"},15.420);
+      tl.set("#charpos",{x:0,y:0,scale:1},15.400);
+      pose("serius",15.400);
+      tl.fromTo("#c3i0",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},27.220);
+      tl.fromTo("#c3i1",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},28.220);
+      tl.fromTo("#c3i2",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},30.440);
+      tl.fromTo("#c3i3",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},32.740);
+      tl.fromTo("#c3i4",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},32.740);
+      tl.set(["#c3bg", "#c3tag", "#c3pill", "#c3card", "#c3handle"],{opacity:1},26.120);
+      tl.set(["#c3bg", "#c3tag", "#c3pill", "#c3card", "#c3handle", "#c3desk"],{opacity:0},34.260);
+      tl.fromTo("#c3tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},26.120);
+      tl.fromTo("#c3card",{y:-60,rotation:-4,scale:0.92},{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"},26.170);
+      tl.set("#wipe",{backgroundColor:"#3a78c2"},25.820);
+      tl.fromTo("#wipe",{x:1400},{x:0,duration:0.28,ease:"power3.in",immediateRender:false},25.820);
+      tl.to("#wipe",{x:-1400,duration:0.34,ease:"power3.out"},26.140);
+      tl.set("#charpos",{x:-255,y:70,scale:0.84},26.120);
+      pose("nunjuk",26.120);
+      pose("serius",30.440);
+      tl.fromTo("#c4i0",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},34.380);
+      tl.fromTo("#c4i1",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},36.680);
+      tl.fromTo("#c4i2",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},35.940);
+      tl.fromTo("#c4i3",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},38.680);
+      tl.set(["#c4bg", "#c4tag", "#c4pill", "#c4card", "#c4handle"],{opacity:1},34.260);
+      tl.set(["#c4bg", "#c4tag", "#c4pill", "#c4card", "#c4handle", "#c4desk"],{opacity:0},42.280);
+      tl.fromTo("#c4tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},34.260);
+      tl.fromTo("#c4card",{y:-60,rotation:-4,scale:0.92},{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"},34.310);
+      tl.set("#wipe",{backgroundColor:"#b9823f"},33.960);
+      tl.fromTo("#wipe",{x:1400},{x:0,duration:0.28,ease:"power3.in",immediateRender:false},33.960);
+      tl.to("#wipe",{x:-1400,duration:0.34,ease:"power3.out"},34.280);
+      tl.set("#charpos",{x:0,y:0,scale:1},34.260);
+      pose("mikir",34.260);
+      pose("what",38.680);
+      tl.fromTo("#c5i0",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},42.740);
+      tl.fromTo("#c5i1",{opacity:0,scale:1.8,rotation:-14},{opacity:1,scale:1,rotation:-9,duration:0.28,ease:"power4.in"},50.000);
+      tl.set(["#c5bg", "#c5tag", "#c5pill", "#c5card", "#c5handle"],{opacity:1},42.280);
+      tl.set(["#c5bg", "#c5tag", "#c5pill", "#c5card", "#c5handle", "#c5desk"],{opacity:0},51.020);
+      tl.fromTo("#c5tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},42.280);
+      tl.fromTo("#c5card",{y:-60,rotation:-4,scale:0.92},{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"},42.330);
+      tl.set("#wipe",{backgroundColor:"#8a63c9"},41.980);
+      tl.fromTo("#wipe",{x:1400},{x:0,duration:0.28,ease:"power3.in",immediateRender:false},41.980);
+      tl.to("#wipe",{x:-1400,duration:0.34,ease:"power3.out"},42.300);
+      tl.set("#charpos",{x:-255,y:70,scale:0.84},42.280);
+      pose("serius",42.280);
+      pose("ngeledek",48.153);
+      tl.set("#c5m0",{opacity:1},48.153);
+      tl.fromTo("#c5m0",{scale:1.6,rotation:-8},{scale:1,rotation:-2.5,duration:0.22,ease:"power4.in"},48.153);
+      tl.fromTo("#c5m0",{x:-16},{x:0,duration:0.4,ease:"elastic.out(1.3,0.25)"},48.373);
+      tl.to("#c5m0",{opacity:0,scale:0.85,duration:0.18,ease:"power2.in"},49.753);
+      tl.fromTo("#c6i0",{opacity:0,scale:2.4,rotation:-6},{opacity:1,scale:1,rotation:0,duration:0.26,ease:"power4.in"},53.620);
+      tl.fromTo("#root",{y:-10},{y:0,duration:0.3,ease:"elastic.out(1.2,0.3)"},53.880);
+      tl.fromTo("#c6i1",{opacity:0,scale:2.4,rotation:-6},{opacity:1,scale:1,rotation:0,duration:0.26,ease:"power4.in"},54.520);
+      tl.fromTo("#root",{y:-10},{y:0,duration:0.3,ease:"elastic.out(1.2,0.3)"},54.780);
+      tl.set(["#c6bg", "#c6tag", "#c6pill", "#c6card", "#c6handle"],{opacity:1},51.020);
+      tl.set(["#c6bg", "#c6tag", "#c6pill", "#c6card", "#c6handle", "#c6desk"],{opacity:0},56.860);
+      tl.fromTo("#c6tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},51.020);
+      tl.fromTo("#c6card",{y:-60,rotation:-4,scale:0.92},{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"},51.070);
+      tl.set("#wipe",{backgroundColor:"#2f9e6b"},50.720);
+      tl.fromTo("#wipe",{x:1400},{x:0,duration:0.28,ease:"power3.in",immediateRender:false},50.720);
+      tl.to("#wipe",{x:-1400,duration:0.34,ease:"power3.out"},51.040);
+      tl.set("#charpos",{x:0,y:-30,scale:0.82},51.020);
+      pose("serius",51.020);
+      pose("nunjuk",56.080);
+      tl.fromTo("#c7i0",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},58.080);
+      tl.fromTo("#c7i1",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},59.340);
+      tl.fromTo("#c7i2",{opacity:0,y:24},{opacity:1,y:0,duration:0.3,ease:"back.out(2)"},60.980);
+      tl.set(["#c7bg", "#c7tag", "#c7pill", "#c7card", "#c7handle"],{opacity:1},56.860);
+      tl.fromTo("#c7tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},56.860);
+      tl.fromTo("#c7card",{y:-60,rotation:-4,scale:0.92},{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"},56.910);
+      tl.set("#wipe",{backgroundColor:"#2f9e6b"},56.560);
+      tl.fromTo("#wipe",{x:1400},{x:0,duration:0.28,ease:"power3.in",immediateRender:false},56.560);
+      tl.to("#wipe",{x:-1400,duration:0.34,ease:"power3.out"},56.880);
+      tl.set("#charpos",{x:0,y:0,scale:1},56.860);
+      pose("nunjuk",56.860);
+      pose("dadah2",60.980);
+      tl.set("#k0",{opacity:1},0.000);tl.set("#k0",{opacity:0},1.000);
+      tl.fromTo("#k0",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},0.000);
+      tl.set("#w0",{backgroundColor:"#ffd43b",color:"#111"},0.000);
+      tl.set("#w0",{backgroundColor:"#ffffff",color:"#111"},0.320);
+      tl.set("#w1",{backgroundColor:"#ffd43b",color:"#111"},0.320);
+      tl.set("#w1",{backgroundColor:"#ffffff",color:"#111"},0.580);
+      tl.set("#w2",{backgroundColor:"#ffd43b",color:"#111"},0.580);
+      tl.set("#w2",{backgroundColor:"#ffffff",color:"#111"},1.000);
+      tl.set("#k1",{opacity:1},1.000);tl.set("#k1",{opacity:0},2.500);
+      tl.fromTo("#k1",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},1.000);
+      tl.set("#w3",{backgroundColor:"#ffd43b",color:"#111"},1.000);
+      tl.set("#w3",{backgroundColor:"#ffffff",color:"#111"},1.300);
+      tl.set("#w4",{backgroundColor:"#ffd43b",color:"#111"},1.300);
+      tl.set("#w4",{backgroundColor:"#ffffff",color:"#111"},1.660);
+      tl.set("#w5",{backgroundColor:"#ffd43b",color:"#111"},1.660);
+      tl.set("#w5",{backgroundColor:"#ffffff",color:"#111"},2.500);
+      tl.set("#k2",{opacity:1},2.500);tl.set("#k2",{opacity:0},3.560);
+      tl.fromTo("#k2",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},2.500);
+      tl.set("#w6",{backgroundColor:"#ffd43b",color:"#111"},2.500);
+      tl.set("#w6",{backgroundColor:"#ffffff",color:"#111"},2.880);
+      tl.set("#w7",{backgroundColor:"#ffd43b",color:"#111"},2.880);
+      tl.set("#w7",{backgroundColor:"#ffffff",color:"#111"},3.400);
+      tl.set("#w8",{backgroundColor:"#ffd43b",color:"#111"},3.400);
+      tl.set("#w8",{backgroundColor:"#ffffff",color:"#111"},3.560);
+      tl.set("#k3",{opacity:1},3.560);tl.set("#k3",{opacity:0},4.120);
+      tl.fromTo("#k3",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},3.560);
+      tl.set("#w9",{backgroundColor:"#ffd43b",color:"#111"},3.560);
+      tl.set("#w9",{backgroundColor:"#ffffff",color:"#111"},4.120);
+      tl.set("#k4",{opacity:1},4.120);tl.set("#k4",{opacity:0},4.760);
+      tl.fromTo("#k4",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},4.120);
+      tl.set("#w10",{backgroundColor:"#ffd43b",color:"#111"},4.120);
+      tl.set("#w10",{backgroundColor:"#ffffff",color:"#111"},4.520);
+      tl.set("#w11",{backgroundColor:"#ffd43b",color:"#111"},4.520);
+      tl.set("#w11",{backgroundColor:"#ffffff",color:"#111"},4.660);
+      tl.set("#w12",{backgroundColor:"#ffd43b",color:"#111"},4.660);
+      tl.set("#w12",{backgroundColor:"#ffffff",color:"#111"},4.760);
+      tl.set("#k5",{opacity:1},4.760);tl.set("#k5",{opacity:0},5.680);
+      tl.fromTo("#k5",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},4.760);
+      tl.set("#w13",{backgroundColor:"#ffd43b",color:"#111"},4.760);
+      tl.set("#w13",{backgroundColor:"#ffffff",color:"#111"},4.940);
+      tl.set("#w14",{backgroundColor:"#ffd43b",color:"#111"},4.940);
+      tl.set("#w14",{backgroundColor:"#ffffff",color:"#111"},5.340);
+      tl.set("#k6",{opacity:1},5.680);tl.set("#k6",{opacity:0},7.020);
+      tl.fromTo("#k6",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},5.680);
+      tl.set("#w15",{backgroundColor:"#ffd43b",color:"#111"},5.680);
+      tl.set("#w15",{backgroundColor:"#ffffff",color:"#111"},6.220);
+      tl.set("#w16",{backgroundColor:"#ffd43b",color:"#111"},6.220);
+      tl.set("#w16",{backgroundColor:"#ffffff",color:"#111"},6.680);
+      tl.set("#k7",{opacity:1},7.020);tl.set("#k7",{opacity:0},7.820);
+      tl.fromTo("#k7",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},7.020);
+      tl.set("#w17",{backgroundColor:"#ffd43b",color:"#111"},7.020);
+      tl.set("#w17",{backgroundColor:"#ffffff",color:"#111"},7.300);
+      tl.set("#w18",{backgroundColor:"#ffd43b",color:"#111"},7.300);
+      tl.set("#w18",{backgroundColor:"#ffffff",color:"#111"},7.300);
+      tl.set("#w19",{backgroundColor:"#ffd43b",color:"#111"},7.300);
+      tl.set("#w19",{backgroundColor:"#ffffff",color:"#111"},7.820);
+      tl.set("#k8",{opacity:1},7.820);tl.set("#k8",{opacity:0},8.640);
+      tl.fromTo("#k8",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},7.820);
+      tl.set("#w20",{backgroundColor:"#ffd43b",color:"#111"},7.820);
+      tl.set("#w20",{backgroundColor:"#ffffff",color:"#111"},8.400);
+      tl.set("#k9",{opacity:1},8.640);tl.set("#k9",{opacity:0},10.320);
+      tl.fromTo("#k9",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},8.640);
+      tl.set("#w21",{backgroundColor:"#ffd43b",color:"#111"},8.640);
+      tl.set("#w21",{backgroundColor:"#ffffff",color:"#111"},9.080);
+      tl.set("#w22",{backgroundColor:"#ffd43b",color:"#111"},9.080);
+      tl.set("#w22",{backgroundColor:"#ffffff",color:"#111"},9.400);
+      tl.set("#w23",{backgroundColor:"#ffd43b",color:"#111"},9.400);
+      tl.set("#w23",{backgroundColor:"#ffffff",color:"#111"},9.960);
+      tl.set("#k10",{opacity:1},10.320);tl.set("#k10",{opacity:0},11.620);
+      tl.fromTo("#k10",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},10.320);
+      tl.set("#w24",{backgroundColor:"#ffd43b",color:"#111"},10.320);
+      tl.set("#w24",{backgroundColor:"#ffffff",color:"#111"},10.720);
+      tl.set("#w25",{backgroundColor:"#ffd43b",color:"#111"},10.720);
+      tl.set("#w25",{backgroundColor:"#ffffff",color:"#111"},11.400);
+      tl.set("#w26",{backgroundColor:"#ffd43b",color:"#111"},11.400);
+      tl.set("#w26",{backgroundColor:"#ffffff",color:"#111"},11.620);
+      tl.set("#k11",{opacity:1},11.620);tl.set("#k11",{opacity:0},12.260);
+      tl.fromTo("#k11",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},11.620);
+      tl.set("#w27",{backgroundColor:"#ffd43b",color:"#111"},11.620);
+      tl.set("#w27",{backgroundColor:"#ffffff",color:"#111"},12.260);
+      tl.set("#k12",{opacity:1},12.260);tl.set("#k12",{opacity:0},13.880);
+      tl.fromTo("#k12",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},12.260);
+      tl.set("#w28",{backgroundColor:"#ffd43b",color:"#111"},12.260);
+      tl.set("#w28",{backgroundColor:"#ffffff",color:"#111"},12.560);
+      tl.set("#w29",{backgroundColor:"#ffd43b",color:"#111"},12.560);
+      tl.set("#w29",{backgroundColor:"#ffffff",color:"#111"},13.160);
+      tl.set("#w30",{backgroundColor:"#ffd43b",color:"#111"},13.160);
+      tl.set("#w30",{backgroundColor:"#ffffff",color:"#111"},13.580);
+      tl.set("#k13",{opacity:1},13.880);tl.set("#k13",{opacity:0},15.520);
+      tl.fromTo("#k13",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},13.880);
+      tl.set("#w31",{backgroundColor:"#ffd43b",color:"#111"},13.880);
+      tl.set("#w31",{backgroundColor:"#ffffff",color:"#111"},14.360);
+      tl.set("#w32",{backgroundColor:"#ffd43b",color:"#111"},14.360);
+      tl.set("#w32",{backgroundColor:"#ffffff",color:"#111"},14.760);
+      tl.set("#w33",{backgroundColor:"#ffd43b",color:"#111"},14.760);
+      tl.set("#w33",{backgroundColor:"#ffffff",color:"#111"},15.160);
+      tl.set("#k14",{opacity:1},15.520);tl.set("#k14",{opacity:0},16.720);
+      tl.fromTo("#k14",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},15.520);
+      tl.set("#w34",{backgroundColor:"#ffd43b",color:"#111"},15.520);
+      tl.set("#w34",{backgroundColor:"#ffffff",color:"#111"},15.840);
+      tl.set("#w35",{backgroundColor:"#ffd43b",color:"#111"},15.840);
+      tl.set("#w35",{backgroundColor:"#ffffff",color:"#111"},16.280);
+      tl.set("#w36",{backgroundColor:"#ffd43b",color:"#111"},16.280);
+      tl.set("#w36",{backgroundColor:"#ffffff",color:"#111"},16.720);
+      tl.set("#k15",{opacity:1},16.720);tl.set("#k15",{opacity:0},17.680);
+      tl.fromTo("#k15",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},16.720);
+      tl.set("#w37",{backgroundColor:"#ffd43b",color:"#111"},16.720);
+      tl.set("#w37",{backgroundColor:"#ffffff",color:"#111"},16.980);
+      tl.set("#w38",{backgroundColor:"#ffd43b",color:"#111"},16.980);
+      tl.set("#w38",{backgroundColor:"#ffffff",color:"#111"},17.260);
+      tl.set("#w39",{backgroundColor:"#ffd43b",color:"#111"},17.260);
+      tl.set("#w39",{backgroundColor:"#ffffff",color:"#111"},17.680);
+      tl.set("#k16",{opacity:1},17.680);tl.set("#k16",{opacity:0},19.200);
+      tl.fromTo("#k16",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},17.680);
+      tl.set("#w40",{backgroundColor:"#ffd43b",color:"#111"},17.680);
+      tl.set("#w40",{backgroundColor:"#ffffff",color:"#111"},18.200);
+      tl.set("#w41",{backgroundColor:"#ffd43b",color:"#111"},18.200);
+      tl.set("#w41",{backgroundColor:"#ffffff",color:"#111"},18.360);
+      tl.set("#w42",{backgroundColor:"#ffd43b",color:"#111"},18.360);
+      tl.set("#w42",{backgroundColor:"#ffffff",color:"#111"},18.720);
+      tl.set("#k17",{opacity:1},19.200);tl.set("#k17",{opacity:0},20.000);
+      tl.fromTo("#k17",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},19.200);
+      tl.set("#w43",{backgroundColor:"#ffd43b",color:"#111"},19.200);
+      tl.set("#w43",{backgroundColor:"#ffffff",color:"#111"},19.400);
+      tl.set("#w44",{backgroundColor:"#ffd43b",color:"#111"},19.400);
+      tl.set("#w44",{backgroundColor:"#ffffff",color:"#111"},19.840);
+      tl.set("#w45",{backgroundColor:"#ffd43b",color:"#111"},19.840);
+      tl.set("#w45",{backgroundColor:"#ffffff",color:"#111"},20.000);
+      tl.set("#k18",{opacity:1},20.000);tl.set("#k18",{opacity:0},21.080);
+      tl.fromTo("#k18",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},20.000);
+      tl.set("#w46",{backgroundColor:"#ffd43b",color:"#111"},20.000);
+      tl.set("#w46",{backgroundColor:"#ffffff",color:"#111"},20.200);
+      tl.set("#w47",{backgroundColor:"#ffd43b",color:"#111"},20.200);
+      tl.set("#w47",{backgroundColor:"#ffffff",color:"#111"},20.720);
+      tl.set("#k19",{opacity:1},21.080);tl.set("#k19",{opacity:0},22.600);
+      tl.fromTo("#k19",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},21.080);
+      tl.set("#w48",{backgroundColor:"#ffd43b",color:"#111"},21.080);
+      tl.set("#w48",{backgroundColor:"#ffffff",color:"#111"},21.420);
+      tl.set("#w49",{backgroundColor:"#ffd43b",color:"#111"},21.420);
+      tl.set("#w49",{backgroundColor:"#ffffff",color:"#111"},21.780);
+      tl.set("#w50",{backgroundColor:"#ffd43b",color:"#111"},21.780);
+      tl.set("#w50",{backgroundColor:"#ffffff",color:"#111"},22.320);
+      tl.set("#k20",{opacity:1},22.600);tl.set("#k20",{opacity:0},23.580);
+      tl.fromTo("#k20",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},22.600);
+      tl.set("#w51",{backgroundColor:"#ffd43b",color:"#111"},22.600);
+      tl.set("#w51",{backgroundColor:"#ffffff",color:"#111"},23.020);
+      tl.set("#w52",{backgroundColor:"#ffd43b",color:"#111"},23.020);
+      tl.set("#w52",{backgroundColor:"#ffffff",color:"#111"},23.580);
+      tl.set("#k21",{opacity:1},23.580);tl.set("#k21",{opacity:0},26.240);
+      tl.fromTo("#k21",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},23.580);
+      tl.set("#w53",{backgroundColor:"#ffd43b",color:"#111"},23.580);
+      tl.set("#w53",{backgroundColor:"#ffffff",color:"#111"},24.960);
+      tl.set("#w54",{backgroundColor:"#ffd43b",color:"#111"},24.960);
+      tl.set("#w54",{backgroundColor:"#ffffff",color:"#111"},25.820);
+      tl.set("#w55",{backgroundColor:"#ffd43b",color:"#111"},25.820);
+      tl.set("#w55",{backgroundColor:"#ffffff",color:"#111"},26.240);
+      tl.set("#k22",{opacity:1},26.240);tl.set("#k22",{opacity:0},27.500);
+      tl.fromTo("#k22",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},26.240);
+      tl.set("#w56",{backgroundColor:"#ffd43b",color:"#111"},26.240);
+      tl.set("#w56",{backgroundColor:"#ffffff",color:"#111"},26.840);
+      tl.set("#w57",{backgroundColor:"#ffd43b",color:"#111"},26.840);
+      tl.set("#w57",{backgroundColor:"#ffffff",color:"#111"},27.220);
+      tl.set("#w58",{backgroundColor:"#ffd43b",color:"#111"},27.220);
+      tl.set("#w58",{backgroundColor:"#ffffff",color:"#111"},27.500);
+      tl.set("#k23",{opacity:1},27.500);tl.set("#k23",{opacity:0},28.220);
+      tl.fromTo("#k23",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},27.500);
+      tl.set("#w59",{backgroundColor:"#ffd43b",color:"#111"},27.500);
+      tl.set("#w59",{backgroundColor:"#ffffff",color:"#111"},28.080);
+      tl.set("#k24",{opacity:1},28.220);tl.set("#k24",{opacity:0},29.400);
+      tl.fromTo("#k24",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},28.220);
+      tl.set("#w60",{backgroundColor:"#ffd43b",color:"#111"},28.220);
+      tl.set("#w60",{backgroundColor:"#ffffff",color:"#111"},28.480);
+      tl.set("#w61",{backgroundColor:"#ffd43b",color:"#111"},28.480);
+      tl.set("#w61",{backgroundColor:"#ffffff",color:"#111"},28.960);
+      tl.set("#w62",{backgroundColor:"#ffd43b",color:"#111"},28.960);
+      tl.set("#w62",{backgroundColor:"#ffffff",color:"#111"},29.400);
+      tl.set("#k25",{opacity:1},29.400);tl.set("#k25",{opacity:0},30.440);
+      tl.fromTo("#k25",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},29.400);
+      tl.set("#w63",{backgroundColor:"#ffd43b",color:"#111"},29.400);
+      tl.set("#w63",{backgroundColor:"#ffffff",color:"#111"},29.680);
+      tl.set("#w64",{backgroundColor:"#ffd43b",color:"#111"},29.680);
+      tl.set("#w64",{backgroundColor:"#ffffff",color:"#111"},30.420);
+      tl.set("#k26",{opacity:1},30.440);tl.set("#k26",{opacity:0},31.420);
+      tl.fromTo("#k26",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},30.440);
+      tl.set("#w65",{backgroundColor:"#ffd43b",color:"#111"},30.440);
+      tl.set("#w65",{backgroundColor:"#ffffff",color:"#111"},30.700);
+      tl.set("#w66",{backgroundColor:"#ffd43b",color:"#111"},30.700);
+      tl.set("#w66",{backgroundColor:"#ffffff",color:"#111"},31.180);
+      tl.set("#w67",{backgroundColor:"#ffd43b",color:"#111"},31.180);
+      tl.set("#w67",{backgroundColor:"#ffffff",color:"#111"},31.420);
+      tl.set("#k27",{opacity:1},31.420);tl.set("#k27",{opacity:0},32.740);
+      tl.fromTo("#k27",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},31.420);
+      tl.set("#w68",{backgroundColor:"#ffd43b",color:"#111"},31.420);
+      tl.set("#w68",{backgroundColor:"#ffffff",color:"#111"},31.420);
+      tl.set("#w69",{backgroundColor:"#ffd43b",color:"#111"},31.420);
+      tl.set("#w69",{backgroundColor:"#ffffff",color:"#111"},31.960);
+      tl.set("#w70",{backgroundColor:"#ffd43b",color:"#111"},31.960);
+      tl.set("#w70",{backgroundColor:"#ffffff",color:"#111"},32.460);
+      tl.set("#k28",{opacity:1},32.740);tl.set("#k28",{opacity:0},33.480);
+      tl.fromTo("#k28",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},32.740);
+      tl.set("#w71",{backgroundColor:"#ffd43b",color:"#111"},32.740);
+      tl.set("#w71",{backgroundColor:"#ffffff",color:"#111"},32.880);
+      tl.set("#w72",{backgroundColor:"#ffd43b",color:"#111"},32.880);
+      tl.set("#w72",{backgroundColor:"#ffffff",color:"#111"},33.200);
+      tl.set("#w73",{backgroundColor:"#ffd43b",color:"#111"},33.200);
+      tl.set("#w73",{backgroundColor:"#ffffff",color:"#111"},33.480);
+      tl.set("#k29",{opacity:1},33.480);tl.set("#k29",{opacity:0},34.380);
+      tl.fromTo("#k29",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},33.480);
+      tl.set("#w74",{backgroundColor:"#ffd43b",color:"#111"},33.480);
+      tl.set("#w74",{backgroundColor:"#ffffff",color:"#111"},34.300);
+      tl.set("#k30",{opacity:1},34.380);tl.set("#k30",{opacity:0},35.100);
+      tl.fromTo("#k30",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},34.380);
+      tl.set("#w75",{backgroundColor:"#ffd43b",color:"#111"},34.380);
+      tl.set("#w75",{backgroundColor:"#ffffff",color:"#111"},34.560);
+      tl.set("#w76",{backgroundColor:"#ffd43b",color:"#111"},34.560);
+      tl.set("#w76",{backgroundColor:"#ffffff",color:"#111"},34.840);
+      tl.set("#w77",{backgroundColor:"#ffd43b",color:"#111"},34.840);
+      tl.set("#w77",{backgroundColor:"#ffffff",color:"#111"},35.100);
+      tl.set("#k31",{opacity:1},35.100);tl.set("#k31",{opacity:0},35.940);
+      tl.fromTo("#k31",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},35.100);
+      tl.set("#w78",{backgroundColor:"#ffd43b",color:"#111"},35.100);
+      tl.set("#w78",{backgroundColor:"#ffffff",color:"#111"},35.580);
+      tl.set("#k32",{opacity:1},35.940);tl.set("#k32",{opacity:0},37.120);
+      tl.fromTo("#k32",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},35.940);
+      tl.set("#w79",{backgroundColor:"#ffd43b",color:"#111"},35.940);
+      tl.set("#w79",{backgroundColor:"#ffffff",color:"#111"},36.260);
+      tl.set("#w80",{backgroundColor:"#ffd43b",color:"#111"},36.260);
+      tl.set("#w80",{backgroundColor:"#ffffff",color:"#111"},36.680);
+      tl.set("#w81",{backgroundColor:"#ffd43b",color:"#111"},36.680);
+      tl.set("#w81",{backgroundColor:"#ffffff",color:"#111"},37.120);
+      tl.set("#k33",{opacity:1},37.120);tl.set("#k33",{opacity:0},37.920);
+      tl.fromTo("#k33",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},37.120);
+      tl.set("#w82",{backgroundColor:"#ffd43b",color:"#111"},37.120);
+      tl.set("#w82",{backgroundColor:"#ffffff",color:"#111"},37.320);
+      tl.set("#w83",{backgroundColor:"#ffd43b",color:"#111"},37.320);
+      tl.set("#w83",{backgroundColor:"#ffffff",color:"#111"},37.700);
+      tl.set("#w84",{backgroundColor:"#ffd43b",color:"#111"},37.700);
+      tl.set("#w84",{backgroundColor:"#ffffff",color:"#111"},37.920);
+      tl.set("#k34",{opacity:1},37.920);tl.set("#k34",{opacity:0},38.680);
+      tl.fromTo("#k34",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},37.920);
+      tl.set("#w85",{backgroundColor:"#ffd43b",color:"#111"},37.920);
+      tl.set("#w85",{backgroundColor:"#ffffff",color:"#111"},38.680);
+      tl.set("#k35",{opacity:1},38.680);tl.set("#k35",{opacity:0},39.680);
+      tl.fromTo("#k35",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},38.680);
+      tl.set("#w86",{backgroundColor:"#ffd43b",color:"#111"},38.680);
+      tl.set("#w86",{backgroundColor:"#ffffff",color:"#111"},38.900);
+      tl.set("#w87",{backgroundColor:"#ffd43b",color:"#111"},38.900);
+      tl.set("#w87",{backgroundColor:"#ffffff",color:"#111"},39.260);
+      tl.set("#w88",{backgroundColor:"#ffd43b",color:"#111"},39.260);
+      tl.set("#w88",{backgroundColor:"#ffffff",color:"#111"},39.680);
+      tl.set("#k36",{opacity:1},39.680);tl.set("#k36",{opacity:0},40.380);
+      tl.fromTo("#k36",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},39.680);
+      tl.set("#w89",{backgroundColor:"#ffd43b",color:"#111"},39.680);
+      tl.set("#w89",{backgroundColor:"#ffffff",color:"#111"},40.120);
+      tl.set("#k37",{opacity:1},40.380);tl.set("#k37",{opacity:0},42.400);
+      tl.fromTo("#k37",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},40.380);
+      tl.set("#w90",{backgroundColor:"#ffd43b",color:"#111"},40.380);
+      tl.set("#w90",{backgroundColor:"#ffffff",color:"#111"},40.660);
+      tl.set("#w91",{backgroundColor:"#ffd43b",color:"#111"},40.660);
+      tl.set("#w91",{backgroundColor:"#ffffff",color:"#111"},42.400);
+      tl.set("#k38",{opacity:1},42.400);tl.set("#k38",{opacity:0},43.440);
+      tl.fromTo("#k38",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},42.400);
+      tl.set("#w92",{backgroundColor:"#ffd43b",color:"#111"},42.400);
+      tl.set("#w92",{backgroundColor:"#ffffff",color:"#111"},42.740);
+      tl.set("#w93",{backgroundColor:"#ffd43b",color:"#111"},42.740);
+      tl.set("#w93",{backgroundColor:"#ffffff",color:"#111"},43.100);
+      tl.set("#w94",{backgroundColor:"#ffd43b",color:"#111"},43.100);
+      tl.set("#w94",{backgroundColor:"#ffffff",color:"#111"},43.440);
+      tl.set("#k39",{opacity:1},43.440);tl.set("#k39",{opacity:0},44.900);
+      tl.fromTo("#k39",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},43.440);
+      tl.set("#w95",{backgroundColor:"#ffd43b",color:"#111"},43.440);
+      tl.set("#w95",{backgroundColor:"#ffffff",color:"#111"},44.380);
+      tl.set("#w96",{backgroundColor:"#ffd43b",color:"#111"},44.380);
+      tl.set("#w96",{backgroundColor:"#ffffff",color:"#111"},44.680);
+      tl.set("#w97",{backgroundColor:"#ffd43b",color:"#111"},44.680);
+      tl.set("#w97",{backgroundColor:"#ffffff",color:"#111"},44.900);
+      tl.set("#k40",{opacity:1},44.900);tl.set("#k40",{opacity:0},46.320);
+      tl.fromTo("#k40",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},44.900);
+      tl.set("#w98",{backgroundColor:"#ffd43b",color:"#111"},44.900);
+      tl.set("#w98",{backgroundColor:"#ffffff",color:"#111"},45.560);
+      tl.set("#w99",{backgroundColor:"#ffd43b",color:"#111"},45.560);
+      tl.set("#w99",{backgroundColor:"#ffffff",color:"#111"},45.940);
+      tl.set("#w100",{backgroundColor:"#ffd43b",color:"#111"},45.940);
+      tl.set("#w100",{backgroundColor:"#ffffff",color:"#111"},46.320);
+      tl.set("#k41",{opacity:1},46.320);tl.set("#k41",{opacity:0},47.593);
+      tl.fromTo("#k41",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},46.320);
+      tl.set("#w101",{backgroundColor:"#ffd43b",color:"#111"},46.320);
+      tl.set("#w101",{backgroundColor:"#ffffff",color:"#111"},46.960);
+      tl.set("#w102",{backgroundColor:"#ffd43b",color:"#111"},46.960);
+      tl.set("#w102",{backgroundColor:"#ffffff",color:"#111"},47.220);
+      tl.set("#w103",{backgroundColor:"#ffd43b",color:"#111"},47.220);
+      tl.set("#w103",{backgroundColor:"#ffffff",color:"#111"},47.593);
+      tl.set("#k42",{opacity:1},47.593);tl.set("#k42",{opacity:0},48.153);
+      tl.fromTo("#k42",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},47.593);
+      tl.set("#w104",{backgroundColor:"#ffd43b",color:"#111"},47.593);
+      tl.set("#w104",{backgroundColor:"#ffffff",color:"#111"},48.153);
+      tl.set("#k43",{opacity:1},48.153);tl.set("#k43",{opacity:0},49.500);
+      tl.fromTo("#k43",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},48.153);
+      tl.set("#w105",{backgroundColor:"#ffd43b",color:"#111"},48.153);
+      tl.set("#w105",{backgroundColor:"#ffffff",color:"#111"},48.900);
+      tl.set("#w106",{backgroundColor:"#ffd43b",color:"#111"},48.900);
+      tl.set("#w106",{backgroundColor:"#ffffff",color:"#111"},49.500);
+      tl.set("#k44",{opacity:1},49.500);tl.set("#k44",{opacity:0},51.140);
+      tl.fromTo("#k44",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},49.500);
+      tl.set("#w107",{backgroundColor:"#ffd43b",color:"#111"},49.500);
+      tl.set("#w107",{backgroundColor:"#ffffff",color:"#111"},50.000);
+      tl.set("#w108",{backgroundColor:"#ffd43b",color:"#111"},50.000);
+      tl.set("#w108",{backgroundColor:"#ffffff",color:"#111"},50.340);
+      tl.set("#w109",{backgroundColor:"#ffd43b",color:"#111"},50.340);
+      tl.set("#w109",{backgroundColor:"#ffffff",color:"#111"},50.900);
+      tl.set("#k45",{opacity:1},51.140);tl.set("#k45",{opacity:0},52.120);
+      tl.fromTo("#k45",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},51.140);
+      tl.set("#w110",{backgroundColor:"#ffd43b",color:"#111"},51.140);
+      tl.set("#w110",{backgroundColor:"#ffffff",color:"#111"},51.440);
+      tl.set("#w111",{backgroundColor:"#ffd43b",color:"#111"},51.580);
+      tl.set("#w111",{backgroundColor:"#ffffff",color:"#111"},51.920);
+      tl.set("#w112",{backgroundColor:"#ffd43b",color:"#111"},51.920);
+      tl.set("#w112",{backgroundColor:"#ffffff",color:"#111"},52.120);
+      tl.set("#k46",{opacity:1},52.120);tl.set("#k46",{opacity:0},52.820);
+      tl.fromTo("#k46",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},52.120);
+      tl.set("#w113",{backgroundColor:"#ffd43b",color:"#111"},52.120);
+      tl.set("#w113",{backgroundColor:"#ffffff",color:"#111"},52.460);
+      tl.set("#w114",{backgroundColor:"#ffd43b",color:"#111"},52.460);
+      tl.set("#w114",{backgroundColor:"#ffffff",color:"#111"},52.580);
+      tl.set("#w115",{backgroundColor:"#ffd43b",color:"#111"},52.580);
+      tl.set("#w115",{backgroundColor:"#ffffff",color:"#111"},52.820);
+      tl.set("#k47",{opacity:1},52.820);tl.set("#k47",{opacity:0},53.620);
+      tl.fromTo("#k47",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},52.820);
+      tl.set("#w116",{backgroundColor:"#ffd43b",color:"#111"},52.820);
+      tl.set("#w116",{backgroundColor:"#ffffff",color:"#111"},53.220);
+      tl.set("#k48",{opacity:1},53.620);tl.set("#k48",{opacity:0},54.520);
+      tl.fromTo("#k48",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},53.620);
+      tl.set("#w117",{backgroundColor:"#ffd43b",color:"#111"},53.620);
+      tl.set("#w117",{backgroundColor:"#ffffff",color:"#111"},53.780);
+      tl.set("#w118",{backgroundColor:"#ffd43b",color:"#111"},53.780);
+      tl.set("#w118",{backgroundColor:"#ffffff",color:"#111"},54.080);
+      tl.set("#k49",{opacity:1},54.520);tl.set("#k49",{opacity:0},55.140);
+      tl.fromTo("#k49",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},54.520);
+      tl.set("#w119",{backgroundColor:"#ffd43b",color:"#111"},54.520);
+      tl.set("#w119",{backgroundColor:"#ffffff",color:"#111"},54.780);
+      tl.set("#w120",{backgroundColor:"#ffd43b",color:"#111"},54.780);
+      tl.set("#w120",{backgroundColor:"#ffffff",color:"#111"},55.000);
+      tl.set("#w121",{backgroundColor:"#ffd43b",color:"#111"},55.000);
+      tl.set("#w121",{backgroundColor:"#ffffff",color:"#111"},55.140);
+      tl.set("#k50",{opacity:1},55.140);tl.set("#k50",{opacity:0},56.080);
+      tl.fromTo("#k50",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},55.140);
+      tl.set("#w122",{backgroundColor:"#ffd43b",color:"#111"},55.140);
+      tl.set("#w122",{backgroundColor:"#ffffff",color:"#111"},55.440);
+      tl.set("#w123",{backgroundColor:"#ffd43b",color:"#111"},55.440);
+      tl.set("#w123",{backgroundColor:"#ffffff",color:"#111"},55.700);
+      tl.set("#w124",{backgroundColor:"#ffd43b",color:"#111"},55.700);
+      tl.set("#w124",{backgroundColor:"#ffffff",color:"#111"},56.080);
+      tl.set("#k51",{opacity:1},56.080);tl.set("#k51",{opacity:0},56.980);
+      tl.fromTo("#k51",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},56.080);
+      tl.set("#w125",{backgroundColor:"#ffd43b",color:"#111"},56.080);
+      tl.set("#w125",{backgroundColor:"#ffffff",color:"#111"},56.320);
+      tl.set("#w126",{backgroundColor:"#ffd43b",color:"#111"},56.320);
+      tl.set("#w126",{backgroundColor:"#ffffff",color:"#111"},56.660);
+      tl.set("#k52",{opacity:1},56.980);tl.set("#k52",{opacity:0},57.560);
+      tl.fromTo("#k52",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},56.980);
+      tl.set("#w127",{backgroundColor:"#ffd43b",color:"#111"},56.980);
+      tl.set("#w127",{backgroundColor:"#ffffff",color:"#111"},57.240);
+      tl.set("#w128",{backgroundColor:"#ffd43b",color:"#111"},57.240);
+      tl.set("#w128",{backgroundColor:"#ffffff",color:"#111"},57.460);
+      tl.set("#w129",{backgroundColor:"#ffd43b",color:"#111"},57.460);
+      tl.set("#w129",{backgroundColor:"#ffffff",color:"#111"},57.560);
+      tl.set("#k53",{opacity:1},57.560);tl.set("#k53",{opacity:0},58.080);
+      tl.fromTo("#k53",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},57.560);
+      tl.set("#w130",{backgroundColor:"#ffd43b",color:"#111"},57.560);
+      tl.set("#w130",{backgroundColor:"#ffffff",color:"#111"},57.780);
+      tl.set("#k54",{opacity:1},58.080);tl.set("#k54",{opacity:0},58.800);
+      tl.fromTo("#k54",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},58.080);
+      tl.set("#w131",{backgroundColor:"#ffd43b",color:"#111"},58.080);
+      tl.set("#w131",{backgroundColor:"#ffffff",color:"#111"},58.340);
+      tl.set("#w132",{backgroundColor:"#ffd43b",color:"#111"},58.340);
+      tl.set("#w132",{backgroundColor:"#ffffff",color:"#111"},58.600);
+      tl.set("#w133",{backgroundColor:"#ffd43b",color:"#111"},58.600);
+      tl.set("#w133",{backgroundColor:"#ffffff",color:"#111"},58.800);
+      tl.set("#k55",{opacity:1},58.800);tl.set("#k55",{opacity:0},59.340);
+      tl.fromTo("#k55",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},58.800);
+      tl.set("#w134",{backgroundColor:"#ffd43b",color:"#111"},58.800);
+      tl.set("#w134",{backgroundColor:"#ffffff",color:"#111"},59.340);
+      tl.set("#k56",{opacity:1},59.340);tl.set("#k56",{opacity:0},60.280);
+      tl.fromTo("#k56",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},59.340);
+      tl.set("#w135",{backgroundColor:"#ffd43b",color:"#111"},59.340);
+      tl.set("#w135",{backgroundColor:"#ffffff",color:"#111"},59.720);
+      tl.set("#w136",{backgroundColor:"#ffd43b",color:"#111"},59.720);
+      tl.set("#w136",{backgroundColor:"#ffffff",color:"#111"},60.080);
+      tl.set("#w137",{backgroundColor:"#ffd43b",color:"#111"},60.080);
+      tl.set("#w137",{backgroundColor:"#ffffff",color:"#111"},60.280);
+      tl.set("#k57",{opacity:1},60.280);tl.set("#k57",{opacity:0},60.980);
+      tl.fromTo("#k57",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},60.280);
+      tl.set("#w138",{backgroundColor:"#ffd43b",color:"#111"},60.280);
+      tl.set("#w138",{backgroundColor:"#ffffff",color:"#111"},60.520);
+      tl.set("#w139",{backgroundColor:"#ffd43b",color:"#111"},60.520);
+      tl.set("#w139",{backgroundColor:"#ffffff",color:"#111"},60.800);
+      tl.set("#k58",{opacity:1},60.980);tl.set("#k58",{opacity:0},62.740);
+      tl.fromTo("#k58",{scale:0.9},{scale:1,duration:0.15,ease:"back.out(3)"},60.980);
+      tl.set("#w140",{backgroundColor:"#ffd43b",color:"#111"},60.980);
+      tl.set("#w140",{backgroundColor:"#ffffff",color:"#111"},61.400);
+      tl.set("#w141",{backgroundColor:"#ffd43b",color:"#111"},61.400);
+      tl.set("#w141",{backgroundColor:"#ffffff",color:"#111"},61.480);
+      tl.set("#w142",{backgroundColor:"#ffd43b",color:"#111"},61.480);
+      tl.set("#w142",{backgroundColor:"#ffffff",color:"#111"},61.840);
+      window.__timelines["main"] = tl;
+      window.addEventListener("hf-seek", (e) => tl.time(e.detail.time, true));
+      tl.seek(0);
+    </script>
+  </body>
+</html>

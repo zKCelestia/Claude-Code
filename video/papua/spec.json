@@ -1,0 +1,381 @@
+{
+  "audio": "assets/narasi.mp3",
+  "audio_duration": 62.2,
+  "words": "data/whisper.json",
+  "handle": "@arsyacassano",
+  "poses": {
+    "shock": "assets/pose/shock.png",
+    "ngeledek": "assets/pose/ngeledek.png",
+    "facepalm": "assets/pose/facepalm.png",
+    "serius": "assets/pose/serius.png",
+    "nunjuk": "assets/pose/nunjuk.png",
+    "mikir": "assets/pose/mikir.png",
+    "what": "assets/pose/what.png",
+    "lirik": "assets/pose/lirik.png",
+    "hp": "assets/pose/hp.png",
+    "dadah2": "assets/pose/dadah2.png"
+  },
+  "music": {
+    "src": "assets/music.mp3",
+    "duration": 90,
+    "volume": 0.09,
+    "fade_out": 2.0
+  },
+  "chapters": [
+    {
+      "title": "Hoaks 18 mahasiswa",
+      "label": "Hook",
+      "layout": "hero",
+      "bg": "#14161c",
+      "desk": "#e5484d",
+      "wipe": "#e5484d",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(900px 760px at 50% 28%, #3a2228 0%, #14161c 72%)",
+      "narration": "Satu kabar bohong bilang 18 mahasiswa Papua tewas di Kendari. Nggak ada yang cek dulu, langsung disebar.",
+      "card": [
+        {
+          "type": "slam",
+          "text": "“18 mahasiswa Papua tewas”",
+          "size": 88,
+          "at": "18 mahasiswa"
+        },
+        {
+          "type": "badge",
+          "text": "Lokasi: Kendari",
+          "color": "#3a78c2",
+          "at": "di Kendari."
+        },
+        {
+          "type": "slam",
+          "text": "[r]HOAKS.[/r]",
+          "size": 200,
+          "at": "Nggak ada"
+        },
+        {
+          "type": "small",
+          "text": "Menurut Polri",
+          "at": "cek dulu,"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "hp"
+        },
+        {
+          "at": "Nggak ada",
+          "pose": "shock",
+          "shake": true
+        }
+      ],
+      "meme": [
+        {
+          "at": "langsung disebar.",
+          "pose": "shock",
+          "top": "BELUM CEK FAKTA",
+          "bottom": "UDAH DISHARE DULUAN",
+          "hold": 1.3
+        }
+      ]
+    },
+    {
+      "title": "Disebar 5 hari",
+      "label": "2–6 Des 2026",
+      "bg": "#d7dde8",
+      "desk": "#4b5563",
+      "narration": "2 sampai 6 Desember, kontennya disebar masif. 41 akun ikut nyebar. 27 akun asli, 14 akun anonim.",
+      "card": [
+        {
+          "type": "row",
+          "label": "DISEBAR",
+          "value": "2–6 Des 2026",
+          "at": "2 sampai"
+        },
+        {
+          "type": "big",
+          "text": "[r]41 akun[/r] 📢",
+          "at": "41 akun"
+        },
+        {
+          "type": "row",
+          "label": "AKUN ASLI",
+          "value": "27",
+          "at": "27 akun"
+        },
+        {
+          "type": "row",
+          "label": "AKUN ANONIM",
+          "value": "14",
+          "at": "14 akun"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "ngeledek"
+        },
+        {
+          "at": "41 akun",
+          "pose": "facepalm",
+          "shake": true
+        },
+        {
+          "at": "27 akun",
+          "pose": "lirik"
+        }
+      ],
+      "meme": [
+        {
+          "at": "ikut nyebar.",
+          "pose": "facepalm",
+          "top": "41 AKUN NYEBAR HOAKS",
+          "bottom": "CEK FAKTA: NANTI DULU",
+          "hold": 1.3
+        }
+      ]
+    },
+    {
+      "title": "Harga hoaksnya",
+      "label": "Data Polri per 4 Des 2026",
+      "bg": "#1b2433",
+      "desk": "#2c3649",
+      "wipe": "#2c3649",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, #1b2433",
+      "narration": "Polisi menduga hoaks ini ikut memicu kerusuhan di Papua. Data Polri per 4 Desember: 62 orang meninggal, 69 luka, 11.111 warga ngungsi.",
+      "card": [
+        {
+          "type": "illus",
+          "src": "assets/illus/peta.svg",
+          "at": "Polisi menduga"
+        },
+        {
+          "type": "small",
+          "text": "Diduga ikut memicu, menurut Polri",
+          "at": "ikut memicu"
+        },
+        {
+          "type": "stat",
+          "value": "62",
+          "label": "Meninggal",
+          "at": "62 orang"
+        },
+        {
+          "type": "stat",
+          "value": "69",
+          "label": "Luka",
+          "at": "69 luka,"
+        },
+        {
+          "type": "row",
+          "label": "MENGUNGSI",
+          "value": "11.111 warga",
+          "at": "warga ngungsi."
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "serius"
+        }
+      ]
+    },
+    {
+      "title": "8 ditangkap",
+      "label": "Penangkapan",
+      "layout": "split",
+      "bg": "#c4ddf4",
+      "desk": "#3a78c2",
+      "narration": "Polisi nangkep 8 tersangka, dari Bekasi sampai Banda Aceh. 6 ditangkep 3 sampai 5 Desember, 2 lagi 6 Desember.",
+      "card": [
+        {
+          "type": "heading",
+          "text": "8 tersangka",
+          "at": "8 tersangka,"
+        },
+        {
+          "type": "line",
+          "text": "📍 Bekasi → Banda Aceh",
+          "at": "dari Bekasi"
+        },
+        {
+          "type": "row",
+          "label": "3–5 DES",
+          "value": "6 orang",
+          "at": "6 ditangkep"
+        },
+        {
+          "type": "row",
+          "label": "6 DES",
+          "value": "2 orang",
+          "at": "2 lagi 6"
+        },
+        {
+          "type": "small",
+          "text": "Status tersangka, belum terbukti bersalah.",
+          "at": "2 lagi 6"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "nunjuk"
+        },
+        {
+          "at": "6 ditangkep",
+          "pose": "serius"
+        }
+      ]
+    },
+    {
+      "title": "2 masih buron",
+      "label": "DPO",
+      "bg": "#ecdcc0",
+      "desk": "#b9823f",
+      "narration": "2 lagi masuk DPO, menurut polisi diduga yang pertama kali ngunggah. Salah satunya Sebby Sambom, jubir TPNPB-OPM.",
+      "card": [
+        {
+          "type": "big",
+          "text": "2 DPO 🔎",
+          "at": "2 lagi masuk"
+        },
+        {
+          "type": "line",
+          "text": "Diduga [y]pengunggah pertama[/y]",
+          "at": "diduga yang"
+        },
+        {
+          "type": "small",
+          "text": "Menurut polisi. Masih buron.",
+          "at": "menurut polisi"
+        },
+        {
+          "type": "badge",
+          "text": "Sebby Sambom · jubir TPNPB-OPM",
+          "color": "#151515",
+          "at": "Salah satunya"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "mikir"
+        },
+        {
+          "at": "Salah satunya",
+          "pose": "what"
+        }
+      ]
+    },
+    {
+      "title": "Dijerat UU ITE",
+      "label": "Pasalnya",
+      "layout": "split",
+      "bg": "#d8c6f0",
+      "desk": "#8a63c9",
+      "narration": "Mereka dijerat Pasal 45A ayat 2 juncto Pasal 28 ayat 2 UU ITE. Satu postingan, satu pasal berlapis.",
+      "card": [
+        {
+          "type": "paper",
+          "title": "UU ITE",
+          "sub": "Pasal 45A ayat (2) jo. Pasal 28 ayat (2)",
+          "org": "Jeratan untuk para tersangka",
+          "at": "dijerat"
+        },
+        {
+          "type": "stamp",
+          "text": "Berlapis",
+          "at": "pasal berlapis."
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "serius"
+        },
+        {
+          "at": "Satu postingan,",
+          "pose": "ngeledek"
+        }
+      ],
+      "meme": [
+        {
+          "at": "Satu postingan,",
+          "pose": "ngeledek",
+          "top": "SATU POSTINGAN DOANG",
+          "bottom": "PASALNYA BERLAPIS-LAPIS",
+          "hold": 1.6
+        }
+      ]
+    },
+    {
+      "title": "Cek dulu",
+      "label": "Pelajaran",
+      "layout": "hero",
+      "bg": "#14161c",
+      "desk": "#2f9e6b",
+      "wipe": "#2f9e6b",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.04) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(900px 760px at 50% 28%, #1f3a2e 0%, #14161c 72%)",
+      "narration": "Jadi sebelum share kabar yang bikin emosi, cek dulu. Karena yang lu share bisa jadi nyawa orang.",
+      "card": [
+        {
+          "type": "slam",
+          "text": "[g]Cek dulu,[/g] baru share.",
+          "size": 110,
+          "at": "cek dulu."
+        },
+        {
+          "type": "slam",
+          "text": "[r]Nyawa orang taruhannya.[/r]",
+          "size": 84,
+          "at": "Karena yang"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "serius"
+        },
+        {
+          "at": "nyawa orang.",
+          "pose": "nunjuk"
+        }
+      ]
+    },
+    {
+      "title": "Lu pilih mana",
+      "label": "Komen dong",
+      "bg": "#bfe9d4",
+      "desk": "#2f9e6b",
+      "narration": "Lu pilih yang mana, share dulu baru nyesel, atau cek dulu baru share? Tulis di komentar.",
+      "card": [
+        {
+          "type": "check",
+          "n": "1",
+          "text": "Share dulu, [r]baru nyesel[/r]?",
+          "at": "share dulu"
+        },
+        {
+          "type": "check",
+          "n": "2",
+          "text": "Cek dulu, [g]baru share[/g]?",
+          "at": "atau cek"
+        },
+        {
+          "type": "badge",
+          "text": "Tulis di komentar 👇",
+          "color": "#ff8a1f",
+          "at": "Tulis di"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "nunjuk"
+        },
+        {
+          "at": "Tulis di",
+          "pose": "dadah2"
+        }
+      ]
+    }
+  ]
+}
