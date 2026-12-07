@@ -1,0 +1,41 @@
+# Suara ElevenLabs — "POV Jadi Barista"
+
+Model: `eleven_v4` (nada diatur lewat tag `[...]`). Flow: `MitM6upXoee5CW9yLByU`.
+File hasil: `aset/audio/<nama>.wav` (48 kHz mono). Take yang dipakai: take 1.
+
+| Tokoh | Suara | voice_id |
+|---|---|---|
+| Raka | **Arsya** (suara bos, PVC — menunggu fine-tune selesai) | `biRpogCLMm6bUwbifIB6` |
+| Raka (sementara, scene 01) | Rijki | `UFHqTMrq8xJwvZqvLPBv` |
+| Cewek gula nol | Citra | `8gyW5JRM2tmNZd69QqSq` |
+| Cowok latte | Afri | `6jwMWfN6lKRW2Q3BIOsz` |
+| Cowok kantoran | Jeffry | `enL2MRep2LslKeCh9PrW` |
+| Anak WFC | Reza | `2KPPJrKH5OCdxifqqdZe` |
+| Bapak-bapak | Mutasim | `XN16TD76fM7WTWg2wOlO` |
+| Cewek buru-buru | Dewi (Confident & Crisp) | `CSlPPC9GZWa8lANCoCbz` |
+
+## Status
+
+- [x] 01_gula_customer, 02–06 *_customer
+- [x] 01_gula_raka (Rijki — diganti Arsya nanti)
+- [ ] 00_hook, 01–06 *_raka, 07_penutup — pakai Arsya setelah fine-tune selesai
+
+## Teks Raka (dengan tag)
+
+- **00_hook**: `[calm, tired, talking to the camera] Sehari jadi barista itu gampang. Yang susah itu... [dry sarcastic smirk] ngadepin customer yang lidahnya rewel, tapi otaknya nggak pernah dipakai mikir.`
+- **01_gula_raka**: `[flat, tired] Mbak sendiri yang centang gula nol, terus marah kopinya pahit. [sarcastic, mocking] Itu kopi, Mbak, bukan sirup, goblok. Kalau mau manis, pesennya gula cair, jangan pesen kopi.`
+- **02_latte_raka**: `[sarcastic] Saya barista, Mas, bukan pelukis, tolol. Latte art itu busa susu, bukan kanvas. [deadpan] Kalau mau muka pacar Mas digambar, ke tukang lukis aja, jangan ke coffee shop.`
+- **03_biasa_raka**: `[flat, patient] Mas pesennya "kopi yang biasa". Biasa itu yang mana, Mas? Kopi saya ada dua belas menu. [sharp, annoyed] Saya bukan cenayang yang bisa baca isi kepala Mas, bego. Lain kali sebut namanya, jangan sebut "yang biasa".`
+- **04_nongkrong_raka**: `[short sarcastic laugh] Heh. Mas nongkrong lima jam, beli satu kopi, terus komplain WiFi. [mocking] Ini coffee shop, Mas, bukan kantor sewaan, tolol. Kalau mau WiFi kencang sama colokan dekat, sewa coworking, jangan numpang di meja saya.`
+- **05_warung_raka**: `[sighs, exhausted] Ya minum di warung itu aja, Pak. Di sini ada AC, ada WiFi, ada mesin espresso, bukan kompor sama panci. [pointed, deadpan] Kalau mau harga warung, jangan duduk di sofa, duduknya di tikar.`
+- **06_cepat_raka**: `[calm] Antrean di depan Mbak ada lima orang, Mbak pikir saya ini gurita, tangannya delapan? [mocking] Kopi itu diseduh, Mbak, bukan disulap, goblok. Kalau buru-buru, datangnya jangan pas jam makan siang.`
+- **07_penutup**: `[calm, relieved, thin sarcastic smile] Jadi barista itu gampang. Yang susah itu ngadepin orang yang pesennya nggak jelas, tapi komplainnya paling jelas.`
+
+## Teks customer (sudah jadi)
+
+- 01 `[annoyed, whiny] Kok pahit banget sih, Mas? [complaining loudly] Saya kan minta yang manis!`
+- 02 `[pushy, insistent] Mas, latte art-nya gambarin muka pacar saya dong!`
+- 03 `[irritated, blaming] Ini bukan yang biasa saya pesen, Mas. Salah nih.`
+- 04 `[lazy, relaxed] Mas, WiFi-nya lemot, colokannya juga jauh.`
+- 05 `[shocked, loud] Di warung kopi pinggir jalan cuma lima ribu! Di sini dua puluh lima ribu, mahal banget!`
+- 06 `[rushed, impatient, fast] Mas, cepetan dong, saya buru-buru! Satu menit ya!`
