@@ -7,9 +7,9 @@ Pemakaian:
     python3 video/tools/rakit.py video/barista/proyek.json --animatik # boleh ada aset kosong
 
 Aturan:
-- Scene "dialog": "audio" berisi 2 file [customer, raka] (disarankan; hening di
+- Scene "dialog": "audio" berisi 2 file [customer, arsya] (disarankan; hening di
   tepi tiap file dibuang, lalu disisipkan jeda pasti), atau 1 file berisi
-  Customer lalu Raka. Untuk 1 file, jeda di antara
+  Customer lalu Arsya. Untuk 1 file, jeda di antara
   keduanya dicari otomatis (silencedetect) lalu diganti jeda pasti
   (`jeda_skakmat`, default 0,5 dtk). Bisa dipaksa dengan "potong": [mulai, selesai].
   Shot pertama tampil selama bagian customer + jeda, shot kedua selama skakmat.
@@ -55,7 +55,7 @@ def durasi(path: Path) -> float:
 
 
 def cari_jeda(audio: Path, ambang_db: int, min_dtk: float) -> tuple[float, float] | None:
-    """Jeda hening terpanjang di bagian tengah audio (antara customer dan Raka)."""
+    """Jeda hening terpanjang di bagian tengah audio (antara customer dan Arsya)."""
     log = jalankan(["ffmpeg", "-hide_banner", "-i", str(audio), "-af",
                     f"silencedetect=noise={ambang_db}dB:d={min_dtk}", "-f", "null", "-"])
     mulai = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
@@ -144,7 +144,7 @@ class Perakit:
             return keluar, [durasi(keluar)]
 
         if len(daftar) == 2:
-            # customer & Raka file terpisah: buang hening tepi, sisipkan jeda pasti
+            # customer & Arsya file terpisah: buang hening tepi, sisipkan jeda pasti
             rapi = ("aresample={sr},silenceremove=start_periods=1:start_threshold=-45dB,"
                     "areverse,silenceremove=start_periods=1:start_threshold=-45dB,"
                     "areverse,asetpts=PTS-STARTPTS").format(sr=SR)
@@ -161,7 +161,7 @@ class Perakit:
         potong = sc.get("potong") or cari_jeda(
             sumber, self.p.get("ambang_hening_db", -35), self.p.get("min_hening", 0.15))
         if not potong:
-            sys.exit(f"Scene {sc['id']}: jeda customer→Raka tidak ketemu. "
+            sys.exit(f"Scene {sc['id']}: jeda customer→Arsya tidak ketemu. "
                      f"Isi \"potong\": [mulai, selesai] di proyek.json.")
         s, e = potong
         fc = (f"[0:a]aresample={SR},atrim=0:{s},asetpts=PTS-STARTPTS[a1];"

@@ -4,11 +4,11 @@
 Pemakaian:
     python3 video/tools/gemini_tts.py video/barista/naskah-suara-gemini-tts.md            # semua scene
     python3 video/tools/gemini_tts.py video/barista/naskah-suara-gemini-tts.md 01 03      # scene tertentu
-    python3 video/tools/gemini_tts.py ... --model gemini-2.5-pro-preview-tts --raka Charon
+    python3 video/tools/gemini_tts.py ... --model gemini-2.5-pro-preview-tts --arsya Charon
 
 Kunci API tidak dibaca dari sini: proxy sesi menambahkan header x-goog-api-key.
 File hasil masuk ke <folder naskah>/aset/audio/. Scene dialog jadi 2 file:
-<nama>_customer.wav dan <nama>_raka.wav (digenerate terpisah biar titik potongnya pasti).
+<nama>_customer.wav dan <nama>_arsya.wav (digenerate terpisah biar titik potongnya pasti).
 """
 from __future__ import annotations
 
@@ -26,8 +26,8 @@ API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateC
 
 def baca_naskah(md: Path) -> list[dict]:
     teks = md.read_text(encoding="utf-8")
-    raka = re.search(r"\*\*Raka → `(\w+)`", teks)
-    suara_raka = raka.group(1) if raka else "Algenib"
+    arsya = re.search(r"\*\*Arsya → `(\w+)`", teks)
+    suara_arsya = arsya.group(1) if arsya else "Algenib"
     scene = []
     for blok in re.split(r"\n## ", teks)[1:]:
         kepala = re.match(r"(\d\d) — .*?→ file `([^`]+)`", blok)
@@ -39,8 +39,8 @@ def baca_naskah(md: Path) -> list[dict]:
         scene.append({
             "id": kepala.group(1), "file": kepala.group(2), "teks": kode.group(1),
             "customer": cust.group(1) if cust else None,
-            "suara_tunggal": tunggal.group(1) if tunggal else suara_raka,
-            "raka": suara_raka,
+            "suara_tunggal": tunggal.group(1) if tunggal else suara_arsya,
+            "arsya": suara_arsya,
         })
     return scene
 
@@ -49,7 +49,7 @@ def pecah_dialog(teks: str) -> tuple[str, dict[str, str]]:
     """Pisahkan arahan (baris awal) dari kalimat tiap speaker."""
     arahan, baris = [], {}
     for line in teks.splitlines():
-        m = re.match(r"(Customer|Raka): (.+)", line)
+        m = re.match(r"(Customer|Arsya): (.+)", line)
         if m:
             baris[m.group(1)] = m.group(2)
         elif line.strip():
@@ -92,7 +92,7 @@ def main() -> None:
     ap.add_argument("naskah", type=Path)
     ap.add_argument("scene", nargs="*", help="id scene, mis. 00 01 (default semua)")
     ap.add_argument("--model", default="gemini-2.5-flash-preview-tts")
-    ap.add_argument("--raka", help="ganti suara Raka (default dari naskah)")
+    ap.add_argument("--arsya", help="ganti suara Arsya (default dari naskah)")
     ap.add_argument("--akhiran", default="", help="tambahan nama file, mis. _v2")
     a = ap.parse_args()
 
@@ -100,13 +100,13 @@ def main() -> None:
     for sc in baca_naskah(a.naskah):
         if a.scene and sc["id"] not in a.scene:
             continue
-        raka = a.raka or sc["raka"]
+        arsya = a.arsya or sc["arsya"]
         if sc["customer"]:
             arahan, baris = pecah_dialog(sc["teks"])
             tugas = [("customer", sc["customer"], baris["Customer"]),
-                     ("raka", raka, baris["Raka"])]
+                     ("arsya", arsya, baris["Arsya"])]
             for peran, suara, kalimat in tugas:
-                nama = "Customer" if peran == "customer" else "Raka"
+                nama = "Customer" if peran == "customer" else "Arsya"
                 prompt = (f"{arahan}\nPerform only {nama}'s line, in {nama}'s tone "
                           f"as described above:\n{kalimat}")
                 out = folder / sc["file"].replace(".wav", f"_{peran}{a.akhiran}.wav")
@@ -115,7 +115,7 @@ def main() -> None:
                 simpan_wav(pcm, out)
                 print(f"    {len(pcm) / 48000:.1f} detik")
         else:
-            suara = raka if sc["suara_tunggal"] == sc["raka"] else sc["suara_tunggal"]
+            suara = arsya if sc["suara_tunggal"] == sc["arsya"] else sc["suara_tunggal"]
             out = folder / sc["file"].replace(".wav", f"{a.akhiran}.wav")
             print(f"  scene {sc['id']} ({suara}) → {out.name}", flush=True)
             pcm = generate(sc["teks"], suara, a.model, f"Scene {sc['id']}")

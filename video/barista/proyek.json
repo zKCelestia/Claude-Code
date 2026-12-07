@@ -16,61 +16,61 @@
       "id": "00", "nama": "Hook", "tipe": "tunggal",
       "audio": "00_hook.wav", "perkiraan_detik": [7], "tahan": 2.0,
       "shot": [
-        { "klip": ["00_raka_a.mp4", "00_raka_b.mp4"], "label": "Raka close-up, pegang kopi, ke kamera",
+        { "klip": ["00_arsya_a.mp4", "00_arsya_b.mp4"], "label": "Arsya close-up, pegang kopi, ke kamera",
           "teks": "POV JADI BARISTA", "posisi_teks": "atas" }
       ]
     },
     {
       "id": "01", "nama": "Gula nol", "tipe": "dialog",
-      "audio": ["01_gula_customer.wav", "01_gula_raka.wav"], "perkiraan_detik": [2.5, 8.5], "tahan": 0.6,
+      "audio": ["01_gula_customer.wav", "01_gula_arsya.wav"], "perkiraan_detik": [2.5, 8.5], "tahan": 0.6,
       "shot": [
         { "klip": "01_a_customer.mp4", "label": "Cewek nyeruput es kopi, masam" },
-        { "klip": ["01_b1_raka.mp4", "01_b2_raka.mp4"], "label": "Raka close-up skakmat, pegang struk",
+        { "klip": ["01_b1_arsya.mp4", "01_b2_arsya.mp4"], "label": "Arsya close-up skakmat, pegang struk",
           "teks": "ITU KOPI, BUKAN SIRUP" }
       ]
     },
     {
       "id": "02", "nama": "Latte art pacar", "tipe": "dialog",
-      "audio": ["02_latte_customer.wav", "02_latte_raka.wav"], "perkiraan_detik": [2.5, 9], "tahan": 0.6,
+      "audio": ["02_latte_customer.wav", "02_latte_arsya.wav"], "perkiraan_detik": [2.5, 9], "tahan": 0.6,
       "shot": [
         { "klip": "02_a_customer.mp4", "label": "Cowok nunjukin foto pacar di HP" },
-        { "klip": ["02_b1_raka.mp4", "02_b2_raka.mp4"], "label": "Raka close-up skakmat, pegang milk jug",
+        { "klip": ["02_b1_arsya.mp4", "02_b2_arsya.mp4"], "label": "Arsya close-up skakmat, pegang milk jug",
           "teks": "SAYA BARISTA, BUKAN PELUKIS" }
       ]
     },
     {
       "id": "03", "nama": "Kopi yang biasa", "tipe": "dialog",
-      "audio": ["03_biasa_customer.wav", "03_biasa_raka.wav"], "perkiraan_detik": [2.5, 10], "tahan": 0.6,
+      "audio": ["03_biasa_customer.wav", "03_biasa_arsya.wav"], "perkiraan_detik": [2.5, 10], "tahan": 0.6,
       "shot": [
         { "klip": "03_a_customer.mp4", "label": "Cowok kantoran di meja, kecewa" },
-        { "klip": ["03_b1_raka.mp4", "03_b2_raka.mp4"], "label": "Raka berdiri di samping meja, skakmat",
+        { "klip": ["03_b1_arsya.mp4", "03_b2_arsya.mp4"], "label": "Arsya berdiri di samping meja, skakmat",
           "teks": "SAYA BUKAN CENAYANG" }
       ]
     },
     {
       "id": "04", "nama": "Nongkrong 5 jam", "tipe": "dialog",
-      "audio": ["04_nongkrong_customer.wav", "04_nongkrong_raka.wav"], "perkiraan_detik": [2.5, 10], "tahan": 0.6,
+      "audio": ["04_nongkrong_customer.wav", "04_nongkrong_arsya.wav"], "perkiraan_detik": [2.5, 10], "tahan": 0.6,
       "shot": [
         { "klip": "04_a_customer.mp4", "label": "Anak WFC + laptop, cahaya siang ke sore" },
-        { "klip": ["04_b1_raka.mp4", "04_b2_raka.mp4"], "label": "Raka lap meja, ketawa sinis, skakmat",
+        { "klip": ["04_b1_arsya.mp4", "04_b2_arsya.mp4"], "label": "Arsya lap meja, ketawa sinis, skakmat",
           "teks": "INI COFFEE SHOP, BUKAN KANTOR" }
       ]
     },
     {
       "id": "05", "nama": "Harga warung", "tipe": "dialog",
-      "audio": ["05_warung_customer.wav", "05_warung_raka.wav"], "perkiraan_detik": [3.5, 9], "tahan": 0.6,
+      "audio": ["05_warung_customer.wav", "05_warung_arsya.wav"], "perkiraan_detik": [3.5, 9], "tahan": 0.6,
       "shot": [
         { "klip": "05_a_customer.mp4", "label": "Bapak-bapak kaget lihat struk" },
-        { "klip": ["05_b1_raka.mp4", "05_b2_raka.mp4"], "label": "Raka di meja kasir, skakmat",
+        { "klip": ["05_b1_arsya.mp4", "05_b2_arsya.mp4"], "label": "Arsya di meja kasir, skakmat",
           "teks": "KALAU MAU HARGA WARUNG, DUDUK DI TIKAR" }
       ]
     },
     {
       "id": "06", "nama": "Minta cepat", "tipe": "dialog",
-      "audio": ["06_cepat_customer.wav", "06_cepat_raka.wav"], "perkiraan_detik": [2.5, 9.5], "tahan": 0.6,
+      "audio": ["06_cepat_customer.wav", "06_cepat_arsya.wav"], "perkiraan_detik": [2.5, 9.5], "tahan": 0.6,
       "shot": [
         { "klip": "06_a_customer.mp4", "label": "Antrean panjang, cewek nunjuk jam di HP" },
-        { "klip": ["06_b1_raka.mp4", "06_b2_raka.mp4"], "label": "Raka bikin 3 gelas, skakmat",
+        { "klip": ["06_b1_arsya.mp4", "06_b2_arsya.mp4"], "label": "Arsya bikin 3 gelas, skakmat",
           "teks": "KOPI ITU DISEDUH, BUKAN DISULAP" }
       ]
     },
@@ -78,7 +78,7 @@
       "id": "07", "nama": "Penutup", "tipe": "tunggal",
       "audio": "07_penutup.wav", "perkiraan_detik": [6], "tahan": 1.5,
       "shot": [
-        { "klip": "07_raka.mp4", "label": "Raka close-up sore, senyum tipis",
+        { "klip": "07_arsya.mp4", "label": "Arsya close-up sore, senyum tipis",
           "teks": "PART 2? KOMEN MAU SKAKMAT APA LAGI" }
       ]
     }

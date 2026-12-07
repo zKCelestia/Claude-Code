@@ -4,10 +4,10 @@
 
 1. Buka **aistudio.google.com** → menu **Generate speech** (Gemini TTS).
 2. Pilih mode **Multi-speaker audio**.
-3. Isi nama speaker **persis**: `Raka` dan `Customer`.
+3. Isi nama speaker **persis**: `Arsya` dan `Customer`.
 4. Pilih suara:
-   - **Raka → `Algenib`** (berat, agak serak, cocok buat capek-sinis).
-     Cadangan: `Charon`. **Raka harus pakai suara yang SAMA di semua scene.**
+   - **Arsya → `Algenib`** (berat, agak serak, cocok buat capek-sinis).
+     Cadangan: `Charon`. **Arsya harus pakai suara yang SAMA di semua scene.**
    - **Customer → ganti per scene** (lihat tabel di tiap scene).
 5. Tempel satu blok scene ke kolom teks → **Run** → download audionya.
 6. Simpan dengan nama file yang tertulis, lalu upload semua ke Liz.
@@ -37,10 +37,10 @@ Customer: **Leda** (cewek muda)
 Casual Jakarta Indonesian comedy sketch in a coffee shop.
 Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
 Customer is a young woman, clearly irritated and whiny, complaining loudly, not friendly at all.
-Raka is a tired barista: he starts flat and calm, then gets openly mocking and harsh at the end.
+Arsya is a tired barista: he starts flat and calm, then gets openly mocking and harsh at the end.
 
 Customer: Kok pahit banget sih, Mas? Saya kan minta yang manis!
-Raka: Mbak sendiri yang centang gula nol, terus marah kopinya pahit. Itu kopi, Mbak, bukan sirup, goblok. Kalau mau manis, pesennya gula cair, jangan pesen kopi.
+Arsya: Mbak sendiri yang centang gula nol, terus marah kopinya pahit. Itu kopi, Mbak, bukan sirup, goblok. Kalau mau manis, pesennya gula cair, jangan pesen kopi.
 ```
 
 ---
@@ -52,10 +52,10 @@ Customer: **Puck** (cowok muda, ngotot)
 Casual Jakarta Indonesian comedy sketch in a coffee shop.
 Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
 Customer is a young man, pushy, demanding and a bit loud.
-Raka is a tired barista: sarcastic and cutting from the first word, harshest on "tolol".
+Arsya is a tired barista: sarcastic and cutting from the first word, harshest on "tolol".
 
 Customer: Mas, latte art-nya gambarin muka pacar saya dong!
-Raka: Saya barista, Mas, bukan pelukis, tolol. Latte art itu busa susu, bukan kanvas. Kalau mau muka pacar Mas digambar, ke tukang lukis aja, jangan ke coffee shop.
+Arsya: Saya barista, Mas, bukan pelukis, tolol. Latte art itu busa susu, bukan kanvas. Kalau mau muka pacar Mas digambar, ke tukang lukis aja, jangan ke coffee shop.
 ```
 
 ---
@@ -67,10 +67,10 @@ Customer: **Iapetus** (cowok kantoran)
 Casual Jakarta Indonesian comedy sketch in a coffee shop.
 Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
 Customer is an office man, irritated and blaming the barista.
-Raka is a tired barista: starts flat and patient, then gets sharp and harsh from "Saya bukan cenayang".
+Arsya is a tired barista: starts flat and patient, then gets sharp and harsh from "Saya bukan cenayang".
 
 Customer: Ini bukan yang biasa saya pesen, Mas. Salah nih.
-Raka: Mas pesennya "kopi yang biasa". Biasa itu yang mana, Mas? Kopi saya ada dua belas menu. Saya bukan cenayang yang bisa baca isi kepala Mas, bego. Lain kali sebut namanya, jangan sebut "yang biasa".
+Arsya: Mas pesennya "kopi yang biasa". Biasa itu yang mana, Mas? Kopi saya ada dua belas menu. Saya bukan cenayang yang bisa baca isi kepala Mas, bego. Lain kali sebut namanya, jangan sebut "yang biasa".
 ```
 
 ---
@@ -82,10 +82,10 @@ Customer: **Zubenelgenubi** (cowok santai)
 Casual Jakarta Indonesian comedy sketch in a coffee shop.
 Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
 Customer is a relaxed, entitled young freelancer, speaking lazily.
-Raka is a tired barista: starts with a quick sarcastic laugh, then mocks him openly.
+Arsya is a tired barista: starts with a quick sarcastic laugh, then mocks him openly.
 
 Customer: Mas, WiFi-nya lemot, colokannya juga jauh.
-Raka: Heh. Mas nongkrong lima jam, beli satu kopi, terus komplain WiFi. Ini coffee shop, Mas, bukan kantor sewaan, tolol. Kalau mau WiFi kencang sama colokan dekat, sewa coworking, jangan numpang di meja saya.
+Arsya: Heh. Mas nongkrong lima jam, beli satu kopi, terus komplain WiFi. Ini coffee shop, Mas, bukan kantor sewaan, tolol. Kalau mau WiFi kencang sama colokan dekat, sewa coworking, jangan numpang di meja saya.
 ```
 
 ---
@@ -97,10 +97,10 @@ Customer: **Gacrux** (bapak-bapak)
 Casual Jakarta Indonesian comedy sketch in a coffee shop.
 Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
 Customer is a man in his fifties, shocked and loud about the price.
-Raka is a tired barista: sighs first, sounds exhausted, then gets pointed and harsh at the end.
+Arsya is a tired barista: sighs first, sounds exhausted, then gets pointed and harsh at the end.
 
 Customer: Di warung kopi pinggir jalan cuma lima ribu! Di sini dua puluh lima ribu, mahal banget!
-Raka: Ya minum di warung itu aja, Pak. Di sini ada AC, ada WiFi, ada mesin espresso, bukan kompor sama panci. Kalau mau harga warung, jangan duduk di sofa, duduknya di tikar.
+Arsya: Ya minum di warung itu aja, Pak. Di sini ada AC, ada WiFi, ada mesin espresso, bukan kompor sama panci. Kalau mau harga warung, jangan duduk di sofa, duduknya di tikar.
 ```
 
 ---
@@ -112,10 +112,10 @@ Customer: **Kore** (cewek kantoran, buru-buru)
 Casual Jakarta Indonesian comedy sketch in a busy coffee shop.
 Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
 Customer is an office woman, rushed and impatient, speaking fast.
-Raka is a tired barista: calm at first, then mocking, harshest on "goblok".
+Arsya is a tired barista: calm at first, then mocking, harshest on "goblok".
 
 Customer: Mas, cepetan dong, saya buru-buru! Satu menit ya!
-Raka: Antrean di depan Mbak ada lima orang, Mbak pikir saya ini gurita, tangannya delapan? Kopi itu diseduh, Mbak, bukan disulap, goblok. Kalau buru-buru, datangnya jangan pas jam makan siang.
+Arsya: Antrean di depan Mbak ada lima orang, Mbak pikir saya ini gurita, tangannya delapan? Kopi itu diseduh, Mbak, bukan disulap, goblok. Kalau buru-buru, datangnya jangan pas jam makan siang.
 ```
 
 ---

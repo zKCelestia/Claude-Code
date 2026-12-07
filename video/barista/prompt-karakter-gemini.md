@@ -3,7 +3,7 @@
 Cara pakai:
 1. Buka **satu chat baru** di Gemini, tempel **BAGIAN A** dulu (aturan gaya).
 2. Lalu kirim prompt tokoh satu per satu (BAGIAN B), **di chat yang sama** biar gayanya seragam.
-3. Tiap tokoh minta 2 gambar: **badan penuh** dan **close-up wajah**. Khusus Raka ada 3 (plus tampak belakang).
+3. Tiap tokoh minta 2 gambar: **badan penuh** dan **close-up wajah**. Khusus Arsya ada 3 (plus tampak belakang).
 4. Simpan dengan nama file sesuai yang tertulis, lalu upload semua ke Liz.
 
 ---
@@ -35,14 +35,14 @@ Reply "ready" and wait for the first character.
 
 ## BAGIAN B — Prompt per tokoh
 
-### 1. RAKA — barista (tokoh utama, muncul di semua scene)
-File: `1_raka_full.png`, `1_raka_face.png`, `1_raka_back.png`
+### 1. ARSYA — barista (tokoh utama, muncul di semua scene)
+File: `1_arsya_full.png`, `1_arsya_face.png`, `1_arsya_back.png`
 
 ```
-Character 1: RAKA, the barista.
+Character 1: ARSYA, the barista.
 Young Indonesian man, about 24, neat short black hair combed to the side, tanned
 skin, tired eyes with slight eye bags, a dry sarcastic half-smile. Plain black
-t-shirt, black apron with a small white name tag that reads "RAKA", dark jeans,
+t-shirt, black apron with a small white name tag that reads "ARSYA", dark jeans,
 white sneakers.
 Make 3 images:
 1) Full body, facing camera, arms relaxed, holding a cup of coffee.
@@ -130,7 +130,7 @@ phone. Same claymation style, plain light grey background, no text.
 
 ## Checklist upload ke Liz
 
-- [ ] 1_raka_full / 1_raka_face / 1_raka_back
+- [ ] 1_arsya_full / 1_arsya_face / 1_arsya_back
 - [ ] 2_cewek_gula_full / 2_cewek_gula_face
 - [ ] 3_cowok_latte_full / 3_cowok_latte_face
 - [ ] 4_cowok_biasa_full / 4_cowok_biasa_face

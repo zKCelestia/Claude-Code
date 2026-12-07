@@ -51,7 +51,7 @@ video/<proyek>/
 - Tiap tokoh: badan penuh + close-up wajah. Tokoh utama + tampak belakang.
 
 ### 4. Suara (bos, di Google AI Studio → Generate speech)
-- Mode multi-speaker, speaker `Raka` + `Customer`. **Suara Raka dikunci**
+- Mode multi-speaker, speaker `Arsya` + `Customer`. **Suara Arsya dikunci**
   sama di semua scene.
 - Satu file per scene. Jeda sebelum skakmat **tidak perlu diatur**:
   `rakit.py` mencari jeda otomatis dan menggantinya jadi tepat 0,5 detik.
