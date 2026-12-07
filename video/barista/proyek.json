@@ -1,0 +1,86 @@
+{
+  "judul": "POV Jadi Barista: Customer Selalu Benar (Katanya)",
+  "output": "output/pov-barista.mp4",
+  "ukuran": [1080, 1920],
+  "fps": 30,
+  "folder_klip": "aset/klip",
+  "folder_audio": "aset/audio",
+  "jeda_skakmat": 0.5,
+  "jeda_hitam": 0.3,
+  "hitam_akhir": 1.0,
+  "ukuran_teks": 78,
+  "teks_per_baris": 16,
+  "ambience": { "file": "aset/sfx/ambience_kafe.wav", "volume": 0.12 },
+  "scene": [
+    {
+      "id": "00", "nama": "Hook", "tipe": "tunggal",
+      "audio": "00_hook.wav", "perkiraan_detik": [7], "tahan": 2.0,
+      "shot": [
+        { "klip": ["00_raka_a.mp4", "00_raka_b.mp4"], "label": "Raka close-up, pegang kopi, ke kamera",
+          "teks": "POV JADI BARISTA", "posisi_teks": "atas" }
+      ]
+    },
+    {
+      "id": "01", "nama": "Gula nol", "tipe": "dialog",
+      "audio": "01_gula.wav", "perkiraan_detik": [2.5, 8.5], "tahan": 0.6,
+      "shot": [
+        { "klip": "01_a_customer.mp4", "label": "Cewek nyeruput es kopi, masam" },
+        { "klip": ["01_b1_raka.mp4", "01_b2_raka.mp4"], "label": "Raka close-up skakmat, pegang struk",
+          "teks": "ITU KOPI, BUKAN SIRUP" }
+      ]
+    },
+    {
+      "id": "02", "nama": "Latte art pacar", "tipe": "dialog",
+      "audio": "02_latte.wav", "perkiraan_detik": [2.5, 9], "tahan": 0.6,
+      "shot": [
+        { "klip": "02_a_customer.mp4", "label": "Cowok nunjukin foto pacar di HP" },
+        { "klip": ["02_b1_raka.mp4", "02_b2_raka.mp4"], "label": "Raka close-up skakmat, pegang milk jug",
+          "teks": "SAYA BARISTA, BUKAN PELUKIS" }
+      ]
+    },
+    {
+      "id": "03", "nama": "Kopi yang biasa", "tipe": "dialog",
+      "audio": "03_biasa.wav", "perkiraan_detik": [2.5, 10], "tahan": 0.6,
+      "shot": [
+        { "klip": "03_a_customer.mp4", "label": "Cowok kantoran di meja, kecewa" },
+        { "klip": ["03_b1_raka.mp4", "03_b2_raka.mp4"], "label": "Raka berdiri di samping meja, skakmat",
+          "teks": "SAYA BUKAN CENAYANG" }
+      ]
+    },
+    {
+      "id": "04", "nama": "Nongkrong 5 jam", "tipe": "dialog",
+      "audio": "04_nongkrong.wav", "perkiraan_detik": [2.5, 10], "tahan": 0.6,
+      "shot": [
+        { "klip": "04_a_customer.mp4", "label": "Anak WFC + laptop, cahaya siang ke sore" },
+        { "klip": ["04_b1_raka.mp4", "04_b2_raka.mp4"], "label": "Raka lap meja, ketawa sinis, skakmat",
+          "teks": "INI COFFEE SHOP, BUKAN KANTOR" }
+      ]
+    },
+    {
+      "id": "05", "nama": "Harga warung", "tipe": "dialog",
+      "audio": "05_warung.wav", "perkiraan_detik": [3.5, 9], "tahan": 0.6,
+      "shot": [
+        { "klip": "05_a_customer.mp4", "label": "Bapak-bapak kaget lihat struk" },
+        { "klip": ["05_b1_raka.mp4", "05_b2_raka.mp4"], "label": "Raka di meja kasir, skakmat",
+          "teks": "KALAU MAU HARGA WARUNG, DUDUK DI TIKAR" }
+      ]
+    },
+    {
+      "id": "06", "nama": "Minta cepat", "tipe": "dialog",
+      "audio": "06_cepat.wav", "perkiraan_detik": [2.5, 9.5], "tahan": 0.6,
+      "shot": [
+        { "klip": "06_a_customer.mp4", "label": "Antrean panjang, cewek nunjuk jam di HP" },
+        { "klip": ["06_b1_raka.mp4", "06_b2_raka.mp4"], "label": "Raka bikin 3 gelas, skakmat",
+          "teks": "KOPI ITU DISEDUH, BUKAN DISULAP" }
+      ]
+    },
+    {
+      "id": "07", "nama": "Penutup", "tipe": "tunggal",
+      "audio": "07_penutup.wav", "perkiraan_detik": [6], "tahan": 1.5,
+      "shot": [
+        { "klip": "07_raka.mp4", "label": "Raka close-up sore, senyum tipis",
+          "teks": "PART 2? KOMEN MAU SKAKMAT APA LAGI" }
+      ]
+    }
+  ]
+}

@@ -16,3 +16,5 @@ delphi/submissions.jsonl
 # monitor (state lokal)
 monitor/watchlist.json
 monitor/state.json
+video/*/aset/
+video/*/output/
