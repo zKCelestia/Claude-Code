@@ -23,7 +23,7 @@ Catatan:
 Mode: Single-speaker, suara **Algenib**
 
 ```
-Read in casual Jakarta Indonesian, as a tired young barista talking straight to the camera. Start calm and flat, slow down before "Yang susah itu...", then finish with a dry sarcastic smirk in the voice.
+Read in casual Jakarta Indonesian, as a tired young barista talking straight to the camera. Brisk pace overall. Start calm and flat, one short beat before "Yang susah itu...", then finish with a dry sarcastic smirk in the voice.
 
 Sehari jadi barista itu gampang. Yang susah itu... ngadepin customer yang lidahnya rewel, tapi otaknya nggak pernah dipakai mikir.
 ```
@@ -35,7 +35,8 @@ Customer: **Leda** (cewek muda)
 
 ```
 Casual Jakarta Indonesian comedy sketch in a coffee shop.
-Customer is a young woman, annoyed and whiny.
+Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
+Customer is a young woman, clearly irritated and whiny, complaining loudly, not friendly at all.
 Raka is a tired barista: he starts flat and calm, then gets openly mocking and harsh at the end.
 
 Customer: Kok pahit banget sih, Mas? Saya kan minta yang manis!
@@ -49,7 +50,8 @@ Customer: **Puck** (cowok muda, ngotot)
 
 ```
 Casual Jakarta Indonesian comedy sketch in a coffee shop.
-Customer is a young man, pushy and insistent.
+Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
+Customer is a young man, pushy, demanding and a bit loud.
 Raka is a tired barista: sarcastic and cutting from the first word, harshest on "tolol".
 
 Customer: Mas, latte art-nya gambarin muka pacar saya dong!
@@ -63,7 +65,8 @@ Customer: **Iapetus** (cowok kantoran)
 
 ```
 Casual Jakarta Indonesian comedy sketch in a coffee shop.
-Customer is an office man, disappointed and complaining.
+Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
+Customer is an office man, irritated and blaming the barista.
 Raka is a tired barista: starts flat and patient, then gets sharp and harsh from "Saya bukan cenayang".
 
 Customer: Ini bukan yang biasa saya pesen, Mas. Salah nih.
@@ -77,8 +80,9 @@ Customer: **Zubenelgenubi** (cowok santai)
 
 ```
 Casual Jakarta Indonesian comedy sketch in a coffee shop.
+Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
 Customer is a relaxed, entitled young freelancer, speaking lazily.
-Raka is a tired barista: starts with a short sarcastic laugh, then mocks him openly.
+Raka is a tired barista: starts with a quick sarcastic laugh, then mocks him openly.
 
 Customer: Mas, WiFi-nya lemot, colokannya juga jauh.
 Raka: Heh. Mas nongkrong lima jam, beli satu kopi, terus komplain WiFi. Ini coffee shop, Mas, bukan kantor sewaan, tolol. Kalau mau WiFi kencang sama colokan dekat, sewa coworking, jangan numpang di meja saya.
@@ -91,6 +95,7 @@ Customer: **Gacrux** (bapak-bapak)
 
 ```
 Casual Jakarta Indonesian comedy sketch in a coffee shop.
+Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
 Customer is a man in his fifties, shocked and loud about the price.
 Raka is a tired barista: sighs first, sounds exhausted, then gets pointed and harsh at the end.
 
@@ -105,6 +110,7 @@ Customer: **Kore** (cewek kantoran, buru-buru)
 
 ```
 Casual Jakarta Indonesian comedy sketch in a busy coffee shop.
+Pacing: FAST and snappy like a TikTok comedy skit. No dramatic pauses, no slow drawl, keep the whole line tight and quick.
 Customer is an office woman, rushed and impatient, speaking fast.
 Raka is a tired barista: calm at first, then mocking, harshest on "goblok".
 
@@ -118,7 +124,7 @@ Raka: Antrean di depan Mbak ada lima orang, Mbak pikir saya ini gurita, tanganny
 Mode: Single-speaker, suara **Algenib**
 
 ```
-Read in casual Jakarta Indonesian, as a tired young barista talking to the camera at the end of a long day. Calm, slightly relieved, with a thin sarcastic smile in the voice.
+Read in casual Jakarta Indonesian, as a tired young barista talking to the camera at the end of a long day. Brisk pace, calm, slightly relieved, with a thin sarcastic smile in the voice. No slow drawl.
 
 Jadi barista itu gampang. Yang susah itu ngadepin orang yang pesennya nggak jelas, tapi komplainnya paling jelas.
 ```
