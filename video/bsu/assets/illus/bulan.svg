@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420">
+  <rect width="1000" height="420" fill="#fff4d6"/>
+  <g font-family="Archivo Black, Arial Black, sans-serif" font-weight="900" text-anchor="middle">
+    <g transform="translate(40,60)">
+      <rect width="280" height="300" rx="22" fill="#ffffff" stroke="#151515" stroke-width="8"/>
+      <rect width="280" height="78" rx="22" fill="#9aa1ad" stroke="#151515" stroke-width="8"/>
+      <text x="140" y="56" font-size="40" fill="#fff">OKT</text>
+      <text x="140" y="190" font-size="64" fill="#9aa1ad">300</text>
+      <text x="140" y="245" font-size="30" fill="#9aa1ad">ribu</text>
+      <line x1="10" y1="10" x2="270" y2="290" stroke="#e5484d" stroke-width="22" stroke-linecap="round"/>
+      <line x1="270" y1="10" x2="10" y2="290" stroke="#e5484d" stroke-width="22" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(360,60)">
+      <rect width="280" height="300" rx="22" fill="#ffffff" stroke="#151515" stroke-width="8"/>
+      <rect width="280" height="78" rx="22" fill="#2f9e6b" stroke="#151515" stroke-width="8"/>
+      <text x="140" y="56" font-size="40" fill="#fff">NOV</text>
+      <text x="140" y="190" font-size="64" fill="#151515">300</text>
+      <text x="140" y="245" font-size="30" fill="#151515">ribu</text>
+    </g>
+    <g transform="translate(680,60)">
+      <rect width="280" height="300" rx="22" fill="#ffffff" stroke="#151515" stroke-width="8"/>
+      <rect width="280" height="78" rx="22" fill="#2f9e6b" stroke="#151515" stroke-width="8"/>
+      <text x="140" y="56" font-size="40" fill="#fff">DES</text>
+      <text x="140" y="190" font-size="64" fill="#151515">300</text>
+      <text x="140" y="245" font-size="30" fill="#151515">ribu</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+.hyperframes/
+out.mp4
+render.log
+node_modules/
+work-*/
+.out.hf-transaction-*/
