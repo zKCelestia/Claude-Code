@@ -1,0 +1,376 @@
+{
+  "audio": "assets/narasi.mp3",
+  "audio_duration": 71.39,
+  "words": "data/whisper.json",
+  "handle": "@arsyacassano",
+  "poses": {
+    "shock": "assets/pose/shock.png",
+    "facepalm": "assets/pose/facepalm.png",
+    "nunjuk": "assets/pose/nunjuk.png",
+    "mikir": "assets/pose/mikir.png",
+    "serius": "assets/pose/serius.png",
+    "ngeledek": "assets/pose/ngeledek.png",
+    "what": "assets/pose/what.png",
+    "lirik": "assets/pose/lirik.png",
+    "hp": "assets/pose/hp.png",
+    "smug": "assets/pose/smug.png",
+    "dadah2": "assets/pose/dadah2.png"
+  },
+  "music": {
+    "src": "assets/music.mp3",
+    "duration": 96,
+    "volume": 0.11,
+    "fade_out": 2.0
+  },
+  "chapters": [
+    {
+      "title": "BSU dipangkas",
+      "label": "Hook",
+      "layout": "hero",
+      "bg": "#14161c",
+      "desk": "#e5484d",
+      "wipe": "#e5484d",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.05) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.05) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(900px 760px at 50% 28%, #2e3a28 0%, #14161c 72%)",
+      "narration": "BSU 2026 yang dijanjikan 900 ribu, jadinya cuma 600 ribu. Hilang 300 ribu, tanpa pamit.",
+      "card": [
+        {
+          "type": "slam",
+          "text": "Janji: [g]Rp900 ribu[/g]",
+          "size": 96,
+          "at": "dijanjikan 900"
+        },
+        {
+          "type": "slam",
+          "text": "Dapat: [y]Rp600 ribu[/y]",
+          "size": 96,
+          "at": "cuma 600"
+        },
+        {
+          "type": "slam",
+          "text": "[r]−Rp300 ribu[/r]",
+          "size": 150,
+          "at": "Hilang 300"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "hp"
+        },
+        {
+          "at": "cuma 600",
+          "pose": "shock",
+          "shake": true
+        },
+        {
+          "at": "Hilang 300",
+          "pose": "facepalm"
+        }
+      ],
+      "meme": [
+        {
+          "at": "tanpa pamit.",
+          "offset": -0.3,
+          "pose": "facepalm",
+          "top": "DIJANJIIN 900 RIBU",
+          "bottom": "DAPATNYA 600 RIBU",
+          "hold": 1.4
+        }
+      ]
+    },
+    {
+      "title": "Hitungannya",
+      "label": "300 ribu × bulan",
+      "bg": "#fff4d6",
+      "desk": "#d69a1e",
+      "narration": "Awalnya 300 ribu kali 3 bulan, Oktober sampai Desember. Sekarang Oktobernya hilang, sisa 2 bulan.",
+      "card": [
+        {
+          "type": "illus",
+          "src": "assets/illus/bulan.svg",
+          "at": "Awalnya"
+        },
+        {
+          "type": "row",
+          "label": "AWAL",
+          "value": "300 rb × 3 = [g]900 rb[/g]",
+          "at": "kali 3"
+        },
+        {
+          "type": "row",
+          "label": "SEKARANG",
+          "value": "300 rb × 2 = [r]600 rb[/r]",
+          "at": "sisa 2"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "nunjuk"
+        },
+        {
+          "at": "Oktobernya hilang,",
+          "pose": "what"
+        }
+      ],
+      "zoom": [
+        {
+          "at": "Oktobernya hilang,",
+          "hold": 1.2
+        }
+      ]
+    },
+    {
+      "title": "Alasan resminya",
+      "label": "Kata pemerintah",
+      "layout": "split",
+      "bg": "#d8c6f0",
+      "desk": "#8a63c9",
+      "narration": "Kata pemerintah, Oktober keburu lewat karena proses tata kelolanya belum kelar. Jadi periodenya dipendekin, dari 3 bulan jadi 2 bulan.",
+      "card": [
+        {
+          "type": "line",
+          "text": "Alasan: proses [y]belum kelar[/y] ⏳",
+          "at": "proses tata"
+        },
+        {
+          "type": "big",
+          "text": "3 → [r]2[/r] bulan",
+          "at": "dari 3"
+        },
+        {
+          "type": "small",
+          "text": "Okt–Des jadi Nov–Des",
+          "at": "jadi 2"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "mikir"
+        },
+        {
+          "at": "Jadi periodenya",
+          "pose": "lirik"
+        }
+      ],
+      "meme": [
+        {
+          "at": "keburu lewat",
+          "pose": "mikir",
+          "top": "OKTOBER KEBURU LEWAT",
+          "bottom": "PROSESNYA BELUM KELAR",
+          "hold": 1.6
+        }
+      ]
+    },
+    {
+      "title": "Aturannya baru",
+      "label": "Dasar hukum",
+      "bg": "#c4ddf4",
+      "desk": "#3a78c2",
+      "narration": "Aturannya ada di Permenaker 18 Tahun 2026, berlaku 4 Desember. Sasarannya sekitar 13,3 juta pekerja.",
+      "card": [
+        {
+          "type": "paper",
+          "title": "Permenaker 18/2026",
+          "sub": "Perubahan ketiga atas Permenaker 10/2022",
+          "org": "Berlaku 4 Desember 2026",
+          "at": "Permenaker"
+        },
+        {
+          "type": "stat",
+          "value": "±13,3 jt",
+          "label": "Sasaran pekerja",
+          "at": "Sasarannya"
+        },
+        {
+          "type": "stat",
+          "value": "Sekaligus",
+          "label": "Cara bayar",
+          "at": "juta pekerja."
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "serius"
+        },
+        {
+          "at": "Sasarannya",
+          "pose": "nunjuk"
+        }
+      ]
+    },
+    {
+      "title": "Kata Airlangga",
+      "label": "Menko Perekonomian",
+      "bg": "#f5c6c2",
+      "desk": "#c9443d",
+      "narration": "Airlangga bilang, ini mungkin sebagian akan digeser ke tahun depan. Mungkin. Sebagian. Nasib 300 ribu lu, digantung pakai kata mungkin.",
+      "card": [
+        {
+          "type": "person",
+          "photo": "assets/tokoh/airlangga.jpg",
+          "name": "Airlangga Hartarto",
+          "role": "Menko Perekonomian",
+          "quote": "Ini [y]mungkin[/y] [y]sebagian[/y] akan digeser ke tahun depan.",
+          "credit": "Foto: Kemenko Perekonomian (domain publik)",
+          "at": "Airlangga bilang,"
+        },
+        {
+          "type": "stamp",
+          "text": "Digantung",
+          "at": "digantung"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "lirik"
+        },
+        {
+          "at": "Mungkin. Sebagian.",
+          "pose": "smug"
+        },
+        {
+          "at": "Nasib 300",
+          "pose": "ngeledek"
+        }
+      ],
+      "meme": [
+        {
+          "at": "digantung pakai",
+          "pose": "ngeledek",
+          "top": "SEBAGIAN DIGESER TAHUN DEPAN",
+          "bottom": "MUNGKIN. TITIK.",
+          "hold": 1.6
+        }
+      ]
+    },
+    {
+      "title": "Siapa yang dapat",
+      "label": "Syarat",
+      "layout": "split",
+      "bg": "#bfe9d4",
+      "desk": "#2f9e6b",
+      "narration": "Yang dapat itu gaji maksimal 3,5 juta, BPJS aktif sampai Agustus 2026. ASN, TNI, Polri nggak dapat. Cek syaratnya, jangan ngarep dulu.",
+      "card": [
+        {
+          "type": "check",
+          "n": "✓",
+          "text": "Gaji ≤ [g]Rp3,5 jt[/g]",
+          "at": "gaji maksimal"
+        },
+        {
+          "type": "check",
+          "n": "✓",
+          "text": "BPJS aktif s.d. [g]Agu 2026[/g]",
+          "at": "BPJS aktif"
+        },
+        {
+          "type": "line",
+          "text": "[r]✗ ASN, TNI, Polri[/r]",
+          "at": "ASN, TNI,"
+        },
+        {
+          "type": "small",
+          "text": "Daerah UMP/UMK di atas 3,5 jt ikut angka daerahnya.",
+          "at": "Cek syaratnya,"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "nunjuk"
+        },
+        {
+          "at": "ASN, TNI,",
+          "pose": "lirik"
+        },
+        {
+          "at": "jangan ngarep",
+          "pose": "ngeledek"
+        }
+      ]
+    },
+    {
+      "title": "Cek sendiri",
+      "label": "Kanal resmi",
+      "bg": "#ecdcc0",
+      "desk": "#b9823f",
+      "narration": "Jangan nunggu kabar dari grup WA. Cek sendiri di bsu.kemnaker.go.id, atau telepon 1500 630.",
+      "card": [
+        {
+          "type": "strike",
+          "text": "Kabar dari grup WA",
+          "at": "Jangan nunggu",
+          "strike_at": "grup WA."
+        },
+        {
+          "type": "line",
+          "text": "🌐 [g]bsu.kemnaker.go.id[/g]",
+          "at": "Cek sendiri"
+        },
+        {
+          "type": "line",
+          "text": "📞 [g]1500 630[/g]",
+          "at": "atau telepon"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "serius"
+        },
+        {
+          "at": "Cek sendiri",
+          "pose": "hp"
+        }
+      ]
+    },
+    {
+      "title": "Lu pilih mana",
+      "label": "Komen dong",
+      "layout": "split",
+      "bg": "#ffe08a",
+      "desk": "#d69a1e",
+      "narration": "Lu pilih yang mana, 600 ribu sekarang lumayan, atau 900 ribu yang dijanjikan dulu? Tulis di komentar.",
+      "card": [
+        {
+          "type": "check",
+          "n": "1",
+          "text": "Rp600 rb [g]sekarang[/g]",
+          "at": "600 ribu"
+        },
+        {
+          "type": "check",
+          "n": "2",
+          "text": "Rp900 rb [y]janji dulu[/y]",
+          "at": "atau 900"
+        },
+        {
+          "type": "badge",
+          "text": "Tulis di komentar 👇",
+          "color": "#ff8a1f",
+          "at": "Tulis di"
+        },
+        {
+          "type": "small",
+          "text": "Bukan saran keuangan.",
+          "at": "Tulis di"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "mikir"
+        },
+        {
+          "at": "Tulis di",
+          "pose": "dadah2"
+        }
+      ]
+    }
+  ]
+}
