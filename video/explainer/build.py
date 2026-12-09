@@ -117,10 +117,38 @@ def build(spec_path: Path) -> Path:
     css, body, js, audio = [], [], [], []
     sfx_n = 0
 
+    # sfx_pack (opsional, di spec): peran -> file di assets/sfx/ (+ volume). Tanpa pack: perilaku lama (.wav).
+    # Peran: slam, stamp, person, pop, check, badge, scratch, scratch_win, meter, meter_fill,
+    #        chapter, shake, meme. Item/pose/meme boleh override pakai "sfx": "nama" | ["a","b"] | "none".
+    pack = spec.get("sfx_pack", {})
+    sfx_events = []
+
     def sfx(kind: str, t: float, dur: float):
+        sfx_events.append((t, kind, dur))
+
+    legacy = {"slam": "stamp", "stamp": "stamp", "person": "whoosh", "pop": "pop", "check": "pop", "badge": "pop",
+              "scratch": "scratch", "meter": "pop", "chapter": "whoosh", "meme": "boom"}
+
+    def role(r: str, t: float, dur: float, override=None):
+        names = override if override is not None else pack.get(r, {}).get("kind", legacy.get(r))
+        if names in (None, "none", ""):
+            return
+        for nm in ([names] if isinstance(names, str) else names):
+            sfx(nm, t, dur)
+
+    def emit_sfx():
         nonlocal sfx_n
-        sfx_n += 1
-        audio.append(f'<audio id="sfx{sfx_n}" src="assets/sfx/{kind}.wav" data-start="{t:.3f}" data-duration="{dur}" data-track-index="9"></audio>')
+        last = {}
+        for t, kind, dur in sorted(sfx_events):
+            if kind in last and t - last[kind] < 0.18:
+                continue  # suara sama nempel dobel: buang
+            last[kind] = t
+            sfx_n += 1
+            meta = next((v for v in pack.values() if v.get("kind") == kind), {})
+            fn = kind if "." in kind else kind + meta.get("ext", ".wav")
+            d = float(meta.get("dur", dur))
+            vol = f' data-volume="{meta["volume"]}"' if "volume" in meta else ""
+            audio.append(f'<audio id="sfx{sfx_n}" src="assets/sfx/{fn}" data-start="{max(0.0, t):.3f}" data-duration="{d}"{vol} data-track-index="9"></audio>')
 
     # --- latar, label, kartu per bab ---
     for k, ch in enumerate(spec["chapters"]):
@@ -230,24 +258,26 @@ def build(spec_path: Path) -> Path:
             if kind == "slam":
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,scale:2.4,rotation:-6}},{{opacity:1,scale:1,rotation:0,duration:0.26,ease:"power4.in"}},{at:.3f});')
                 js.append(f'tl.fromTo("#root",{{y:-10}},{{y:0,duration:0.3,ease:"elastic.out(1.2,0.3)"}},{at + 0.26:.3f});')
-                sfx("stamp", at + 0.22, 0.3)
+                role("slam", at + 0.22, 0.3, it.get("sfx"))
             elif kind == "person":
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,x:-80,rotation:-3}},{{opacity:1,x:0,rotation:0,duration:0.4,ease:"back.out(1.8)"}},{at:.3f});')
-                sfx("whoosh", at, 0.5)
+                role("person", at, 0.5, it.get("sfx"))
             elif kind == "stat":
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,scale:0.6,y:30}},{{opacity:1,scale:1,y:0,duration:0.35,ease:"back.out(2.2)"}},{at:.3f});')
-                sfx("pop", at, 0.15)
+                role("pop", at, 0.15, it.get("sfx"))
             elif kind == "stamp":
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,scale:1.8,rotation:-14}},{{opacity:1,scale:1,rotation:-9,duration:0.28,ease:"power4.in"}},{at:.3f});')
-                sfx("stamp", at + 0.25, 0.3)
+                role("stamp", at + 0.25, 0.3, it.get("sfx"))
             elif kind == "scratch":
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,x:60,rotation:3}},{{opacity:1,x:0,rotation:0,duration:0.32,ease:"back.out(2)"}},{at:.3f});')
                 js.append(f'tl.fromTo("#{iid}f",{{clipPath:"inset(0% 0% 0% 0%)"}},{{clipPath:"inset(0% 0% 0% 100%)",duration:0.55,ease:"power2.inOut"}},{at + 0.3:.3f});')
-                sfx("scratch", at + 0.3, 0.5)
+                role("scratch", at + 0.3, 0.5, it.get("sfx"))
+                role("scratch_win", at + 0.82, 1.0)
             elif kind == "meter":
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,y:24}},{{opacity:1,y:0,duration:0.3,ease:"back.out(2)"}},{at:.3f});')
                 js.append(f'tl.fromTo("#{iid}b",{{scaleX:0}},{{scaleX:1,duration:1.1,ease:"power3.out"}},{at + 0.2:.3f});')
-                sfx("pop", at, 0.15)
+                role("meter", at, 0.15, it.get("sfx"))
+                role("meter_fill", at + 0.15, 1.2)
             elif kind == "chart":
                 js.append(f'tl.set("#{iid}",{{opacity:1}},{at:.3f});')
                 js.append(f'tl.fromTo("#{iid}d",{{strokeDasharray:1,strokeDashoffset:1}},{{strokeDashoffset:0,duration:0.9,ease:"power2.in"}},{at:.3f});')
@@ -255,7 +285,7 @@ def build(spec_path: Path) -> Path:
                 js.append(f'tl.fromTo("#{iid}u",{{strokeDasharray:1,strokeDashoffset:1}},{{strokeDashoffset:0,duration:0.8,ease:"power2.out"}},{up:.3f});')
             else:
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,y:24}},{{opacity:1,y:0,duration:0.3,ease:"back.out(2)"}},{at:.3f});')
-                sfx("pop", at, 0.15)
+                role("check" if kind == "check" else "badge" if kind == "badge" else "pop", at, 0.15, it.get("sfx"))
             if kind == "strike":
                 sa = cue.at(it["strike_at"])
                 js.append(f'tl.fromTo("#{iid}x",{{scaleX:0}},{{scaleX:1,duration:0.3,ease:"power2.out"}},{sa:.3f});')
@@ -279,7 +309,7 @@ def build(spec_path: Path) -> Path:
         js.append(f'tl.fromTo("#{cid}tag",{{x:-420}},{{x:0,duration:0.35,ease:"power3.out"}},{t0:.3f});')
         js.append(f'tl.fromTo("#{cid}card",{{y:-60,rotation:-4,scale:0.92}},{{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"}},{t0 + 0.05:.3f});')
         if k > 0:
-            sfx("whoosh", max(0.0, t0 - 0.1), 0.6)
+            role("chapter", max(0.0, t0 - 0.1), 0.6, ch.get("sfx"))
             wcol = ch.get("wipe", ch.get("desk", "#151515"))
             js.append(f'tl.set("#wipe",{{backgroundColor:"{wcol}"}},{t0 - 0.3:.3f});')
             js.append(f'tl.fromTo("#wipe",{{x:1400}},{{x:0,duration:0.28,ease:"power3.in",immediateRender:false}},{t0 - 0.3:.3f});')
@@ -299,6 +329,9 @@ def build(spec_path: Path) -> Path:
             js.append(f'pose("{p["pose"]}",{pt:.3f});')
             if p.get("shake"):
                 js.append(f'tl.fromTo("#breath",{{x:-14}},{{x:0,duration:0.35,ease:"elastic.out(1.2,0.25)"}},{pt:.3f});')
+                role("shake", pt, 1.0, p.get("sfx"))
+            elif "sfx" in p:
+                role("pose", pt, 1.0, p["sfx"])
         # zoom + meja
         # meme reaction: bingkai meme (teks atas/bawah) dengan pose karakter, muncul sebentar di atas kartu
         for j, m in enumerate(ch.get("meme", [])):
@@ -314,7 +347,7 @@ def build(spec_path: Path) -> Path:
             js.append(f'tl.fromTo("#{mid}",{{scale:1.6,rotation:-8}},{{scale:1,rotation:-2.5,duration:0.22,ease:"power4.in"}},{ma:.3f});')
             js.append(f'tl.fromTo("#{mid}",{{x:-16}},{{x:0,duration:0.4,ease:"elastic.out(1.3,0.25)"}},{ma + 0.22:.3f});')
             js.append(f'tl.to("#{mid}",{{opacity:0,scale:0.85,duration:0.18,ease:"power2.in"}},{mb:.3f});')
-            sfx(m.get("sfx", "boom"), ma + 0.18, 1.0)
+            role("meme", ma + 0.18, 1.0, m.get("sfx"))
         # zoom (meja naik) cuma cocok di layout classic: di split/hero karakter lebih kecil dan ketutup meja
         for z in (ch.get("zoom", []) if layout == "classic" else []):
             za = cue.at(z["at"])
@@ -387,6 +420,7 @@ def build(spec_path: Path) -> Path:
                         f'data-volume="{m.get("volume", 0.14)}" data-fade-in="{m.get("fade_in", 0.8)}" data-fade-out="{fo}" data-track-index="{7 - mi}"></audio>')
     for x in spec.get("sfx", []):
         sfx(x["kind"], gcue(x["at"]) + float(x.get("offset", 0)), float(x.get("dur", 1.0)))
+    emit_sfx()
     audio.insert(0, f'<audio id="vo" src="{html.escape(spec["audio"])}" data-start="0" data-duration="{audio_dur:.2f}" data-track-index="8"></audio>')
 
     page = TEMPLATE.format(

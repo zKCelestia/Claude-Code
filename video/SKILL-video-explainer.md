@@ -92,6 +92,9 @@ Ganti-ganti layout antarbab biar bervariasi. Zoom (meja naik) cuma jalan di `cla
 **Musik dan sfx:**
 - `music` bisa berupa list segmen: `{src, start (frasa/angka), offset, stop (frasa), stop_offset, duration, volume, fade_in, fade_out}`. Trik komedi: musik lo-fi berhenti mendadak, efek `scratch`, lalu masuk musik komedi.
 - sfx yang tersedia: `pop`, `stamp`, `whoosh`, `scratch`. Simpan di `assets/sfx/*.wav`.
+- **SFX pack v2 (sejak Polyester):** `video/polyester/assets/sfx/*.mp3` berisi 10 SFX ElevenLabs: `hit` (judul slam), `swish` (ganti bab), `pop2` (kartu biasa), `tick` (checklist), `levelup` (badge), `scratch2` + `kaching` (gosok kartu lalu menang), `riser` (meter naik), `sting` (pose kaget/shock), `ding` (CTA komentar). Salin foldernya dan pakai pula blok `"sfx_pack"` dari `video/polyester/spec.json` (peran -> `kind`, `ext`, `dur`, `volume`). Jangan generate ulang kalau nggak perlu (~19 kredit per SFX).
+- Peran di `sfx_pack`: `slam`, `stamp`, `person`, `pop`, `check`, `badge`, `scratch`, `scratch_win`, `meter`, `meter_fill`, `chapter`, `shake`, `meme`. Entri tambahan (mis. `"cta": {"kind": "ding", ...}`) cuma mendaftarkan file supaya bisa dipanggil lewat override.
+- Override per momen: `"sfx": "ding"` (atau `["a","b"]`, atau `"none"` buat bisu) di item kartu, pose, meme, atau bab (untuk suara transisi). Suara yang sama dalam 0,18 detik otomatis dibuang. Hindari dua suara keras di detik yang sama (mis. swish + sting di awal bab): bisukan salah satu.
 - **Musik: JANGAN generate di ElevenLabs (hemat kredit).** ElevenLabs cuma buat narasi (suara) dan SFX. Musik pakai ulang dari perpustakaan yang udah ada:
   - `video/memecoin/assets/music_lofi.mp3` (lo-fi santai, 75 dtk)
   - `video/memecoin/assets/music.mp3` (komedi, 96 dtk)
