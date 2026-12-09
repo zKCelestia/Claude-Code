@@ -332,7 +332,7 @@ def build(spec_path: Path) -> Path:
             if v2:
                 js.append(f'tl.fromTo("#wipe2",{{x:1400}},{{x:0,duration:0.28,ease:"power3.in",immediateRender:false}},{t0 - 0.24:.3f});')
                 js.append(f'tl.to("#wipe2",{{x:-1400,duration:0.34,ease:"power3.out"}},{t0 + 0.06:.3f});')
-        cx, cy, cs = LAYOUT_CHAR.get(layout, (0, 0, 1))
+        cx, cy, cs = (LAYOUT_CHAR_FIT if spec.get("pose_fit") == "auto" else LAYOUT_CHAR).get(layout, (0, 0, 1))
         if k == 0:
             js.append(f'tl.set("#charpos",{{x:{cx},y:{cy},scale:{cs}}},0);')
         else:
@@ -373,7 +373,8 @@ def build(spec_path: Path) -> Path:
             js.append(f'tl.to("#{cid}desk",{{y:420,duration:0.3,ease:"power3.inOut"}},{zb:.3f});')
 
     # --- karakter ---
-    imgs = "".join(f'<img id="p_{name}" class="pose" src="{html.escape(src)}" alt="" />' for name, src in poses.items())
+    fit = pose_fit(proj, poses) if spec.get("pose_fit") == "auto" else {}
+    imgs = "".join(f'<img id="p_{name}" class="pose" src="{html.escape(src)}" alt=""{fit.get(name, "")} />' for name, src in poses.items())
     glow = '<div id="glow"></div><div id="floor"></div>' if v2 else ""
     body.append(f'<div id="charpos"><div id="charwrap">{glow}<div id="breath">{imgs}</div></div></div>')
     body.append('<div id="wipe"></div>')
@@ -458,6 +459,31 @@ def build(spec_path: Path) -> Path:
 
 
 LAYOUT_CHAR = {"classic": (0, 0, 1), "split": (-255, 70, 0.84), "hero": (0, -30, 0.82)}
+# dengan pose_fit auto semua pose disamakan ukuran kepalanya, jadi karakter bisa dinaikkan (nggak ada ruang kosong, teks nggak nutup muka)
+LAYOUT_CHAR_FIT = {"classic": (0, 0, 1), "split": (-255, -180, 0.84), "hero": (0, -230, 0.82)}
+
+
+def pose_fit(proj: Path, poses: dict) -> dict:
+    """Samakan ukuran kepala semua pose (pose full-body vs setengah badan) lewat lebar/posisi img.
+
+    Target: kepala selebar 437 px, puncak kepala di y 910, tengah kepala di x 540 (ukuran pose setengah badan lama).
+    """
+    import numpy as np
+    from PIL import Image
+    out = {}
+    for name, src in poses.items():
+        a = np.array(Image.open(proj / src).convert("RGBA"))[:, :, 3] > 128
+        h, w = a.shape
+        ys = np.where(a.any(1))[0]
+        top, bot = ys[0], ys[-1]
+        band = a[top:top + max(1, int(0.1 * (bot - top)))]
+        cols = np.where(band.any(0))[0]
+        head_w, head_cx = (cols[-1] - cols[0]) / w, (cols[-1] + cols[0]) / 2 / w
+        width = 437 / head_w
+        left = 540 - head_cx * width
+        topy = 910 - top / h * width * h / w
+        out[name] = f' style="width:{width:.0f}px;left:{left:.0f}px;top:{topy:.0f}px"'
+    return out
 
 HF_JSON = json.dumps({
     "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
