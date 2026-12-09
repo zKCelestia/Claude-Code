@@ -86,6 +86,7 @@
       #charwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; transform-origin: 540px 930px; }
       #breath { position: absolute; inset: 0; transform-origin: 540px 1920px; }
       .pose { position: absolute; left: 90px; top: 760px; width: 900px; opacity: 0; transform-origin: 50% 40%; }
+      #root.v2 .pose { filter: drop-shadow(0 16px 26px rgba(0,0,0,0.28)); }
       .desk { position: absolute; left: 0; right: 0; bottom: 0; height: 400px; z-index: 3; opacity: 0; border-top: 10px solid rgba(0,0,0,0.25); }
       .desk i { position: absolute; left: 0; right: 0; top: 0; height: 26px; background: rgba(255,255,255,0.18); }
       #caps { position: absolute; left: 0; right: 0; top: 1600px; height: 120px; z-index: 7; }
@@ -95,16 +96,16 @@
       .tag2 .tt { position: relative; font-family: "Archivo Black", sans-serif; font-size: 46px; color: #fff; background: rgba(17,17,20,0.92); padding: 8px 26px 6px 22px; border-radius: 0 16px 16px 0; border: 4px solid #111; border-left: none; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.1; }
       .tag2 .tt i { position: absolute; left: 22px; right: 26px; bottom: 6px; height: 6px; border-radius: 3px; transform-origin: left center; }
       #prog { position: absolute; left: 56px; top: 210px; width: 560px; height: 10px; z-index: 6; display: flex; gap: 8px; opacity: 0; }
-      #prog span { flex: 1; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.28); overflow: hidden; box-shadow: 0 0 0 2px rgba(0,0,0,0.25); }
-      #prog i { display: block; width: 100%; height: 100%; background: #fff; transform-origin: left center; transform: scaleX(0); }
+      #prog span { flex: 1; height: 10px; border-radius: 5px; background: rgba(0,0,0,0.16); overflow: hidden; }
+      #prog i { display: block; width: 100%; height: 100%; background: #151515; transform-origin: left center; transform: scaleX(0); }
       #hbadge { position: absolute; right: 56px; top: 184px; z-index: 6; opacity: 0; display: flex; align-items: center; gap: 12px; background: rgba(17,17,20,0.78); border: 3px solid rgba(255,255,255,0.85); border-radius: 40px; padding: 5px 22px 5px 5px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
       #hbadge .av { width: 50px; height: 50px; border-radius: 50%; overflow: hidden; background: #ffd43b; border: 2px solid #fff; }
       #hbadge .av img { width: 100%; height: 100%; object-fit: cover; }
       #hbadge .hn { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 28px; color: #fff; letter-spacing: 0.01em; }
-      #glow { position: absolute; left: 90px; top: 700px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.3), rgba(255,255,255,0)); filter: blur(30px); }
+      #glow { position: absolute; left: 90px; top: 700px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.55), rgba(255,255,255,0)); filter: blur(30px); }
       #floor { position: absolute; left: 240px; top: 1830px; width: 600px; height: 70px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,0.35), rgba(0,0,0,0)); }
       #wipe2 { position: absolute; left: -110px; top: 0; width: 1300px; height: 1920px; z-index: 6; background: #111114; }
-      #vig { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%); }
+      #vig { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.16) 100%); }
       .shw { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 3; }
       .shw i { position: absolute; top: -20%; left: 0; width: 140px; height: 140%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.75), rgba(255,255,255,0)); transform: rotate(18deg); }
       .card.v2 { top: 360px; } .card.split.v2 { top: 370px; } .card.hero.v2 { top: 350px; }
@@ -133,35 +134,35 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="63.16" data-width="1080" data-height="1920">
-      <div id="c0bg" class="bg" style="background:linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3a3412 0%, #121318 72%);"></div>
+    <div id="root" class="v2" data-composition-id="main" data-start="0" data-duration="63.16" data-width="1080" data-height="1920">
+      <div id="c0bg" class="bg" style="background:radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,110,80,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #fff0a0 0%, #ffb72e 100%);"></div>
       <div id="c0desk" class="desk" style="background:#ffd43b;"><i></i></div>
       <div id="c0tag" class="tag2" data-layout-allow-safe-zone><span class="tn" style="background:#ffd43b">01</span><span class="tt">Menang 3 kali<i id="c0tl" style="background:#ffd43b"></i></span></div>
       <div id="c0card" class="card hero v2"><div class="lab">Hook</div><div id="c0i0" class="it slam" style="font-size:150px">3× <span class="cy">menang</span></div><div id="c0i1" class="it slam" style="font-size:84px">BONK · POL · LTC</div><div id="c0i2" class="it slam" style="font-size:150px">Total <span class="cg">$60</span></div></div>
       <div id="c0m0" class="meme" data-layout-allow-overlap><div class="mt">3X MENANG BERUNTUN</div><div class="mi" style="background-image:url('assets/pose/ngeledek.png')"></div><div class="mb">TOTAL $60 GRATIS</div></div>
-      <div id="c1bg" class="bg" style="background:linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3d2410 0%, #121318 72%);"></div>
+      <div id="c1bg" class="bg" style="background:radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,200,60,0.5) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #ffd2a3 0%, #ff7f45 100%);"></div>
       <div id="c1desk" class="desk" style="background:#ff8a1f;"><i></i></div>
       <div id="c1tag" class="tag2" data-layout-allow-safe-zone><span class="tn" style="background:#ff8a1f">02</span><span class="tt">Yang pertama BONK<i id="c1tl" style="background:#ff8a1f"></i></span></div>
       <div id="c1card" class="card split v2"><div class="shw" data-layout-allow-overflow><i id="c1sh"></i></div><div class="lab">Kartu #1</div><div id="c1i0" class="it scr"><div class="sl">KARTU SCRATCH · #1</div><div class="sm2"><div class="sw">YOU WON</div><div class="sv">$20</div></div><div class="sa">10.526.315 BONK</div><span class="rk">REKAP</span><div id="c1i0f" class="foil"><span>GOSOK</span></div></div><div id="c1i1" class="it row"><span class="k">Giveaway</span><span class="v">$10.000</span></div><div id="c1i2" class="it row"><span class="k">Diumumkan</span><span class="v">29 Nov</span></div><div id="c1i3" class="it sm">Syarat: trade + like, repost, reply di X</div></div>
-      <div id="c2bg" class="bg" style="background:linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #2a1a48 0%, #121318 72%);"></div>
+      <div id="c2bg" class="bg" style="background:radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,140,220,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #dcc6ff 0%, #9b6bff 100%);"></div>
       <div id="c2desk" class="desk" style="background:#8247e5;"><i></i></div>
       <div id="c2tag" class="tag2" data-layout-allow-safe-zone><span class="tn" style="background:#8247e5">03</span><span class="tt">Dua lagi nyusul<i id="c2tl" style="background:#8247e5"></i></span></div>
       <div id="c2card" class="card classic v2"><div class="shw" data-layout-allow-overflow><i id="c2sh"></i></div><div class="lab">Kartu #2 &amp; #3</div><div id="c2i0" class="it scr"><div class="sl">KARTU SCRATCH · #2</div><div class="sm2"><div class="sw">YOU WON</div><div class="sv">$20</div></div><div class="sa">265 POL</div><span class="rk">REKAP</span><div id="c2i0f" class="foil"><span>GOSOK</span></div></div><div id="c2i1" class="it scr"><div class="sl">KARTU SCRATCH · #3</div><div class="sm2"><div class="sw">YOU WON</div><div class="sv">$20</div></div><div class="sa">0,35 LTC</div><span class="rk">REKAP</span><div id="c2i1f" class="foil"><span>GOSOK</span></div></div><div id="c2i2" class="it row"><span class="k">Masing-masing</span><span class="v"><span class="cg">$20</span></span></div></div>
       <div id="c2m0" class="meme" data-layout-allow-overlap><div class="mt">BONK, POL, LTC</div><div class="mi" style="background-image:url('assets/pose/kaget.png')"></div><div class="mb">SEMUANYA $20</div></div>
-      <div id="c3bg" class="bg" style="background:linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #123a28 0%, #121318 72%);"></div>
+      <div id="c3bg" class="bg" style="background:radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,240,120,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #c4f7dc 0%, #33c48b 100%);"></div>
       <div id="c3desk" class="desk" style="background:#2bb673;"><i></i></div>
       <div id="c3tag" class="tag2" data-layout-allow-safe-zone><span class="tn" style="background:#2bb673">04</span><span class="tt">Bukan hoki doang<i id="c3tl" style="background:#2bb673"></i></span></div>
       <div id="c3card" class="card split v2"><div class="shw" data-layout-allow-overflow><i id="c3sh"></i></div><div class="lab">Rutin harian</div><div id="c3i0" class="it h">Tiap hari</div><div id="c3i1" class="it step"><div class="sb"><span class="se">🎁</span><span>Klaim aset gratis</span></div></div><div id="c3i2" class="it step"><div class="arr">↓</div><div class="sb"><span class="se">📈</span><span>Trading</span></div></div><div id="c3i3" class="it step"><div class="arr">↓</div><div class="sb"><span class="se">🔁</span><span>Hasil klaim → volume lagi</span></div></div><div id="c3i4" class="it sm">Hadiah scratch tetap undian, nggak dijamin.</div></div>
-      <div id="c4bg" class="bg" style="background:linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #14284d 0%, #121318 72%);"></div>
+      <div id="c4bg" class="bg" style="background:radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(140,255,230,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #c7e4ff 0%, #4a90ff 100%);"></div>
       <div id="c4desk" class="desk" style="background:#2f6bff;"><i></i></div>
       <div id="c4tag" class="tag2" data-layout-allow-safe-zone><span class="tn" style="background:#2f6bff">05</span><span class="tt">Angkanya segini<i id="c4tl" style="background:#2f6bff"></i></span></div>
       <div id="c4card" class="card classic v2"><div class="shw" data-layout-allow-overflow><i id="c4sh"></i></div><div class="lab">Dashboard 9 Des</div><div id="c4i0" class="it bw"><span class="badge" style="background:#2f6bff">VIP 5</span></div><div id="c4i1" class="it meter"><div class="mh"><span>Volume 30 hari</span><b>$17,9 jt</b></div><div class="mbar"><i id="c4i1b" style="width:71.6%"></i><em style="left:71.6%">71,6%</em></div><div class="mf"><span>VIP 5</span><span>VIP 6: $25 jt</span></div></div><div id="c4i2" class="it row"><span class="k">Saldo testnet</span><span class="v">$253</span></div><div id="c4i3" class="it sm">Paper asset testnet, bukan uang asli.</div></div>
-      <div id="c5bg" class="bg" style="background:linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3d1618 0%, #121318 72%);"></div>
+      <div id="c5bg" class="bg" style="background:radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,210,90,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #ffd0d3 0%, #ff5f6d 100%);"></div>
       <div id="c5desk" class="desk" style="background:#e5484d;"><i></i></div>
       <div id="c5tag" class="tag2" data-layout-allow-safe-zone><span class="tn" style="background:#e5484d">06</span><span class="tt">Semua manual<i id="c5tl" style="background:#e5484d"></i></span></div>
       <div id="c5card" class="card split v2"><div class="shw" data-layout-allow-overflow><i id="c5sh"></i></div><div class="lab">Tanpa bot</div><div id="c5i0" class="it chk"><b>1</b><span>Manual tiap hari</span></div><div id="c5i1" class="it chk"><b>2</b><span>Klaim + order beli-jual</span></div><div id="c5i2" class="it chk"><b>3</b><span>Tanpa bot</span></div><div id="c5i3" class="it sm">Fee tetap jalan, saldo stable pelan-pelan kepotong.</div></div>
       <div id="c5m0" class="meme" data-layout-allow-overlap><div class="mt">TANGAN SENDIRI</div><div class="mi" style="background-image:url('assets/pose/satu.png')"></div><div class="mb">TANPA BOT</div></div>
-      <div id="c6bg" class="bg" style="background:linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3a3412 0%, #121318 72%);"></div>
+      <div id="c6bg" class="bg" style="background:radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,110,80,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #fff0a0 0%, #ffb72e 100%);"></div>
       <div id="c6desk" class="desk" style="background:#ffd43b;"><i></i></div>
       <div id="c6tag" class="tag2" data-layout-allow-safe-zone><span class="tn" style="background:#ffd43b">07</span><span class="tt">Lu ikut nggak?<i id="c6tl" style="background:#ffd43b"></i></span></div>
       <div id="c6card" class="card hero v2"><div class="lab">Penutup</div><div id="c6i0" class="it slam" style="font-size:120px"><span class="cg">Garap</span> gratis?</div><div id="c6i1" class="it slam" style="font-size:96px">atau <span class="cr">nonton</span> doang?</div><div id="c6i2" class="it slam" style="font-size:64px">Tulis di komentar 👇</div></div>
@@ -230,7 +231,6 @@
       tl.fromTo("#root",{y:-10},{y:0,duration:0.3,ease:"elastic.out(1.2,0.3)"},6.100);
       tl.fromTo("#c0tl",{scaleX:0},{scaleX:1,duration:0.4,ease:"power3.out"},0.200);
       tl.fromTo("#pf0",{scaleX:0},{scaleX:1,duration:8.780,ease:"none"},0.000);
-      tl.set("#glow",{background:"radial-gradient(closest-side, #ffd43b66, #ffd43b00)"},0.000);
       tl.set(["#c0bg", "#c0tag", "#c0card"],{opacity:1},0.000);
       tl.set(["#c0bg", "#c0tag", "#c0card", "#c0desk"],{opacity:0},8.780);
       tl.fromTo("#c0tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},0.000);
@@ -250,7 +250,6 @@
       tl.fromTo("#c1sh",{x:-300},{x:1300,duration:0.7,ease:"power2.inOut"},9.130);
       tl.fromTo("#c1tl",{scaleX:0},{scaleX:1,duration:0.4,ease:"power3.out"},8.980);
       tl.fromTo("#pf1",{scaleX:0},{scaleX:1,duration:10.500,ease:"none"},8.780);
-      tl.set("#glow",{background:"radial-gradient(closest-side, #ff8a1f66, #ff8a1f00)"},8.780);
       tl.set(["#c1bg", "#c1tag", "#c1card"],{opacity:1},8.780);
       tl.set(["#c1bg", "#c1tag", "#c1card", "#c1desk"],{opacity:0},19.280);
       tl.fromTo("#c1tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},8.780);
@@ -272,7 +271,6 @@
       tl.fromTo("#c2sh",{x:-300},{x:1300,duration:0.7,ease:"power2.inOut"},19.630);
       tl.fromTo("#c2tl",{scaleX:0},{scaleX:1,duration:0.4,ease:"power3.out"},19.480);
       tl.fromTo("#pf2",{scaleX:0},{scaleX:1,duration:8.940,ease:"none"},19.280);
-      tl.set("#glow",{background:"radial-gradient(closest-side, #8247e566, #8247e500)"},19.280);
       tl.set(["#c2bg", "#c2tag", "#c2card"],{opacity:1},19.280);
       tl.set(["#c2bg", "#c2tag", "#c2card", "#c2desk"],{opacity:0},28.220);
       tl.fromTo("#c2tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},19.280);
@@ -297,7 +295,6 @@
       tl.fromTo("#c3sh",{x:-300},{x:1300,duration:0.7,ease:"power2.inOut"},28.570);
       tl.fromTo("#c3tl",{scaleX:0},{scaleX:1,duration:0.4,ease:"power3.out"},28.420);
       tl.fromTo("#pf3",{scaleX:0},{scaleX:1,duration:9.440,ease:"none"},28.220);
-      tl.set("#glow",{background:"radial-gradient(closest-side, #2bb67366, #2bb67300)"},28.220);
       tl.set(["#c3bg", "#c3tag", "#c3card"],{opacity:1},28.220);
       tl.set(["#c3bg", "#c3tag", "#c3card", "#c3desk"],{opacity:0},37.660);
       tl.fromTo("#c3tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},28.220);
@@ -318,7 +315,6 @@
       tl.fromTo("#c4sh",{x:-300},{x:1300,duration:0.7,ease:"power2.inOut"},38.010);
       tl.fromTo("#c4tl",{scaleX:0},{scaleX:1,duration:0.4,ease:"power3.out"},37.860);
       tl.fromTo("#pf4",{scaleX:0},{scaleX:1,duration:11.100,ease:"none"},37.660);
-      tl.set("#glow",{background:"radial-gradient(closest-side, #2f6bff66, #2f6bff00)"},37.660);
       tl.set(["#c4bg", "#c4tag", "#c4card"],{opacity:1},37.660);
       tl.set(["#c4bg", "#c4tag", "#c4card", "#c4desk"],{opacity:0},48.760);
       tl.fromTo("#c4tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},37.660);
@@ -338,7 +334,6 @@
       tl.fromTo("#c5sh",{x:-300},{x:1300,duration:0.7,ease:"power2.inOut"},49.110);
       tl.fromTo("#c5tl",{scaleX:0},{scaleX:1,duration:0.4,ease:"power3.out"},48.960);
       tl.fromTo("#pf5",{scaleX:0},{scaleX:1,duration:7.040,ease:"none"},48.760);
-      tl.set("#glow",{background:"radial-gradient(closest-side, #e5484d66, #e5484d00)"},48.760);
       tl.set(["#c5bg", "#c5tag", "#c5card"],{opacity:1},48.760);
       tl.set(["#c5bg", "#c5tag", "#c5card", "#c5desk"],{opacity:0},55.800);
       tl.fromTo("#c5tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},48.760);
@@ -362,7 +357,6 @@
       tl.fromTo("#root",{y:-10},{y:0,duration:0.3,ease:"elastic.out(1.2,0.3)"},61.100);
       tl.fromTo("#c6tl",{scaleX:0},{scaleX:1,duration:0.4,ease:"power3.out"},56.000);
       tl.fromTo("#pf6",{scaleX:0},{scaleX:1,duration:7.360,ease:"none"},55.800);
-      tl.set("#glow",{background:"radial-gradient(closest-side, #ffd43b66, #ffd43b00)"},55.800);
       tl.set(["#c6bg", "#c6tag", "#c6card"],{opacity:1},55.800);
       tl.fromTo("#c6tag",{x:-420},{x:0,duration:0.35,ease:"power3.out"},55.800);
       tl.fromTo("#c6card",{y:-60,rotation:-4,scale:0.92},{y:0,rotation:-0.8,scale:1,duration:0.45,ease:"back.out(1.6)"},55.850);

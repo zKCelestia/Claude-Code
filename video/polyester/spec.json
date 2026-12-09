@@ -33,7 +33,7 @@
       "bg": "#121318",
       "desk": "#ffd43b",
       "wipe": "#ffd43b",
-      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3a3412 0%, #121318 72%)",
+      "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,110,80,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #fff0a0 0%, #ffb72e 100%)",
       "narration": "Gue menang 3 kali beruntun di Polyester. Tiga kartu scratch, tiga-tiganya 20 dolar. Total 60 dolar, dari garapan gratis.",
       "card": [
         {
@@ -82,7 +82,7 @@
       "bg": "#121318",
       "desk": "#ff8a1f",
       "wipe": "#ff8a1f",
-      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3d2410 0%, #121318 72%)",
+      "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,200,60,0.5) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #ffd2a3 0%, #ff7f45 100%)",
       "narration": "Yang pertama BONK, 10,5 juta koin. Itu hadiah giveaway 10 ribu dolar yang gue ikutin dari 29 November. Modalnya cuma trade sekali sama like-repost.",
       "card": [
         {
@@ -129,7 +129,7 @@
       "bg": "#121318",
       "desk": "#8247e5",
       "wipe": "#8247e5",
-      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #2a1a48 0%, #121318 72%)",
+      "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,140,220,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #dcc6ff 0%, #9b6bff 100%)",
       "narration": "Terus nyusul 265 POL dari Polygon, sama 0,35 LTC dari Litecoin. Masing-masing 20 dolar juga, sama rata.",
       "card": [
         {
@@ -180,7 +180,7 @@
       "bg": "#121318",
       "desk": "#2bb673",
       "wipe": "#2bb673",
-      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #123a28 0%, #121318 72%)",
+      "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,240,120,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #c4f7dc 0%, #33c48b 100%)",
       "narration": "Ini bukan hoki doang. Gue garap testnetnya tiap hari, klaim aset gratis, trading, volume jalan terus. Tiap klaim gue putar lagi jadi volume.",
       "card": [
         {
@@ -232,7 +232,7 @@
       "bg": "#121318",
       "desk": "#2f6bff",
       "wipe": "#2f6bff",
-      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #14284d 0%, #121318 72%)",
+      "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(140,255,230,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #c7e4ff 0%, #4a90ff 100%)",
       "narration": "Porto gue sekarang VIP 5, volume 30 hari 17,9 juta dolar. Saldo stable testnet 253 dolar, dan VIP 6 butuh 25 juta dolar.",
       "card": [
         {
@@ -281,7 +281,7 @@
       "bg": "#121318",
       "desk": "#e5484d",
       "wipe": "#e5484d",
-      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3d1618 0%, #121318 72%)",
+      "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,210,90,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #ffd0d3 0%, #ff5f6d 100%)",
       "narration": "Dan semua ini gue kerjain manual, tiap hari. Klaim, pasang order beli-jual sendiri, pantau sendiri, tanpa bot.",
       "card": [
         {
@@ -331,7 +331,7 @@
       "bg": "#121318",
       "desk": "#ffd43b",
       "wipe": "#ffd43b",
-      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3a3412 0%, #121318 72%)",
+      "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,110,80,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #fff0a0 0%, #ffb72e 100%)",
       "narration": "Lu pilih yang mana, garap gratis tiap hari, atau nontonin orang lain menang? Tulis di komentar.",
       "card": [
         {

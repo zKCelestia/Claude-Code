@@ -13,6 +13,7 @@ Semua alat ada di repo `zkcelestia/claude-code`, branch `claude/loving-goldberg-
 - `video/explainer/wtimes.py`: timing per kata (faster-whisper `small`, bahasa `id`).
 - `video/explainer/cutout_pose.py`: buang latar pose.
 - `video/explainer/patch_band.py`: nambal gelang putih yang ikut kehapus.
+- `video/explainer/cutout_pose2.py`: buang latar pose **badan penuh** (sela kaki, bayangan lantai, sela rambut-leher, sela lengan). Pakai ini untuk pose yang kelihatan sampai kaki; pose setengah badan tetap pakai `cutout_pose.py`.
 - `video/WORKFLOW.md`: ringkasan.
 
 Contoh proyek lengkap ada di `video/btc`, `video/memecoin`, `video/quantum`, `video/kurs`, dan `video/kurs2`. Masing-masing punya `spec.json`, `SUMBER.md`, `thumb/`, dan `CAPTION.md`.
@@ -145,4 +146,6 @@ Tambah `"style": "v2"` dan `"avatar": "assets/avatar.png"` (potongan kepala 160Ã
 - Caption tanpa kotak: huruf besar putih bergaris hitam, kata aktif kuning dan naik sedikit; posisi top 1380.
 - Vignette, kilap di kartu saat muncul, wipe dua lapis.
 - Kartu baru: `scratch` (head, value, amount; foil digosok, label REKAP) dan `meter` (label, value, pct, pct_label, left, right).
+- Latar v2 harus **cerah** (bos nggak suka latar gelap): gradasi dua warna terang per bab + titik putih halus + cahaya lembut, contoh di `video/polyester/spec.json` (`bg_css`). Glow karakter putih, pose dapat bayangan lembut.
+- Selalu cek pose di atas latar hijau sebelum render: nggak boleh ada sisa abu-abu di sela kaki, bayangan lantai, atau sela lengan; gelang dan sol putih harus utuh.
 - Tanpa `style` tetap gaya lama (v1), jadi video lama aman dirender ulang.

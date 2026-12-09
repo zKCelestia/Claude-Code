@@ -271,7 +271,6 @@ def build(spec_path: Path) -> Path:
             grp = [f"#{cid}bg", f"#{cid}tag", f"#{cid}card"]
             js.append(f'tl.fromTo("#{cid}tl",{{scaleX:0}},{{scaleX:1,duration:0.4,ease:"power3.out"}},{t0 + 0.2:.3f});')
             js.append(f'tl.fromTo("#pf{k}",{{scaleX:0}},{{scaleX:1,duration:{max(0.1, t1 - t0):.3f},ease:"none"}},{t0:.3f});')
-            js.append(f'tl.set("#glow",{{background:"radial-gradient(closest-side, {acc}66, {acc}00)"}},{t0:.3f});')
         else:
             grp = [f"#{cid}bg", f"#{cid}tag", f"#{cid}pill", f"#{cid}card"] + ([f"#{cid}handle"] if handle else [])
         js.append(f'tl.set({json.dumps(grp)},{{opacity:1}},{t0:.3f});')
@@ -391,7 +390,7 @@ def build(spec_path: Path) -> Path:
     audio.insert(0, f'<audio id="vo" src="{html.escape(spec["audio"])}" data-start="0" data-duration="{audio_dur:.2f}" data-track-index="8"></audio>')
 
     page = TEMPLATE.format(
-        W=W, H=H, total=total,
+        W=W, H=H, total=total, rootcls=' class="v2"' if v2 else "",
         body="\n      ".join(body + audio),
         js="\n      ".join(js),
         first_pose=spec["chapters"][0]["poses"][0]["pose"],
@@ -505,6 +504,7 @@ TEMPLATE = """<!doctype html>
       #charwrap {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; z-index: 2; transform-origin: 540px 930px; }}
       #breath {{ position: absolute; inset: 0; transform-origin: 540px 1920px; }}
       .pose {{ position: absolute; left: 90px; top: 760px; width: 900px; opacity: 0; transform-origin: 50% 40%; }}
+      #root.v2 .pose {{ filter: drop-shadow(0 16px 26px rgba(0,0,0,0.28)); }}
       .desk {{ position: absolute; left: 0; right: 0; bottom: 0; height: 400px; z-index: 3; opacity: 0; border-top: 10px solid rgba(0,0,0,0.25); }}
       .desk i {{ position: absolute; left: 0; right: 0; top: 0; height: 26px; background: rgba(255,255,255,0.18); }}
       #caps {{ position: absolute; left: 0; right: 0; top: 1600px; height: 120px; z-index: 7; }}
@@ -514,16 +514,16 @@ TEMPLATE = """<!doctype html>
       .tag2 .tt {{ position: relative; font-family: "Archivo Black", sans-serif; font-size: 46px; color: #fff; background: rgba(17,17,20,0.92); padding: 8px 26px 6px 22px; border-radius: 0 16px 16px 0; border: 4px solid #111; border-left: none; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.1; }}
       .tag2 .tt i {{ position: absolute; left: 22px; right: 26px; bottom: 6px; height: 6px; border-radius: 3px; transform-origin: left center; }}
       #prog {{ position: absolute; left: 56px; top: 210px; width: 560px; height: 10px; z-index: 6; display: flex; gap: 8px; opacity: 0; }}
-      #prog span {{ flex: 1; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.28); overflow: hidden; box-shadow: 0 0 0 2px rgba(0,0,0,0.25); }}
-      #prog i {{ display: block; width: 100%; height: 100%; background: #fff; transform-origin: left center; transform: scaleX(0); }}
+      #prog span {{ flex: 1; height: 10px; border-radius: 5px; background: rgba(0,0,0,0.16); overflow: hidden; }}
+      #prog i {{ display: block; width: 100%; height: 100%; background: #151515; transform-origin: left center; transform: scaleX(0); }}
       #hbadge {{ position: absolute; right: 56px; top: 184px; z-index: 6; opacity: 0; display: flex; align-items: center; gap: 12px; background: rgba(17,17,20,0.78); border: 3px solid rgba(255,255,255,0.85); border-radius: 40px; padding: 5px 22px 5px 5px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }}
       #hbadge .av {{ width: 50px; height: 50px; border-radius: 50%; overflow: hidden; background: #ffd43b; border: 2px solid #fff; }}
       #hbadge .av img {{ width: 100%; height: 100%; object-fit: cover; }}
       #hbadge .hn {{ font-family: "Poppins", sans-serif; font-weight: 800; font-size: 28px; color: #fff; letter-spacing: 0.01em; }}
-      #glow {{ position: absolute; left: 90px; top: 700px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.3), rgba(255,255,255,0)); filter: blur(30px); }}
+      #glow {{ position: absolute; left: 90px; top: 700px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.55), rgba(255,255,255,0)); filter: blur(30px); }}
       #floor {{ position: absolute; left: 240px; top: 1830px; width: 600px; height: 70px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,0.35), rgba(0,0,0,0)); }}
       #wipe2 {{ position: absolute; left: -110px; top: 0; width: 1300px; height: {H}px; z-index: 6; background: #111114; }}
-      #vig {{ position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%); }}
+      #vig {{ position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.16) 100%); }}
       .shw {{ position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 3; }}
       .shw i {{ position: absolute; top: -20%; left: 0; width: 140px; height: 140%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.75), rgba(255,255,255,0)); transform: rotate(18deg); }}
       .card.v2 {{ top: 360px; }} .card.split.v2 {{ top: 370px; }} .card.hero.v2 {{ top: 350px; }}
@@ -552,7 +552,7 @@ TEMPLATE = """<!doctype html>
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{W}" data-height="{H}">
+    <div id="root"{rootcls} data-composition-id="main" data-start="0" data-duration="{total}" data-width="{W}" data-height="{H}">
       {body}
     </div>
     <script>
