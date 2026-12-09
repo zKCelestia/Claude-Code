@@ -4,3 +4,5 @@ render.log
 node_modules/
 work-*/
 .out.hf-transaction-*/
+out_raw.mp4
+.*.hf-transaction-*/
