@@ -149,6 +149,8 @@ Tambah `"style": "v2"` dan `"avatar": "assets/avatar.png"` (potongan kepala 160Ã
 - Caption tanpa kotak: huruf besar putih bergaris hitam, kata aktif kuning dan naik sedikit; posisi top 1380.
 - Vignette, kilap di kartu saat muncul, wipe dua lapis.
 - Kartu baru: `scratch` (head, value, amount; foil digosok, label REKAP) dan `meter` (label, value, pct, pct_label, left, right).
+- Kartu `shot`: foto/screenshot asli dalam bingkai (`src`, `caption`, opsional `foil: true` buat lapisan gosok yang kebuka + SFX gosok/ka-ching, `half: true` buat dua foto berjejer, `w` lebar px). Kalau bos punya bukti asli (screenshot kartu, dashboard), pakai `shot` alih-alih kartu REKAP. Crop ke bagian yang penting biar angkanya kebaca, dan buang info pribadi (nama akun, Discord, email). Lampiran di PDF Muse cuma path file; minta bos kirim fotonya langsung di chat.
+- Di layout classic, kartu jangan lebih panjang dari sekitar y 1050, biar wajah karakter nggak ketutup. Cek pakai snapshot.
 - Latar v2 harus **cerah** (bos nggak suka latar gelap): gradasi dua warna terang per bab + titik putih halus + cahaya lembut, contoh di `video/polyester/spec.json` (`bg_css`). Glow karakter putih, pose dapat bayangan lembut.
 - Selalu cek pose di atas latar hijau sebelum render: nggak boleh ada sisa abu-abu di sela kaki, bayangan lantai, atau sela lengan; gelang dan sol putih harus utuh.
 - Tanpa `style` tetap gaya lama (v1), jadi video lama aman dirender ulang.

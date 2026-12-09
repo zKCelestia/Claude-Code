@@ -224,6 +224,13 @@ def build(spec_path: Path) -> Path:
                     f'<div class="sm2"><div class="sw">YOU WON</div><div class="sv">{mk(it["value"])}</div></div>'
                     f'<div class="sa">{mk(it["amount"])}</div><span class="rk">REKAP</span>'
                     f'<div id="{iid}f" class="foil"><span>GOSOK</span></div></div>')
+            elif kind == "shot":
+                # foto/screenshot asli dalam bingkai; "foil": true = ketutup lapisan gosok dulu
+                cls = "it shot" + (" half" if it.get("half") else "")
+                foil = f'<div id="{iid}f" class="foil"><span>GOSOK</span></div>' if it.get("foil") else ""
+                cap = f'<div class="shc">{mk(it["caption"])}</div>' if it.get("caption") else ""
+                sty = f' style="width:{it["w"]}px;margin-left:auto;margin-right:auto"' if it.get("w") else ""
+                items_html.append(f'<div id="{iid}" class="{cls}"{sty}><div class="shf"><img src="{html.escape(it["src"])}" alt="" />{foil}</div>{cap}</div>')
             elif kind == "meter":
                 pct = float(it["pct"])
                 items_html.append(
@@ -273,6 +280,14 @@ def build(spec_path: Path) -> Path:
                 js.append(f'tl.fromTo("#{iid}f",{{clipPath:"inset(0% 0% 0% 0%)"}},{{clipPath:"inset(0% 0% 0% 100%)",duration:0.55,ease:"power2.inOut"}},{at + 0.3:.3f});')
                 role("scratch", at + 0.3, 0.5, it.get("sfx"))
                 role("scratch_win", at + 0.82, 1.0)
+            elif kind == "shot":
+                js.append(f'tl.fromTo("#{iid}",{{opacity:0,scale:0.82,rotation:-3}},{{opacity:1,scale:1,rotation:0,duration:0.34,ease:"back.out(2)"}},{at:.3f});')
+                if it.get("foil"):
+                    js.append(f'tl.fromTo("#{iid}f",{{clipPath:"inset(0% 0% 0% 0%)"}},{{clipPath:"inset(0% 0% 0% 100%)",duration:0.55,ease:"power2.inOut"}},{at + 0.3:.3f});')
+                    role("scratch", at + 0.3, 0.5, it.get("sfx"))
+                    role("scratch_win", at + 0.82, 1.0)
+                else:
+                    role("pop", at, 0.15, it.get("sfx"))
             elif kind == "meter":
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,y:24}},{{opacity:1,y:0,duration:0.3,ease:"back.out(2)"}},{at:.3f});')
                 js.append(f'tl.fromTo("#{iid}b",{{scaleX:0}},{{scaleX:1,duration:1.1,ease:"power3.out"}},{at + 0.2:.3f});')
@@ -575,6 +590,14 @@ TEMPLATE = """<!doctype html>
       .scr .foil {{ position: absolute; inset: 0; z-index: 2; background: repeating-linear-gradient(45deg, #c9ccd3 0 14px, #b2b6bf 14px 28px); display: flex; align-items: center; justify-content: center; }}
       .scr .foil span {{ font-family: "Archivo Black", sans-serif; font-size: 40px; color: rgba(255,255,255,0.8); letter-spacing: 0.3em; }}
       .meter {{ margin: 12px 0 16px; }}
+      .shot {{ margin: 12px 0; }}
+      .shot.half {{ display: inline-block; vertical-align: top; width: calc(50% - 12px); }}
+      .shot.half + .shot.half {{ margin-left: 24px; }}
+      .shot .shf {{ position: relative; border: 5px solid #151515; border-radius: 18px; overflow: hidden; box-shadow: 7px 7px 0 #151515; background: #111; line-height: 0; }}
+      .shot .shf img {{ display: block; width: 100%; height: auto; }}
+      .shot .foil {{ position: absolute; inset: 0; z-index: 2; background: repeating-linear-gradient(45deg, #c9ccd3 0 14px, #b2b6bf 14px 28px); display: flex; align-items: center; justify-content: center; }}
+      .shot .foil span {{ font-family: "Archivo Black", sans-serif; font-size: 40px; color: rgba(255,255,255,0.85); letter-spacing: 0.3em; line-height: 1; }}
+      .shot .shc {{ margin-top: 10px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 22px; color: #555; line-height: 1.25; }}
       .meter .mh {{ display: flex; justify-content: space-between; align-items: baseline; }}
       .meter .mh span {{ font-family: "Space Mono", monospace; font-weight: 700; font-size: 28px; color: #555; text-transform: uppercase; }}
       .meter .mh b {{ font-family: "Archivo Black", sans-serif; font-size: 66px; font-weight: 400; }}

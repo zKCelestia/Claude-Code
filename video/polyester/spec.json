@@ -86,10 +86,10 @@
    "narration": "Yang pertama BONK, 10,5 juta koin. Itu hadiah giveaway 10 ribu dolar yang gue ikutin dari 29 November. Modalnya cuma trade sekali sama like-repost.",
    "card": [
     {
-     "type": "scratch",
-     "head": "KARTU SCRATCH · #1",
-     "value": "$20",
-     "amount": "10.526.315 BONK",
+     "type": "shot",
+     "src": "assets/shots/bonk.jpg",
+     "foil": true,
+     "caption": "Kartu #1 · BONK",
      "at": "BONK,"
     },
     {
@@ -134,17 +134,19 @@
    "narration": "Terus nyusul 265 POL dari Polygon, sama 0,35 LTC dari Litecoin. Masing-masing 20 dolar juga, sama rata.",
    "card": [
     {
-     "type": "scratch",
-     "head": "KARTU SCRATCH · #2",
-     "value": "$20",
-     "amount": "265 POL",
+     "type": "shot",
+     "src": "assets/shots/pol.jpg",
+     "foil": true,
+     "half": true,
+     "caption": "Kartu #2 · POL",
      "at": "265"
     },
     {
-     "type": "scratch",
-     "head": "KARTU SCRATCH · #3",
-     "value": "$20",
-     "amount": "0,35 LTC",
+     "type": "shot",
+     "src": "assets/shots/ltc.jpg",
+     "foil": true,
+     "half": true,
+     "caption": "Kartu #3 · LTC",
      "at": "LTC"
     },
     {
@@ -239,20 +241,10 @@
    "narration": "Porto gue sekarang VIP 5, volume 30 hari 17,9 juta dolar. Saldo stable testnet 253 dolar, dan VIP 6 butuh 25 juta dolar.",
    "card": [
     {
-     "type": "badge",
-     "text": "VIP 5",
-     "color": "#2f6bff",
+     "type": "shot",
+     "src": "assets/shots/vip.jpg",
+     "caption": "Screenshot terbaru: $18,2 jt (narasi: $17,9 jt)",
      "at": "VIP"
-    },
-    {
-     "type": "meter",
-     "label": "Volume 30 hari",
-     "value": "$17,9 jt",
-     "pct": 71.6,
-     "left": "VIP 5",
-     "right": "VIP 6: $25 jt",
-     "at": "volume",
-     "pct_label": "71,6%"
     },
     {
      "type": "row",
