@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #121318; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Archivo Black", sans-serif; color: #fff;
+        background: linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 900px at 50% 34%, #4a3f10 0%, #121318 72%); }
+      .clip { position: absolute; inset: 0; }
+      #glow { position: absolute; left: 330px; top: 880px; width: 860px; height: 860px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,212,59,0.45), rgba(255,212,59,0)); filter: blur(30px); }
+      #char { position: absolute; left: 400px; top: 740px; width: 780px; filter: drop-shadow(0 18px 30px rgba(0,0,0,0.5)); }
+      .badge { position: absolute; left: 60px; top: 250px; display: flex; align-items: stretch; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.35)); }
+      .badge .n { background: #ffd43b; color: #111; font-size: 50px; padding: 6px 20px; border: 4px solid #111; border-radius: 16px 0 0 16px; }
+      .badge .t { background: rgba(17,17,20,0.92); font-size: 50px; padding: 6px 26px; border: 4px solid #111; border-left: none; border-radius: 0 16px 16px 0; text-transform: uppercase; }
+      .head { position: absolute; left: 56px; top: 370px; width: 990px; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase;
+        -webkit-text-stroke: 8px #111; paint-order: stroke fill; text-shadow: 0 10px 0 #111, 0 18px 30px rgba(0,0,0,0.5); }
+      .head .l1 { font-size: 142px; white-space: nowrap; color: #ffd43b; }
+      .head .l2 { font-size: 150px; }
+      .head .l2 b { color: #3ddc84; font-weight: 400; }
+      .tix { position: absolute; left: 60px; top: 730px; width: 470px; }
+      .scr { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; padding: 14px 22px; background: linear-gradient(135deg, #fff7d6, #ffe08a); color: #111;
+        border: 5px solid #111; border-radius: 18px; box-shadow: 8px 8px 0 #111; }
+      .scr:nth-child(1) { transform: rotate(-2deg); } .scr:nth-child(2) { transform: rotate(1.5deg); margin-left: 24px; } .scr:nth-child(3) { transform: rotate(-1deg); }
+      .scr .v { font-size: 64px; color: #1f9d5c; line-height: 1; }
+      .scr .a { font-size: 38px; line-height: 1.05; }
+      .scr .w { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 22px; color: #7a5b00; display: block; }
+      .handle { position: absolute; left: 60px; top: 1370px; display: flex; align-items: center; gap: 14px; background: rgba(17,17,20,0.85); border: 3px solid #fff; border-radius: 50px; padding: 6px 28px 6px 6px; }
+      .handle img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #fff; background: #ffd43b; }
+      .handle span { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 36px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="1" data-track-index="0">
+        <div id="glow"></div>
+        <img id="char" src="assets/tiga.png" alt="" />
+        <div class="badge"><span class="n">TESTNET</span><span class="t">Polyester</span></div>
+        <div class="head"><div class="l1">3× menang</div><div class="l2">total <b>$60</b></div></div>
+        <div class="tix">
+          <div class="scr"><div><span class="w">YOU WON</span><span class="v">$20</span></div><div class="a">BONK</div></div>
+          <div class="scr"><div><span class="w">YOU WON</span><span class="v">$20</span></div><div class="a">POL</div></div>
+          <div class="scr"><div><span class="w">YOU WON</span><span class="v">$20</span></div><div class="a">LTC</div></div>
+        </div>
+        <div class="handle"><img src="assets/avatar.png" alt="" /><span>@arsyacassano</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#char", { y: 0 }, { y: -4, duration: 1, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

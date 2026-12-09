@@ -136,3 +136,13 @@ Bingkai meme (teks Impact putih ber-stroke di atas dan bawah, pose karakter di t
 ## Gaya
 
 Komedi sarkas: yang diroast idenya atau kejadiannya, bukan orang anonim. Nama pengirim DM disensor. Nada bisa diganti sesuai permintaan bos (misal versi kecewa), tapi faktanya tetap harus bersumber.
+
+## Gaya v2 (sejak video Polyester, 9 Des 2026)
+
+Tambah `"style": "v2"` dan `"avatar": "assets/avatar.png"` (potongan kepala 160×160 dari salah satu pose) di spec.json.
+- Header: progress bar bersegmen per bab (kiri) + badge handle dengan avatar (kanan), judul bab gaya lower-third (kotak nomor warna aksen + panel gelap + garis aksen).
+- Warna aksen per bab dari `accent` (default `desk`), juga dipakai buat glow di belakang karakter.
+- Caption tanpa kotak: huruf besar putih bergaris hitam, kata aktif kuning dan naik sedikit; posisi top 1380.
+- Vignette, kilap di kartu saat muncul, wipe dua lapis.
+- Kartu baru: `scratch` (head, value, amount; foil digosok, label REKAP) dan `meter` (label, value, pct, pct_label, left, right).
+- Tanpa `style` tetap gaya lama (v1), jadi video lama aman dirender ulang.

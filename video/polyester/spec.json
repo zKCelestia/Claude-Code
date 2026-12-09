@@ -1,0 +1,368 @@
+{
+  "style": "v2",
+  "audio": "assets/narasi.mp3",
+  "audio_duration": 61.96,
+  "words": "data/whisper.json",
+  "handle": "@arsyacassano",
+  "avatar": "assets/avatar.png",
+  "poses": {
+    "tiga": "assets/pose/tiga.png",
+    "kaget": "assets/pose/kaget.png",
+    "satu": "assets/pose/satu.png",
+    "terbuka": "assets/pose/terbuka.png",
+    "silang": "assets/pose/silang.png",
+    "tunjuk": "assets/pose/tunjuk.png",
+    "ngeledek": "assets/pose/ngeledek.png",
+    "serius": "assets/pose/serius.png",
+    "shock": "assets/pose/shock.png",
+    "smug": "assets/pose/smug.png",
+    "mikir": "assets/pose/mikir.png",
+    "dadah2": "assets/pose/dadah2.png"
+  },
+  "music": {
+    "src": "assets/music.mp3",
+    "duration": 75,
+    "volume": 0.11,
+    "fade_out": 2.0
+  },
+  "chapters": [
+    {
+      "title": "Menang 3 kali",
+      "label": "Hook",
+      "layout": "hero",
+      "bg": "#121318",
+      "desk": "#ffd43b",
+      "wipe": "#ffd43b",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3a3412 0%, #121318 72%)",
+      "narration": "Gue menang 3 kali beruntun di Polyester. Tiga kartu scratch, tiga-tiganya 20 dolar. Total 60 dolar, dari garapan gratis.",
+      "card": [
+        {
+          "type": "slam",
+          "text": "3× [y]menang[/y]",
+          "size": 150,
+          "at": "menang"
+        },
+        {
+          "type": "slam",
+          "text": "BONK · POL · LTC",
+          "size": 84,
+          "at": "Tiga kartu"
+        },
+        {
+          "type": "slam",
+          "text": "Total [g]$60[/g]",
+          "size": 150,
+          "at": "Total"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "tiga"
+        },
+        {
+          "at": "Total",
+          "pose": "ngeledek"
+        }
+      ],
+      "meme": [
+        {
+          "at": "dari garapan",
+          "hold": 1.4,
+          "pose": "ngeledek",
+          "top": "3X MENANG BERUNTUN",
+          "bottom": "TOTAL $60 GRATIS"
+        }
+      ]
+    },
+    {
+      "title": "Yang pertama BONK",
+      "label": "Kartu #1",
+      "layout": "split",
+      "bg": "#121318",
+      "desk": "#ff8a1f",
+      "wipe": "#ff8a1f",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3d2410 0%, #121318 72%)",
+      "narration": "Yang pertama BONK, 10,5 juta koin. Itu hadiah giveaway 10 ribu dolar yang gue ikutin dari 29 November. Modalnya cuma trade sekali sama like-repost.",
+      "card": [
+        {
+          "type": "scratch",
+          "head": "KARTU SCRATCH · #1",
+          "value": "$20",
+          "amount": "10.526.315 BONK",
+          "at": "BONK,"
+        },
+        {
+          "type": "row",
+          "label": "Giveaway",
+          "value": "$10.000",
+          "at": "giveaway"
+        },
+        {
+          "type": "row",
+          "label": "Diumumkan",
+          "value": "29 Nov",
+          "at": "29"
+        },
+        {
+          "type": "small",
+          "text": "Syarat: trade + like, repost, reply di X",
+          "at": "Modalnya"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "kaget",
+          "shake": true
+        },
+        {
+          "at": "Modalnya",
+          "pose": "smug"
+        }
+      ]
+    },
+    {
+      "title": "Dua lagi nyusul",
+      "label": "Kartu #2 & #3",
+      "layout": "classic",
+      "bg": "#121318",
+      "desk": "#8247e5",
+      "wipe": "#8247e5",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #2a1a48 0%, #121318 72%)",
+      "narration": "Terus nyusul 265 POL dari Polygon, sama 0,35 LTC dari Litecoin. Masing-masing 20 dolar juga, sama rata.",
+      "card": [
+        {
+          "type": "scratch",
+          "head": "KARTU SCRATCH · #2",
+          "value": "$20",
+          "amount": "265 POL",
+          "at": "265"
+        },
+        {
+          "type": "scratch",
+          "head": "KARTU SCRATCH · #3",
+          "value": "$20",
+          "amount": "0,35 LTC",
+          "at": "LTC"
+        },
+        {
+          "type": "row",
+          "label": "Masing-masing",
+          "value": "[g]$20[/g]",
+          "at": "Masing-masing"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "terbuka"
+        },
+        {
+          "at": "Masing-masing",
+          "pose": "shock"
+        }
+      ],
+      "meme": [
+        {
+          "at": "juga",
+          "hold": 1.25,
+          "pose": "kaget",
+          "top": "BONK, POL, LTC",
+          "bottom": "SEMUANYA $20"
+        }
+      ]
+    },
+    {
+      "title": "Bukan hoki doang",
+      "label": "Rutin harian",
+      "layout": "split",
+      "bg": "#121318",
+      "desk": "#2bb673",
+      "wipe": "#2bb673",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #123a28 0%, #121318 72%)",
+      "narration": "Ini bukan hoki doang. Gue garap testnetnya tiap hari, klaim aset gratis, trading, volume jalan terus. Tiap klaim gue putar lagi jadi volume.",
+      "card": [
+        {
+          "type": "heading",
+          "text": "Tiap hari",
+          "at": "garap"
+        },
+        {
+          "type": "step",
+          "emoji": "🎁",
+          "text": "Klaim aset gratis",
+          "at": "klaim aset"
+        },
+        {
+          "type": "step",
+          "emoji": "📈",
+          "text": "Trading",
+          "arrow": true,
+          "at": "trading,"
+        },
+        {
+          "type": "step",
+          "emoji": "🔁",
+          "text": "Hasil klaim → volume lagi",
+          "arrow": true,
+          "at": "putar"
+        },
+        {
+          "type": "small",
+          "text": "Hadiah scratch tetap undian, nggak dijamin.",
+          "at": "trading,"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "satu"
+        },
+        {
+          "at": "Tiap klaim",
+          "pose": "serius"
+        }
+      ]
+    },
+    {
+      "title": "Angkanya segini",
+      "label": "Dashboard 9 Des",
+      "layout": "classic",
+      "bg": "#121318",
+      "desk": "#2f6bff",
+      "wipe": "#2f6bff",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #14284d 0%, #121318 72%)",
+      "narration": "Porto gue sekarang VIP 5, volume 30 hari 17,9 juta dolar. Saldo stable testnet 253 dolar, dan VIP 6 butuh 25 juta dolar.",
+      "card": [
+        {
+          "type": "badge",
+          "text": "VIP 5",
+          "color": "#2f6bff",
+          "at": "VIP"
+        },
+        {
+          "type": "meter",
+          "label": "Volume 30 hari",
+          "value": "$17,9 jt",
+          "pct": 71.6,
+          "left": "VIP 5",
+          "right": "VIP 6: $25 jt",
+          "at": "volume",
+          "pct_label": "71,6%"
+        },
+        {
+          "type": "row",
+          "label": "Saldo testnet",
+          "value": "$253",
+          "at": "Saldo"
+        },
+        {
+          "type": "small",
+          "text": "Paper asset testnet, bukan uang asli.",
+          "at": "testnet"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "silang"
+        },
+        {
+          "at": "butuh",
+          "pose": "mikir"
+        }
+      ]
+    },
+    {
+      "title": "Semua manual",
+      "label": "Tanpa bot",
+      "layout": "split",
+      "bg": "#121318",
+      "desk": "#e5484d",
+      "wipe": "#e5484d",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3d1618 0%, #121318 72%)",
+      "narration": "Dan semua ini gue kerjain manual, tiap hari. Klaim, pasang order beli-jual sendiri, pantau sendiri, tanpa bot.",
+      "card": [
+        {
+          "type": "check",
+          "n": "1",
+          "text": "Manual tiap hari",
+          "at": "manual"
+        },
+        {
+          "type": "check",
+          "n": "2",
+          "text": "Klaim + order beli-jual",
+          "at": "pasang"
+        },
+        {
+          "type": "check",
+          "n": "3",
+          "text": "Tanpa bot",
+          "at": "tanpa"
+        },
+        {
+          "type": "small",
+          "text": "Fee tetap jalan, saldo stable pelan-pelan kepotong.",
+          "at": "Klaim,"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "tunjuk"
+        }
+      ],
+      "meme": [
+        {
+          "at": "pantau",
+          "hold": 1.35,
+          "pose": "satu",
+          "top": "TANGAN SENDIRI",
+          "bottom": "TANPA BOT"
+        }
+      ]
+    },
+    {
+      "title": "Lu ikut nggak?",
+      "label": "Penutup",
+      "layout": "hero",
+      "bg": "#121318",
+      "desk": "#ffd43b",
+      "wipe": "#ffd43b",
+      "bg_css": "linear-gradient(rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, linear-gradient(90deg, rgba(255,255,255,0.045) 2px, transparent 2px) 0 0/72px 72px, radial-gradient(1000px 820px at 50% 30%, #3a3412 0%, #121318 72%)",
+      "narration": "Lu pilih yang mana, garap gratis tiap hari, atau nontonin orang lain menang? Tulis di komentar.",
+      "card": [
+        {
+          "type": "slam",
+          "text": "[g]Garap[/g] gratis?",
+          "size": 120,
+          "at": "garap"
+        },
+        {
+          "type": "slam",
+          "text": "atau [r]nonton[/r] doang?",
+          "size": 96,
+          "at": "nontonin"
+        },
+        {
+          "type": "slam",
+          "text": "Tulis di komentar 👇",
+          "size": 64,
+          "at": "Tulis"
+        }
+      ],
+      "poses": [
+        {
+          "at": "_start",
+          "pose": "smug"
+        },
+        {
+          "at": "nontonin",
+          "pose": "tunjuk"
+        }
+      ]
+    }
+  ]
+}

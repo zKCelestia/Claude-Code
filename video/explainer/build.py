@@ -97,6 +97,7 @@ def build(spec_path: Path) -> Path:
     audio_dur = float(spec["audio_duration"])
     handle = spec.get("handle", "")
     poses = spec["poses"]  # {nama: path}
+    v2 = spec.get("style") == "v2"
 
     # token naskah per bab
     tokens, ranges = [], []
@@ -131,10 +132,16 @@ def build(spec_path: Path) -> Path:
         body.append(f'<div id="{cid}bg" class="bg" style="background:{bgcss};"></div>')
         layout = ch.get("layout", "classic")
         body.append(f'<div id="{cid}desk" class="desk" style="background:{ch.get("desk", "#2f9e6b")};"><i></i></div>')
-        body.append(f'<div id="{cid}tag" class="tag">{k:02d} · {html.escape(ch["title"])}</div>')
-        if handle:
-            body.append(f'<div id="{cid}handle" class="handle">• {html.escape(handle)}</div>')
-        body.append(f'<div id="{cid}pill" class="pill">{k + 1}/{n}</div>')
+        acc = ch.get("accent", ch.get("desk", "#ffd43b"))
+        if v2:
+            # judul gaya lower-third: kotak nomor berwarna + judul di panel gelap, garis aksen di bawah
+            body.append(f'<div id="{cid}tag" class="tag2" data-layout-allow-safe-zone><span class="tn" style="background:{acc}">{k + 1:02d}</span>'
+                        f'<span class="tt">{html.escape(ch["title"])}<i id="{cid}tl" style="background:{acc}"></i></span></div>')
+        else:
+            body.append(f'<div id="{cid}tag" class="tag">{k:02d} · {html.escape(ch["title"])}</div>')
+            if handle:
+                body.append(f'<div id="{cid}handle" class="handle">• {html.escape(handle)}</div>')
+            body.append(f'<div id="{cid}pill" class="pill">{k + 1}/{n}</div>')
 
         items_html = []
         for j, it in enumerate(ch.get("card", [])):
@@ -182,6 +189,19 @@ def build(spec_path: Path) -> Path:
                 items_html.append(
                     f'<div id="{iid}" class="it illus"><div class="iw"><img src="{html.escape(it["src"])}" alt="" />'
                     f'<span class="il">ILUSTRASI</span></div>{cap}</div>')
+            elif kind == "scratch":
+                # rekap kartu scratch (bukan screenshot): lapisan foil digosok saat muncul
+                items_html.append(
+                    f'<div id="{iid}" class="it scr"><div class="sl">{mk(it.get("head", "KARTU SCRATCH"))}</div>'
+                    f'<div class="sm2"><div class="sw">YOU WON</div><div class="sv">{mk(it["value"])}</div></div>'
+                    f'<div class="sa">{mk(it["amount"])}</div><span class="rk">REKAP</span>'
+                    f'<div id="{iid}f" class="foil"><span>GOSOK</span></div></div>')
+            elif kind == "meter":
+                pct = float(it["pct"])
+                items_html.append(
+                    f'<div id="{iid}" class="it meter"><div class="mh"><span>{mk(it["label"])}</span><b>{mk(it["value"])}</b></div>'
+                    f'<div class="mbar"><i id="{iid}b" style="width:{pct:.1f}%"></i><em style="left:{pct:.1f}%">{it.get("pct_label", f"{pct:.0f}%")}</em></div>'
+                    f'<div class="mf"><span>{mk(it.get("left", ""))}</span><span>{mk(it.get("right", ""))}</span></div></div>')
             elif kind == "big":
                 items_html.append(f'<div id="{iid}" class="it big">{mk(it["text"])}</div>')
             elif kind == "emoji":
@@ -220,6 +240,14 @@ def build(spec_path: Path) -> Path:
             elif kind == "stamp":
                 js.append(f'tl.fromTo("#{iid}",{{opacity:0,scale:1.8,rotation:-14}},{{opacity:1,scale:1,rotation:-9,duration:0.28,ease:"power4.in"}},{at:.3f});')
                 sfx("stamp", at + 0.25, 0.3)
+            elif kind == "scratch":
+                js.append(f'tl.fromTo("#{iid}",{{opacity:0,x:60,rotation:3}},{{opacity:1,x:0,rotation:0,duration:0.32,ease:"back.out(2)"}},{at:.3f});')
+                js.append(f'tl.fromTo("#{iid}f",{{clipPath:"inset(0% 0% 0% 0%)"}},{{clipPath:"inset(0% 0% 0% 100%)",duration:0.55,ease:"power2.inOut"}},{at + 0.3:.3f});')
+                sfx("scratch", at + 0.3, 0.5)
+            elif kind == "meter":
+                js.append(f'tl.fromTo("#{iid}",{{opacity:0,y:24}},{{opacity:1,y:0,duration:0.3,ease:"back.out(2)"}},{at:.3f});')
+                js.append(f'tl.fromTo("#{iid}b",{{scaleX:0}},{{scaleX:1,duration:1.1,ease:"power3.out"}},{at + 0.2:.3f});')
+                sfx("pop", at, 0.15)
             elif kind == "chart":
                 js.append(f'tl.set("#{iid}",{{opacity:1}},{at:.3f});')
                 js.append(f'tl.fromTo("#{iid}d",{{strokeDasharray:1,strokeDashoffset:1}},{{strokeDashoffset:0,duration:0.9,ease:"power2.in"}},{at:.3f});')
@@ -233,10 +261,19 @@ def build(spec_path: Path) -> Path:
                 js.append(f'tl.fromTo("#{iid}x",{{scaleX:0}},{{scaleX:1,duration:0.3,ease:"power2.out"}},{sa:.3f});')
                 js.append(f'tl.to("#{iid}",{{color:"#9a9a9a",duration:0.2}},{sa:.3f});')
 
-        body.append(f'<div id="{cid}card" class="card {layout}"><div class="lab">{html.escape(ch["label"])}</div>{"".join(items_html)}</div>')
+        shine = f'<div class="shw" data-layout-allow-overflow><i id="{cid}sh"></i></div>' if v2 and layout != "hero" else ""
+        body.append(f'<div id="{cid}card" class="card {layout}{" v2" if v2 else ""}">{shine}<div class="lab">{html.escape(ch["label"])}</div>{"".join(items_html)}</div>')
+        if shine:
+            js.append(f'tl.fromTo("#{cid}sh",{{x:-300}},{{x:1300,duration:0.7,ease:"power2.inOut"}},{t0 + 0.35:.3f});')
 
         # tampil/sembunyi bab
-        grp = [f"#{cid}bg", f"#{cid}tag", f"#{cid}pill", f"#{cid}card"] + ([f"#{cid}handle"] if handle else [])
+        if v2:
+            grp = [f"#{cid}bg", f"#{cid}tag", f"#{cid}card"]
+            js.append(f'tl.fromTo("#{cid}tl",{{scaleX:0}},{{scaleX:1,duration:0.4,ease:"power3.out"}},{t0 + 0.2:.3f});')
+            js.append(f'tl.fromTo("#pf{k}",{{scaleX:0}},{{scaleX:1,duration:{max(0.1, t1 - t0):.3f},ease:"none"}},{t0:.3f});')
+            js.append(f'tl.set("#glow",{{background:"radial-gradient(closest-side, {acc}66, {acc}00)"}},{t0:.3f});')
+        else:
+            grp = [f"#{cid}bg", f"#{cid}tag", f"#{cid}pill", f"#{cid}card"] + ([f"#{cid}handle"] if handle else [])
         js.append(f'tl.set({json.dumps(grp)},{{opacity:1}},{t0:.3f});')
         if k < n - 1:
             js.append(f'tl.set({json.dumps(grp + [f"#{cid}desk"])},{{opacity:0}},{t1:.3f});')
@@ -248,6 +285,9 @@ def build(spec_path: Path) -> Path:
             js.append(f'tl.set("#wipe",{{backgroundColor:"{wcol}"}},{t0 - 0.3:.3f});')
             js.append(f'tl.fromTo("#wipe",{{x:1400}},{{x:0,duration:0.28,ease:"power3.in",immediateRender:false}},{t0 - 0.3:.3f});')
             js.append(f'tl.to("#wipe",{{x:-1400,duration:0.34,ease:"power3.out"}},{t0 + 0.02:.3f});')
+            if v2:
+                js.append(f'tl.fromTo("#wipe2",{{x:1400}},{{x:0,duration:0.28,ease:"power3.in",immediateRender:false}},{t0 - 0.24:.3f});')
+                js.append(f'tl.to("#wipe2",{{x:-1400,duration:0.34,ease:"power3.out"}},{t0 + 0.06:.3f});')
         cx, cy, cs = LAYOUT_CHAR.get(layout, (0, 0, 1))
         if k == 0:
             js.append(f'tl.set("#charpos",{{x:{cx},y:{cy},scale:{cs}}},0);')
@@ -287,8 +327,20 @@ def build(spec_path: Path) -> Path:
 
     # --- karakter ---
     imgs = "".join(f'<img id="p_{name}" class="pose" src="{html.escape(src)}" alt="" />' for name, src in poses.items())
-    body.append(f'<div id="charpos"><div id="charwrap"><div id="breath">{imgs}</div></div></div>')
+    glow = '<div id="glow"></div><div id="floor"></div>' if v2 else ""
+    body.append(f'<div id="charpos"><div id="charwrap">{glow}<div id="breath">{imgs}</div></div></div>')
     body.append('<div id="wipe"></div>')
+    if v2:
+        body.append('<div id="wipe2"></div><div id="vig"></div>')
+        segs = "".join(f'<span><i id="pf{k}"></i></span>' for k in range(n))
+        body.append(f'<div id="prog">{segs}</div>')
+        if handle:
+            av = spec.get("avatar")
+            avh = f'<img src="{html.escape(av)}" alt="" />' if av else ""
+            body.append(f'<div id="hbadge" data-layout-allow-safe-zone><span class="av">{avh}</span><span class="hn">{html.escape(handle)}</span></div>')
+        js.append('tl.fromTo("#hbadge",{opacity:0,x:60},{opacity:1,x:0,duration:0.5,ease:"back.out(1.8)"},0.15);')
+        js.append('tl.fromTo("#prog",{opacity:0},{opacity:1,duration:0.4},0.1);')
+        js.append(f'tl.fromTo("#glow",{{scale:0.94}},{{scale:1.06,duration:1.6,ease:"sine.inOut",yoyo:true,repeat:{int(total / 1.6)}}},0);')
 
     # --- caption chip per kata ---
     chunks, cur = [], []
@@ -301,7 +353,8 @@ def build(spec_path: Path) -> Path:
         chunks.append(cur)
     cap = []
     for ci, ch_idx in enumerate(chunks):
-        chips = "".join(f'<span id="w{i}" class="chip">{html.escape(caption_word(tokens[i]))}</span>' for i in ch_idx)
+        ccls = "chip2" if v2 else "chip"
+        chips = "".join(f'<span id="w{i}" class="{ccls}">{html.escape(caption_word(tokens[i]))}</span>' for i in ch_idx)
         cap.append(f'<div id="k{ci}" class="chunk">{chips}</div>')
         a = times[ch_idx[0]][0]
         b = times[chunks[ci + 1][0]][0] if ci + 1 < len(chunks) else total
@@ -309,9 +362,14 @@ def build(spec_path: Path) -> Path:
         js.append(f'tl.set("#k{ci}",{{opacity:1}},{a:.3f});tl.set("#k{ci}",{{opacity:0}},{b:.3f});')
         js.append(f'tl.fromTo("#k{ci}",{{scale:0.9}},{{scale:1,duration:0.15,ease:"back.out(3)"}},{a:.3f});')
         for i in ch_idx:
-            js.append(f'tl.set("#w{i}",{{backgroundColor:"#ffd43b",color:"#111"}},{times[i][0]:.3f});')
-            js.append(f'tl.set("#w{i}",{{backgroundColor:"#ffffff",color:"#111"}},{times[i][1]:.3f});')
-    body.append(f'<div id="caps">{"".join(cap)}</div>')
+            if v2:
+                js.append(f'tl.set("#w{i}",{{color:"#ffd43b"}},{times[i][0]:.3f});')
+                js.append(f'tl.fromTo("#w{i}",{{y:0}},{{y:-8,duration:0.08,ease:"power2.out"}},{times[i][0]:.3f});')
+                js.append(f'tl.to("#w{i}",{{y:0,color:"#ffffff",duration:0.1}},{times[i][1]:.3f});')
+            else:
+                js.append(f'tl.set("#w{i}",{{backgroundColor:"#ffd43b",color:"#111"}},{times[i][0]:.3f});')
+                js.append(f'tl.set("#w{i}",{{backgroundColor:"#ffffff",color:"#111"}},{times[i][1]:.3f});')
+    body.append(f'<div id="caps"{' class="v2"' if v2 else ""}>{"".join(cap)}</div>')
 
     def gcue(v):
         if isinstance(v, (int, float)):
@@ -451,6 +509,45 @@ TEMPLATE = """<!doctype html>
       .desk i {{ position: absolute; left: 0; right: 0; top: 0; height: 26px; background: rgba(255,255,255,0.18); }}
       #caps {{ position: absolute; left: 0; right: 0; top: 1600px; height: 120px; z-index: 7; }}
       .chunk {{ position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; gap: 16px; opacity: 0; }}
+      .tag2 {{ position: absolute; left: 56px; top: 246px; z-index: 6; opacity: 0; display: flex; align-items: stretch; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.35)); }}
+      .tag2 .tn {{ font-family: "Archivo Black", sans-serif; font-size: 46px; color: #111; padding: 8px 18px 6px; border-radius: 16px 0 0 16px; border: 4px solid #111; line-height: 1.1; }}
+      .tag2 .tt {{ position: relative; font-family: "Archivo Black", sans-serif; font-size: 46px; color: #fff; background: rgba(17,17,20,0.92); padding: 8px 26px 6px 22px; border-radius: 0 16px 16px 0; border: 4px solid #111; border-left: none; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.1; }}
+      .tag2 .tt i {{ position: absolute; left: 22px; right: 26px; bottom: 6px; height: 6px; border-radius: 3px; transform-origin: left center; }}
+      #prog {{ position: absolute; left: 56px; top: 210px; width: 560px; height: 10px; z-index: 6; display: flex; gap: 8px; opacity: 0; }}
+      #prog span {{ flex: 1; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.28); overflow: hidden; box-shadow: 0 0 0 2px rgba(0,0,0,0.25); }}
+      #prog i {{ display: block; width: 100%; height: 100%; background: #fff; transform-origin: left center; transform: scaleX(0); }}
+      #hbadge {{ position: absolute; right: 56px; top: 184px; z-index: 6; opacity: 0; display: flex; align-items: center; gap: 12px; background: rgba(17,17,20,0.78); border: 3px solid rgba(255,255,255,0.85); border-radius: 40px; padding: 5px 22px 5px 5px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }}
+      #hbadge .av {{ width: 50px; height: 50px; border-radius: 50%; overflow: hidden; background: #ffd43b; border: 2px solid #fff; }}
+      #hbadge .av img {{ width: 100%; height: 100%; object-fit: cover; }}
+      #hbadge .hn {{ font-family: "Poppins", sans-serif; font-weight: 800; font-size: 28px; color: #fff; letter-spacing: 0.01em; }}
+      #glow {{ position: absolute; left: 90px; top: 700px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.3), rgba(255,255,255,0)); filter: blur(30px); }}
+      #floor {{ position: absolute; left: 240px; top: 1830px; width: 600px; height: 70px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,0.35), rgba(0,0,0,0)); }}
+      #wipe2 {{ position: absolute; left: -110px; top: 0; width: 1300px; height: {H}px; z-index: 6; background: #111114; }}
+      #vig {{ position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%); }}
+      .shw {{ position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 3; }}
+      .shw i {{ position: absolute; top: -20%; left: 0; width: 140px; height: 140%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.75), rgba(255,255,255,0)); transform: rotate(18deg); }}
+      .card.v2 {{ top: 360px; }} .card.split.v2 {{ top: 370px; }} .card.hero.v2 {{ top: 350px; }}
+      #caps.v2 {{ top: 1380px; }}
+      #caps.v2 .chunk {{ gap: 8px 26px; flex-wrap: wrap; padding: 0 80px; }}
+      .split .scr .sa {{ font-size: 30px; }}
+      .chip2 {{ display: inline-block; font-family: "Archivo Black", sans-serif; font-size: 64px; line-height: 1.05; color: #fff; text-transform: uppercase; -webkit-text-stroke: 12px #111; paint-order: stroke fill; text-shadow: 0 6px 0 #111, 0 10px 18px rgba(0,0,0,0.45); padding: 0 4px; }}
+      .scr {{ position: relative; display: flex; align-items: center; gap: 22px; margin: 10px 0; padding: 16px 22px; background: linear-gradient(135deg, #fff7d6, #ffe08a); border: 4px solid #151515; border-radius: 18px; box-shadow: 5px 5px 0 #151515; overflow: hidden; }}
+      .scr .sl {{ position: absolute; left: 22px; top: 8px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; color: #7a5b00; }}
+      .scr .sm2 {{ flex: none; margin-top: 18px; }}
+      .scr .sw {{ font-family: "Oswald", sans-serif; font-weight: 700; font-size: 24px; color: #7a5b00; line-height: 1; }}
+      .scr .sv {{ font-family: "Archivo Black", sans-serif; font-size: 58px; line-height: 1.05; color: #1f9d5c; }}
+      .scr .sa {{ margin-top: 18px; font-family: "Archivo Black", sans-serif; font-size: 38px; line-height: 1.1; }}
+      .scr .rk {{ position: absolute; right: 10px; bottom: 8px; background: rgba(21,21,21,0.82); color: #fff; font-family: "Space Mono", monospace; font-weight: 700; font-size: 15px; letter-spacing: 0.08em; padding: 2px 8px; border-radius: 6px; }}
+      .scr .foil {{ position: absolute; inset: 0; z-index: 2; background: repeating-linear-gradient(45deg, #c9ccd3 0 14px, #b2b6bf 14px 28px); display: flex; align-items: center; justify-content: center; }}
+      .scr .foil span {{ font-family: "Archivo Black", sans-serif; font-size: 40px; color: rgba(255,255,255,0.8); letter-spacing: 0.3em; }}
+      .meter {{ margin: 12px 0 16px; }}
+      .meter .mh {{ display: flex; justify-content: space-between; align-items: baseline; }}
+      .meter .mh span {{ font-family: "Space Mono", monospace; font-weight: 700; font-size: 28px; color: #555; text-transform: uppercase; }}
+      .meter .mh b {{ font-family: "Archivo Black", sans-serif; font-size: 66px; font-weight: 400; }}
+      .meter .mbar {{ position: relative; height: 44px; margin-top: 8px; background: #eceef3; border: 4px solid #151515; border-radius: 24px; overflow: visible; }}
+      .meter .mbar i {{ position: absolute; left: 0; top: 0; bottom: 0; border-radius: 20px; background: linear-gradient(90deg, #2bb673, #9be15d); transform-origin: left center; }}
+      .meter .mbar em {{ position: absolute; top: 50%; transform: translate(calc(-100% - 10px), -50%); font-style: normal; background: #151515; color: #fff; font-family: "Space Mono", monospace; font-weight: 700; font-size: 22px; padding: 2px 10px; border-radius: 8px; }}
+      .meter .mf {{ display: flex; justify-content: space-between; margin-top: 8px; font-family: "Space Mono", monospace; font-weight: 700; font-size: 22px; color: #555; }}
       .chip {{ display: inline-block; background: rgba(255,255,255,0.7); color: #8a8a8a; font-weight: 800; font-size: 58px; line-height: 1; padding: 14px 24px 16px; border: 4px solid #151515; border-radius: 16px; box-shadow: 5px 5px 0 #151515; }}
     </style>
   </head>
@@ -470,6 +567,7 @@ TEMPLATE = """<!doctype html>
       // napas pelan sepanjang video
       tl.fromTo("#breath", {{ scaleY: 1 }}, {{ scaleY: 1.012, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: Math.floor({total} / 1.4) }}, 0);
       if (document.querySelector("#wipe")) tl.set("#wipe", {{ x: 1400, skewX: -12 }}, 0);
+      if (document.querySelector("#wipe2")) tl.set("#wipe2", {{ x: 1400, skewX: -12 }}, 0);
       {js}
       window.__timelines["main"] = tl;
       window.addEventListener("hf-seek", (e) => tl.time(e.detail.time, true));

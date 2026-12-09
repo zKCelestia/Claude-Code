@@ -1,0 +1,20 @@
+# Sumber: 3X Menang di Polyester (9 Des 2026)
+
+Naskah dari bos (ditulis Muse). Dicek Liz lewat agen web-fetch, 9 Des 2026.
+
+| Fakta di video | Status | Sumber |
+|---|---|---|
+| 3 kartu scratch: BONK 10.526.315, POL 265, LTC 0,35, masing-masing $20 | Data bos (screenshot belum diterima Liz) | Screenshot bos, 9 Des 2026 |
+| VIP 5, volume 30 hari $17,9 jt, VIP 6 butuh $25 jt, saldo testnet ±$253 | Data bos (screenshot belum diterima Liz) | Dashboard bos, 9 Des 2026 ±18:40 WIB |
+| Giveaway BONK $10.000, diumumkan 29 Nov 2026 | Terkonfirmasi (dibaca) | Testnetly |
+| Syarat giveaway: like + repost, trade pasangan apa saja, reply username | Terkonfirmasi (dibaca) | Testnetly ("Entering does not guarantee a prize") |
+| Paper asset / saldo testnet tidak bernilai uang | Terkonfirmasi (dibaca) | Testnetly, Bitrue |
+| Klaim harian, reset sekitar 00:00 UTC | Terkonfirmasi (dibaca) | Bitrue (Testnetly: "once per UTC day") |
+| Testnet live 24 Sep 2026 | Terkonfirmasi (dibaca) | Testnetly |
+
+Tidak ada di Testnetly/Bitrue: kampanye scratch Polygon × Polyester dan Litecoin × Polyester (hanya disebut giveaway LTC/POL $10.000 terdahulu),
+serta angka VIP/fee. Keduanya dari screenshot bos.
+
+Kartu scratch di video adalah REKAP (kartu polos tanpa logo, berlabel "REKAP"), bukan screenshot. Ganti dengan screenshot asli kalau bos kirim.
+Pose baru: tiga, kaget, satu, terbuka, silang, tunjuk (dari bos). Musik: upbeat, dipakai ulang dari video BTC.
+Narasi: "10.526.315 koin" dibacakan "10,5 juta koin"; angka persisnya di kartu.
