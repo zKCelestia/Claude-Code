@@ -1,0 +1,7 @@
+.hyperframes/
+thumb/.hyperframes/
+work-*/
+.out_raw.hf-*/
+out.mp4
+out_raw.mp4
+render.log

@@ -1,0 +1,474 @@
+{
+ "style": "v2",
+ "audio": "assets/narasi.mp3",
+ "audio_duration": 79.65,
+ "words": "data/whisper.json",
+ "handle": "@arsyacassano",
+ "avatar": "assets/avatar.png",
+ "poses": {
+  "dadah2": "assets/pose/dadah2.png",
+  "facepalm": "assets/pose/facepalm.png",
+  "kaget": "assets/pose/kaget.png",
+  "lirik": "assets/pose/lirik.png",
+  "mikir": "assets/pose/mikir.png",
+  "ngeledek": "assets/pose/ngeledek.png",
+  "nunjuk": "assets/pose/nunjuk.png",
+  "serius": "assets/pose/serius.png",
+  "shock": "assets/pose/shock.png",
+  "smug": "assets/pose/smug.png",
+  "tunjuk": "assets/pose/tunjuk.png",
+  "what": "assets/pose/what.png"
+ },
+ "music": {
+  "src": "assets/music.mp3",
+  "duration": 96.5,
+  "volume": 0.11,
+  "fade_out": 2.0
+ },
+ "chapters": [
+  {
+   "title": "Karyawan ngebut",
+   "label": "Hook",
+   "layout": "hero",
+   "bg": "#121318",
+   "desk": "#ffd43b",
+   "wipe": "#ffd43b",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,110,80,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #fff0a0 0%, #ffb72e 100%)",
+   "narration": "54 persen pekerja Indonesia sudah pakai AI generatif. Perusahaannya? Baru sekitar 30 persen organisasi yang AI-nya benar-benar nyambung ke proses kerja.",
+   "card": [
+    {
+     "type": "slam",
+     "text": "Pekerja pakai AI: [y]54%[/y]",
+     "size": 96,
+     "at": "54"
+    },
+    {
+     "type": "slam",
+     "text": "Organisasi nyambung: [r]±30%[/r]",
+     "size": 80,
+     "at": "30"
+    },
+    {
+     "type": "slam",
+     "text": "riset Workday, responden ASEAN & global",
+     "size": 40,
+     "at": "nyambung",
+     "sfx": "none"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "kaget",
+     "shake": true
+    },
+    {
+     "at": "Perusahaannya?",
+     "pose": "ngeledek"
+    }
+   ],
+   "meme": [
+    {
+     "at": "Perusahaannya?",
+     "hold": 1.3,
+     "pose": "facepalm",
+     "top": "KARYAWAN SUDAH AI",
+     "bottom": "PERUSAHAAN MASIH RAPAT"
+    }
+   ]
+  },
+  {
+   "title": "Copy-paste economy",
+   "label": "Riset Workday",
+   "layout": "split",
+   "bg": "#121318",
+   "desk": "#2f6bff",
+   "wipe": "#2f6bff",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(140,255,230,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #c7e4ff 0%, #4a90ff 100%)",
+   "narration": "86 persen responden bilang AI bikin kerja harian lebih enak. Tapi satu dari lima karyawan ASEAN kehilangan lebih dari tujuh jam seminggu buat mindahin data antar aplikasi.",
+   "card": [
+    {
+     "type": "stat",
+     "value": "[g]86%[/g]",
+     "label": "bilang AI membantu",
+     "at": "86"
+    },
+    {
+     "type": "stat",
+     "value": "[r]7+ jam[/r]",
+     "label": "hilang tiap minggu",
+     "at": "tujuh"
+    },
+    {
+     "type": "small",
+     "text": "Dialami 1 dari 5 karyawan ASEAN.",
+     "at": "kehilangan"
+    },
+    {
+     "type": "step",
+     "emoji": "📂",
+     "text": "Aplikasi A",
+     "at": "mindahin"
+    },
+    {
+     "type": "step",
+     "emoji": "📋",
+     "text": "copy… paste… copy…",
+     "arrow": true,
+     "at": "data"
+    },
+    {
+     "type": "step",
+     "emoji": "📂",
+     "text": "Aplikasi B ⏰",
+     "arrow": true,
+     "at": "aplikasi."
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "Tapi",
+     "pose": "facepalm"
+    }
+   ]
+  },
+  {
+   "title": "Datanya cerai",
+   "label": "Data berantakan",
+   "layout": "classic",
+   "bg": "#121318",
+   "desk": "#e5484d",
+   "wipe": "#e5484d",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,210,90,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #ffd0d3 0%, #ff5f6d 100%)",
+   "narration": "AI-nya sudah pintar, datanya masih cerai-berai. Rekrutmen satu aplikasi, gaji aplikasi lain, suksesi masih spreadsheet. AI disuruh mikir, bahannya puzzle.",
+   "card": [
+    {
+     "type": "row",
+     "label": "Rekrutmen",
+     "value": "aplikasi A",
+     "at": "Rekrutmen"
+    },
+    {
+     "type": "row",
+     "label": "Gaji",
+     "value": "aplikasi B",
+     "at": "gaji"
+    },
+    {
+     "type": "row",
+     "label": "Suksesi",
+     "value": "[r]spreadsheet[/r]",
+     "at": "suksesi"
+    },
+    {
+     "type": "emoji",
+     "text": "🧩",
+     "at": "puzzle"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "ngeledek"
+    },
+    {
+     "at": "AI disuruh",
+     "pose": "what"
+    }
+   ],
+   "meme": [
+    {
+     "at": "bahannya",
+     "hold": 1.3,
+     "pose": "mikir",
+     "top": "DATA MASIH CERAI",
+     "bottom": "AI DISURUH MIKIR"
+    }
+   ]
+  },
+  {
+   "title": "Targetnya gila",
+   "label": "Target 2030",
+   "layout": "split",
+   "bg": "#121318",
+   "desk": "#2bb673",
+   "wipe": "#2bb673",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,240,120,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #c4f7dc 0%, #33c48b 100%)",
+   "narration": "Padahal targetnya gila: AI ditargetkan nambah PDB 12 persen, sekitar 366 miliar dolar AS pada 2030. Sektor AI-nya sendiri diproyeksikan 10,88 miliar dolar.",
+   "card": [
+    {
+     "type": "stat",
+     "value": "[g]+12%[/g]",
+     "label": "target sumbangan ke PDB",
+     "at": "12"
+    },
+    {
+     "type": "row",
+     "label": "Nilai",
+     "value": "US$366 miliar",
+     "at": "366"
+    },
+    {
+     "type": "row",
+     "label": "Tahun",
+     "value": "2030",
+     "at": "2030."
+    },
+    {
+     "type": "row",
+     "label": "Pasar AI",
+     "value": "US$10,88 miliar",
+     "at": "10,88"
+    },
+    {
+     "type": "small",
+     "text": "Semua target & proyeksi, belum terjadi.",
+     "at": "Sektor"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "shock",
+     "shake": true
+    },
+    {
+     "at": "Sektor",
+     "pose": "nunjuk"
+    }
+   ]
+  },
+  {
+   "title": "Cepat tapi bocor",
+   "label": "Risiko",
+   "layout": "classic",
+   "bg": "#121318",
+   "desk": "#8247e5",
+   "wipe": "#8247e5",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,140,220,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #dcc6ff 0%, #9b6bff 100%)",
+   "narration": "Kalau perusahaan nggak siap, karyawan tetap pakai AI sendiri-sendiri. Cepat sih, tapi data kantor bisa ikut jalan-jalan. Produktif di depan, bocor di belakang.",
+   "card": [
+    {
+     "type": "row",
+     "label": "AI pribadi",
+     "value": "[g]cepat[/g]",
+     "at": "Cepat"
+    },
+    {
+     "type": "row",
+     "label": "Aturan kantor",
+     "value": "belum jelas",
+     "at": "data kantor"
+    },
+    {
+     "type": "row",
+     "label": "Risiko",
+     "value": "[r]data ikut jalan[/r]",
+     "at": "jalan-jalan."
+    },
+    {
+     "type": "stamp",
+     "text": "BOCOR?",
+     "at": "bocor"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "Produktif",
+     "pose": "lirik"
+    }
+   ]
+  },
+  {
+   "title": "Bukan langganan",
+   "label": "Yang menang",
+   "layout": "split",
+   "bg": "#121318",
+   "desk": "#ff8a1f",
+   "wipe": "#ff8a1f",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,200,60,0.5) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #ffd2a3 0%, #ff7f45 100%)",
+   "narration": "Yang menang bukan yang paling banyak langganan AI. Yang menang yang datanya rapi, aturannya jelas, dan manusianya dilatih. Sisanya cuma copy-paste economy.",
+   "card": [
+    {
+     "type": "strike",
+     "text": "Langganan AI terbanyak",
+     "at": "langganan",
+     "strike_at": "Yang menang yang"
+    },
+    {
+     "type": "check",
+     "n": "1",
+     "text": "Data rapi",
+     "at": "rapi"
+    },
+    {
+     "type": "check",
+     "n": "2",
+     "text": "Aturan jelas",
+     "at": "aturannya"
+    },
+    {
+     "type": "check",
+     "n": "3",
+     "text": "Manusia dilatih",
+     "at": "dilatih."
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "nunjuk"
+    },
+    {
+     "at": "Sisanya",
+     "pose": "ngeledek"
+    }
+   ],
+   "meme": [
+    {
+     "at": "copy-paste",
+     "hold": 1.3,
+     "pose": "facepalm",
+     "top": "LANGGANAN BANYAK",
+     "bottom": "DATA BERANTAKAN"
+    }
+   ]
+  },
+  {
+   "title": "Kantor lu gimana?",
+   "label": "Penutup",
+   "layout": "hero",
+   "bg": "#121318",
+   "desk": "#ffd43b",
+   "wipe": "#ffd43b",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,110,80,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #fff0a0 0%, #ffb72e 100%)",
+   "narration": "Di kantor lu, AI sudah resmi dipakai perusahaan, atau masih karyawan yang diam-diam pakai sendiri? Tulis di komentar.",
+   "card": [
+    {
+     "type": "slam",
+     "text": "[g]Resmi[/g] dari kantor?",
+     "size": 104,
+     "at": "resmi"
+    },
+    {
+     "type": "slam",
+     "text": "atau [r]diam-diam[/r]?",
+     "size": 104,
+     "at": "diam-diam"
+    },
+    {
+     "type": "slam",
+     "text": "Tulis di komentar 👇",
+     "size": 64,
+     "at": "Tulis",
+     "sfx": "ding"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "tunjuk"
+    },
+    {
+     "at": "Tulis",
+     "pose": "dadah2"
+    }
+   ]
+  }
+ ],
+ "sfx_pack": {
+  "slam": {
+   "kind": "hit",
+   "ext": ".mp3",
+   "dur": 0.63,
+   "volume": 0.85
+  },
+  "stamp": {
+   "kind": "hit",
+   "ext": ".mp3",
+   "dur": 0.63,
+   "volume": 0.85
+  },
+  "person": {
+   "kind": "swish",
+   "ext": ".mp3",
+   "dur": 0.52,
+   "volume": 0.6
+  },
+  "pop": {
+   "kind": "pop2",
+   "ext": ".mp3",
+   "dur": 0.4,
+   "volume": 0.9
+  },
+  "check": {
+   "kind": "tick",
+   "ext": ".mp3",
+   "dur": 0.45,
+   "volume": 0.9
+  },
+  "badge": {
+   "kind": "levelup",
+   "ext": ".mp3",
+   "dur": 0.84,
+   "volume": 0.7
+  },
+  "scratch": {
+   "kind": "scratch2",
+   "ext": ".mp3",
+   "dur": 1.0,
+   "volume": 0.85
+  },
+  "scratch_win": {
+   "kind": "kaching",
+   "ext": ".mp3",
+   "dur": 1.04,
+   "volume": 0.6
+  },
+  "meter": {
+   "kind": "pop2",
+   "ext": ".mp3",
+   "dur": 0.4,
+   "volume": 0.9
+  },
+  "meter_fill": {
+   "kind": "riser",
+   "ext": ".mp3",
+   "dur": 1.23,
+   "volume": 0.55
+  },
+  "chapter": {
+   "kind": "swish",
+   "ext": ".mp3",
+   "dur": 0.52,
+   "volume": 0.7
+  },
+  "shake": {
+   "kind": "sting",
+   "ext": ".mp3",
+   "dur": 1.04,
+   "volume": 0.55
+  },
+  "meme": {
+   "kind": "boom",
+   "ext": ".wav",
+   "dur": 1.0,
+   "volume": 0.8
+  },
+  "cta": {
+   "kind": "ding",
+   "ext": ".mp3",
+   "dur": 0.52,
+   "volume": 0.85
+  }
+ },
+ "pose_fit": "auto"
+}
