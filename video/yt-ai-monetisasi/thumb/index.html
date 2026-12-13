@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #ffb72e; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Archivo Black", sans-serif; color: #fff;
+        background: radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 420px), radial-gradient(circle at 88% 78%, rgba(255,110,80,0.45) 0, rgba(255,255,255,0) 600px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #fff0a0 0%, #ffb72e 100%); }
+      .clip { position: absolute; inset: 0; }
+      #glow { position: absolute; left: 220px; top: 760px; width: 1000px; height: 1000px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.75), rgba(255,255,255,0)); filter: blur(30px); }
+      #char { position: absolute; left: 300px; top: 760px; width: 860px; filter: drop-shadow(0 18px 30px rgba(0,0,0,0.45)); }
+      .badge { position: absolute; left: 60px; top: 262px; display: flex; align-items: stretch; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.35)); }
+      .badge .n { background: #ff5f6d; color: #111; font-size: 48px; padding: 6px 20px; border: 4px solid #111; border-radius: 16px 0 0 16px; }
+      .badge .t { background: rgba(17,17,20,0.92); font-size: 48px; padding: 6px 26px; border: 4px solid #111; border-left: none; border-radius: 0 16px 16px 0; text-transform: uppercase; }
+      .head { position: absolute; left: 54px; top: 368px; width: 990px; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase;
+        -webkit-text-stroke: 9px #111; paint-order: stroke fill; text-shadow: 0 10px 0 #111, 0 18px 30px rgba(0,0,0,0.45); }
+      .head .l1 { font-size: 106px; white-space: nowrap; color: #fff; }
+      .head .l1 em { font-style: normal; color: #ffd43b; }
+      .head .l2 { font-size: 106px; white-space: nowrap; margin-top: 10px; }
+      .head .l2 b { color: #3ddc84; font-weight: 400; }
+      .stat { position: absolute; left: 50px; width: 420px; background: #fff; color: #111; border: 6px solid #111; border-radius: 24px; box-shadow: 10px 10px 0 #111; padding: 18px 24px 20px; }
+      .stat .v { font-size: 92px; line-height: 1; }
+      .stat .k { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 34px; line-height: 1.15; margin-top: 8px; }
+      #a { top: 880px; transform: rotate(-3deg); } #a .v { color: #2bb673; }
+      #b { top: 1190px; transform: rotate(2deg); } #b .v { color: #e5484d; }
+      .src { position: absolute; left: 50px; top: 1560px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 26px; color: #111; background: rgba(255,255,255,0.8); padding: 4px 12px; border-radius: 10px; }
+      .handle { position: absolute; left: 50%; top: 1700px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; background: rgba(17,17,20,0.88); border: 3px solid #fff; border-radius: 50px; padding: 6px 30px 6px 6px; }
+      .handle img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #fff; background: #ffd43b; }
+      .handle span { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 36px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="1" data-track-index="0">
+        <div id="glow"></div>
+        <img id="char" src="assets/ngeledek.png" alt="" />
+        <div class="badge"><span class="n">AI</span><span class="t">YouTube</span></div>
+        <div class="head"><div class="l1">Konten AI<br><em>dilarang?</em></div><div class="l2"><b style="color:#ff5f6d">Setengah</b><br><b style="color:#ff5f6d">benar</b></div></div>
+        <div id="a" class="stat"><div class="v">BOLEH</div><div class="k">AI buat karya &amp; karakter sendiri</div></div>
+        <div id="b" class="stat"><div class="v">STOP</div><div class="k">template massal tanpa sudut pandang</div></div>
+        <div class="src">Sumber: kebijakan monetisasi YouTube</div>
+        <div class="handle"><img src="assets/avatar.png" alt="" /><span>@arsyacassano</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#char", { y: 0 }, { y: -4, duration: 1, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

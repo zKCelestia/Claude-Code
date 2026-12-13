@@ -1,0 +1,466 @@
+{
+ "style": "v2",
+ "audio": "assets/narasi.mp3",
+ "audio_duration": 80.93,
+ "words": "data/whisper.json",
+ "handle": "@arsyacassano",
+ "avatar": "assets/avatar.png",
+ "poses": {
+  "dadah2": "assets/pose/dadah2.png",
+  "facepalm": "assets/pose/facepalm.png",
+  "kaget": "assets/pose/kaget.png",
+  "lirik": "assets/pose/lirik.png",
+  "mikir": "assets/pose/mikir.png",
+  "ngeledek": "assets/pose/ngeledek.png",
+  "nunjuk": "assets/pose/nunjuk.png",
+  "serius": "assets/pose/serius.png",
+  "shock": "assets/pose/shock.png",
+  "smug": "assets/pose/smug.png",
+  "tunjuk": "assets/pose/tunjuk.png",
+  "what": "assets/pose/what.png"
+ },
+ "music": {
+  "src": "assets/music.mp3",
+  "duration": 96.5,
+  "volume": 0.11,
+  "fade_out": 2.0
+ },
+ "chapters": [
+  {
+   "title": "Setengah benar",
+   "label": "Hook",
+   "layout": "hero",
+   "bg": "#121318",
+   "desk": "#ffd43b",
+   "wipe": "#ffd43b",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,110,80,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #fff0a0 0%, #ffb72e 100%)",
+   "narration": "Katanya konten AI nggak bisa monetisasi di YouTube. Setengah benar. Yang dilarang bukan AI-nya, tapi konten yang kelihatan diproduksi massal.",
+   "card": [
+    {
+     "type": "slam",
+     "text": "Konten AI [r]dilarang?[/r]",
+     "size": 96,
+     "at": "Katanya"
+    },
+    {
+     "type": "slam",
+     "text": "[y]Setengah benar[/y]",
+     "size": 96,
+     "at": "Setengah"
+    },
+    {
+     "type": "slam",
+     "text": "Musuhnya: [r]produksi massal[/r]",
+     "size": 60,
+     "at": "diproduksi"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "kaget",
+     "shake": true
+    },
+    {
+     "at": "Setengah",
+     "pose": "ngeledek"
+    }
+   ],
+   "meme": [
+    {
+     "at": "Yang",
+     "hold": 1.3,
+     "pose": "ngeledek",
+     "top": "KONTEN AI DILARANG",
+     "bottom": "KATA SIAPA, BESTIE"
+    }
+   ]
+  },
+  {
+   "title": "AI masih boleh",
+   "label": "Kebijakan YouTube",
+   "layout": "split",
+   "bg": "#121318",
+   "desk": "#2f6bff",
+   "wipe": "#2f6bff",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(140,255,230,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #c7e4ff 0%, #4a90ff 100%)",
+   "narration": "YouTube sendiri bilang channel yang pakai AI tetap bisa monetisasi. AI buat visualin karakter dan cerita buatan lu sendiri itu contoh yang dibolehkan.",
+   "card": [
+    {
+     "type": "check",
+     "n": "1",
+     "text": "AI tetap boleh",
+     "at": "tetap"
+    },
+    {
+     "type": "check",
+     "n": "2",
+     "text": "Karakter buatan sendiri",
+     "at": "karakter"
+    },
+    {
+     "type": "check",
+     "n": "3",
+     "text": "Cerita buatan sendiri",
+     "at": "cerita"
+    },
+    {
+     "type": "small",
+     "text": "Contoh yang dibolehkan di kebijakan monetisasi YouTube.",
+     "at": "contoh"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "nunjuk"
+    },
+    {
+     "at": "visualin",
+     "pose": "smug"
+    }
+   ]
+  },
+  {
+   "title": "Template yang kena",
+   "label": "Nggak dibayar",
+   "layout": "split",
+   "bg": "#121318",
+   "desk": "#e5484d",
+   "wipe": "#e5484d",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,210,90,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #ffd0d3 0%, #ff5f6d 100%)",
+   "narration": "Yang nggak dibayar itu video template generik, repetitif, cuma ganti topik, tanpa sudut pandang kreatornya. Kayak pabrik, tapi isinya angin.",
+   "card": [
+    {
+     "type": "row",
+     "label": "Template",
+     "value": "[r]generik[/r]",
+     "at": "template"
+    },
+    {
+     "type": "row",
+     "label": "Isi",
+     "value": "[r]repetitif[/r]",
+     "at": "repetitif"
+    },
+    {
+     "type": "row",
+     "label": "Sudut pandang",
+     "value": "[r]nggak ada[/r]",
+     "at": "sudut"
+    },
+    {
+     "type": "illus",
+     "src": "assets/illus_pabrik.png",
+     "at": "Kayak"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "Kayak",
+     "pose": "facepalm"
+    }
+   ],
+   "meme": [
+    {
+     "at": "angin",
+     "hold": 1.3,
+     "pose": "facepalm",
+     "top": "SERATUS VIDEO SEHARI",
+     "bottom": "ISINYA SAMA SEMUA"
+    }
+   ]
+  },
+  {
+   "title": "Ahli gadungan",
+   "label": "Persona AI",
+   "layout": "classic",
+   "bg": "#121318",
+   "desk": "#8247e5",
+   "wipe": "#8247e5",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,140,220,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #dcc6ff 0%, #9b6bff 100%)",
+   "narration": "Persona AI yang ngaku ahli manusia buat nasihat keuangan, kesehatan, hukum, atau politik juga nggak bisa monetisasi. AI-nya boleh tampil, ngaku-ngakunya yang jangan.",
+   "card": [
+    {
+     "type": "row",
+     "label": "Persona AI",
+     "value": "🤖",
+     "at": "Persona"
+    },
+    {
+     "type": "row",
+     "label": "Ngaku",
+     "value": "[r]ahli manusia[/r]",
+     "at": "ahli"
+    },
+    {
+     "type": "small",
+     "text": "Topik: keuangan, kesehatan, hukum, politik",
+     "at": "keuangan"
+    },
+    {
+     "type": "stamp",
+     "text": "NGGAK BISA MONETISASI",
+     "at": "monetisasi"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "AI-nya",
+     "pose": "ngeledek"
+    }
+   ]
+  },
+  {
+   "title": "Musik yang dipotong",
+   "label": "Musik full AI",
+   "layout": "split",
+   "bg": "#121318",
+   "desk": "#2bb673",
+   "wipe": "#2bb673",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,240,120,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #c4f7dc 0%, #33c48b 100%)",
+   "narration": "Tanggal 4 Desember 2026, YouTube umumkan royalti langganan Premium dan YouTube Music buat lagu full AI dihentikan bertahap. Iklan masih mungkin, kalau lolos syarat.",
+   "card": [
+    {
+     "type": "row",
+     "label": "Diumumkan",
+     "value": "[y]4 Des 2026[/y]",
+     "at": "Desember"
+    },
+    {
+     "type": "row",
+     "label": "Royalti Premium",
+     "value": "[r]stop bertahap[/r]",
+     "at": "royalti"
+    },
+    {
+     "type": "row",
+     "label": "Iklan",
+     "value": "[g]masih mungkin[/g]",
+     "at": "Iklan"
+    },
+    {
+     "type": "small",
+     "text": "Asal lolos syarat monetisasi. Lagunya nggak dihapus.",
+     "at": "syarat"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "Iklan",
+     "pose": "nunjuk"
+    }
+   ]
+  },
+  {
+   "title": "Label bukan vonis",
+   "label": "Label AI",
+   "layout": "classic",
+   "bg": "#121318",
+   "desk": "#ff8a1f",
+   "wipe": "#ff8a1f",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,200,60,0.5) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #ffd2a3 0%, #ff7f45 100%)",
+   "narration": "Label AI juga bukan vonis mati. YouTube bilang label pengungkapan saja tidak mengubah rekomendasi atau kelayakan video buat menghasilkan uang.",
+   "card": [
+    {
+     "type": "stamp",
+     "text": "BUKAN VONIS MATI",
+     "at": "vonis"
+    },
+    {
+     "type": "row",
+     "label": "Rekomendasi",
+     "value": "[g]tidak berubah[/g]",
+     "at": "rekomendasi"
+    },
+    {
+     "type": "row",
+     "label": "Bisa cuan",
+     "value": "[g]tidak berubah[/g]",
+     "at": "kelayakan"
+    },
+    {
+     "type": "small",
+     "text": "Kata YouTube soal label pengungkapan saja.",
+     "at": "menghasilkan"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "nunjuk"
+    },
+    {
+     "at": "YouTube",
+     "pose": "lirik"
+    }
+   ],
+   "meme": [
+    {
+     "at": "mati",
+     "hold": 1.3,
+     "pose": "kaget",
+     "top": "ADA LABEL AI",
+     "bottom": "LANGSUNG PANIK"
+    }
+   ]
+  },
+  {
+   "title": "Syaratnya naik",
+   "label": "Penutup",
+   "layout": "hero",
+   "bg": "#121318",
+   "desk": "#ffd43b",
+   "wipe": "#ffd43b",
+   "bg_css": "radial-gradient(circle at 16% 20%, rgba(255,255,255,0.6) 0, rgba(255,255,255,0) 380px), radial-gradient(circle at 88% 78%, rgba(255,110,80,0.45) 0, rgba(255,255,255,0) 560px), radial-gradient(rgba(255,255,255,0.38) 3px, transparent 3.6px) 0 0/46px 46px, linear-gradient(165deg, #fff0a0 0%, #ffb72e 100%)",
+   "narration": "Tapi pintunya makin sempit. Mulai 1 Februari 2027, pendaftar baru butuh 8 ribu jam tayang atau 20 juta views Shorts. Jadi pertanyaannya: konten lu pakai AI buat berkarya, atau cuma buat produksi massal? Tulis di komentar.",
+   "card": [
+    {
+     "type": "slam",
+     "text": "Mulai [y]1 Feb 2027[/y]",
+     "size": 80,
+     "at": "Februari"
+    },
+    {
+     "type": "slam",
+     "text": "khusus pendaftar baru YPP",
+     "size": 40,
+     "at": "pendaftar",
+     "sfx": "none"
+    },
+    {
+     "type": "slam",
+     "text": "[y]8.000[/y] jam tayang",
+     "size": 80,
+     "at": "jam"
+    },
+    {
+     "type": "slam",
+     "text": "atau [y]20 juta[/y] views Shorts",
+     "size": 68,
+     "at": "juta"
+    },
+    {
+     "type": "slam",
+     "text": "Tulis di komentar 👇",
+     "size": 60,
+     "at": "Tulis",
+     "sfx": "ding"
+    }
+   ],
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "berkarya",
+     "pose": "tunjuk"
+    },
+    {
+     "at": "Tulis",
+     "pose": "dadah2"
+    }
+   ]
+  }
+ ],
+ "sfx_pack": {
+  "slam": {
+   "kind": "hit",
+   "ext": ".mp3",
+   "dur": 0.63,
+   "volume": 0.85
+  },
+  "stamp": {
+   "kind": "hit",
+   "ext": ".mp3",
+   "dur": 0.63,
+   "volume": 0.85
+  },
+  "person": {
+   "kind": "swish",
+   "ext": ".mp3",
+   "dur": 0.52,
+   "volume": 0.6
+  },
+  "pop": {
+   "kind": "pop2",
+   "ext": ".mp3",
+   "dur": 0.4,
+   "volume": 0.9
+  },
+  "check": {
+   "kind": "tick",
+   "ext": ".mp3",
+   "dur": 0.45,
+   "volume": 0.9
+  },
+  "badge": {
+   "kind": "levelup",
+   "ext": ".mp3",
+   "dur": 0.84,
+   "volume": 0.7
+  },
+  "scratch": {
+   "kind": "scratch2",
+   "ext": ".mp3",
+   "dur": 1.0,
+   "volume": 0.85
+  },
+  "scratch_win": {
+   "kind": "kaching",
+   "ext": ".mp3",
+   "dur": 1.04,
+   "volume": 0.6
+  },
+  "meter": {
+   "kind": "pop2",
+   "ext": ".mp3",
+   "dur": 0.4,
+   "volume": 0.9
+  },
+  "meter_fill": {
+   "kind": "riser",
+   "ext": ".mp3",
+   "dur": 1.23,
+   "volume": 0.55
+  },
+  "chapter": {
+   "kind": "swish",
+   "ext": ".mp3",
+   "dur": 0.52,
+   "volume": 0.7
+  },
+  "shake": {
+   "kind": "sting",
+   "ext": ".mp3",
+   "dur": 1.04,
+   "volume": 0.55
+  },
+  "meme": {
+   "kind": "boom",
+   "ext": ".wav",
+   "dur": 1.0,
+   "volume": 0.8
+  },
+  "cta": {
+   "kind": "ding",
+   "ext": ".mp3",
+   "dur": 0.52,
+   "volume": 0.85
+  }
+ },
+ "pose_fit": "auto"
+}
