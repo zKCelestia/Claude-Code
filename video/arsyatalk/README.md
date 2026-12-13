@@ -58,6 +58,7 @@ Tempel file ini di awal sesi baru (Claude Duet, Claude.ai, Claude Code) supaya a
 | Capek Jadi Kuat Terus | 56,8 s | latar mulai dibuat bervariasi |
 | LDR: Rindu Itu Tidak Berat Saat Video Call | 60,4 s | layar terbelah 2 kota |
 | Quarter Life Crisis Umur 20 | 62,9 s | 545 kredit |
+| Akhir Tahun, Resolusi Gagal | 58,1 s | 513 kredit, `gen_resolusi.py` |
 
 ## Alat teknis (kalau lanjut di Claude Code)
 - Animasi dibuat dengan **HyperFrames** (HTML/SVG + GSAP dirender jadi MP4), lewat generator Python: `hfkit.py`, `cast.py`, `gen_qlc.py` (template terbaru).
