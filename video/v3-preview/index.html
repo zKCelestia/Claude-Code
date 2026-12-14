@@ -33,7 +33,10 @@
 .btn{margin-top:30px;height:96px;border-radius:24px;background:var(--ink);color:#fff;font-weight:700;font-size:34px;display:flex;align-items:center;justify-content:center}
 .yt{width:64px;height:46px;border-radius:12px;background:var(--red);display:flex;align-items:center;justify-content:center}
 .yt:after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
-.chr{position:absolute}
+.cw{position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(.88);transform-origin:50% 0}
+#chr{position:absolute;left:-40px;top:1060px;width:616px;height:1100px;transform-origin:50% 100%}
+#chr div{position:absolute;left:0;top:0;width:616px;height:1100px;transform-origin:50% 100%}
+#chr img{position:absolute;left:0;top:0;width:616px;height:1100px;opacity:0}
 .stamp{position:absolute;padding:14px 34px;border:7px solid var(--red);color:var(--red);font-weight:800;font-size:54px;border-radius:18px;background:rgba(255,255,255,.92);letter-spacing:.02em}
 .th{width:136px;height:92px;border-radius:16px;background:linear-gradient(135deg,#7c8784,#a9b3b0);position:relative;overflow:hidden}
 .th b{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.85)}
@@ -75,7 +78,7 @@
 
   <!-- A: hook 0-3.45 -->
   <div id="sA" class="clip full" data-start="0" data-duration="3.45" data-track-index="2">
-    <div class="cam" id="camA">
+    <div class="cam" id="camA"><div class="cw">
       <div class="card" id="cA" style="top:720px">
         <div class="ttl"><span class="yt"></span>Monetisasi channel</div>
         <div class="mono" style="margin-top:12px">Status · pengajuan</div>
@@ -83,13 +86,12 @@
         <div class="row"><span>Kelayakan</span><span class="chip r" id="aRes" style="opacity:0">✕ Nggak bisa?</span></div>
         <div class="btn" id="aBtn">Ajukan monetisasi</div>
       </div>
-      <img class="chr" id="chA" src="assets/pose/kaget.png" style="left:700px;top:1300px;height:800px">
-    </div>
+    </div></div>
   </div>
 
   <!-- B: setengah benar 3.45-4.9 -->
   <div id="sB" class="clip full" data-start="3.45" data-duration="1.45" data-track-index="2">
-    <div class="cam" id="camB">
+    <div class="cam" id="camB"><div class="cw">
       <div class="card" id="cB" style="top:650px;left:190px;width:700px;padding:36px 40px;text-align:center">
         <div class="mono">Klaim "AI dilarang"</div>
         <svg width="520" height="290" viewBox="0 0 520 290" style="margin-top:8px">
@@ -99,13 +101,12 @@
         <div style="margin-top:-120px;font-weight:800;font-size:96px"><span id="gNum">0</span>%</div>
         <div class="chip g" style="margin-top:10px">BENAR</div>
       </div>
-      <img class="chr" id="chB" src="assets/pose/smug.png" style="left:250px;top:1130px;height:1000px">
-    </div>
+    </div></div>
   </div>
 
   <!-- C: yang dilarang 4.9-9.95 -->
   <div id="sC" class="clip full" data-start="4.9" data-duration="5.05" data-track-index="2">
-    <div class="cam" id="camC">
+    <div class="cam" id="camC"><div class="cw">
       <div class="card" id="cC" style="top:700px">
         <div class="mono">Kebijakan monetisasi</div>
         <div class="ttl" style="margin-top:10px">Yang dibayar vs nggak</div>
@@ -117,13 +118,13 @@
         </div>
         <div class="ring" id="ringC" style="left:28px;top:176px;width:844px;height:112px"></div>
       </div>
-      <div class="stamp" id="stC" style="left:330px;top:1330px;opacity:0">NGGAK DIBAYAR</div>
-    </div>
+      <div class="stamp" id="stC" style="left:430px;top:1300px;opacity:0">NGGAK DIBAYAR</div>
+    </div></div>
   </div>
 
   <!-- D: tetap bisa 9.95-14.6 -->
   <div id="sD" class="clip full" data-start="9.95" data-duration="4.65" data-track-index="2">
-    <div class="cam" id="camD">
+    <div class="cam" id="camD"><div class="cw">
       <div class="card" id="cD" style="top:700px">
         <div class="ttl"><span class="yt"></span>Kebijakan YouTube</div>
         <div class="mono" style="margin-top:12px">Sumber · YouTube Help</div>
@@ -132,8 +133,10 @@
         <div class="bar"><i id="dBar"></i></div>
         <div class="row" style="margin-top:22px"><span style="font-size:40px;font-weight:700">Monetisasi</span><div class="tg" id="tg"><b id="tgb"></b></div></div>
       </div>
-    </div>
+    </div></div>
   </div>
+
+  <div id="chrL" class="clip full" data-start="0" data-duration="14.6" data-track-index="5" data-layout-allow-overlap data-layout-allow-overflow><div id="chr"><div id="chrBreath"><div id="chrSway"><div id="chrTalk"><div id="chrPop"><img id="pz0" src="assets/pose/lirik.png"><img id="pz1" src="assets/pose/what.png"><img id="pz2" src="assets/pose/shock.png"><img id="pz3" src="assets/pose/mikir.png"><img id="pz4" src="assets/pose/smug.png"><img id="pz5" src="assets/pose/serius.png"><img id="pz6" src="assets/pose/nunjuk.png"><img id="pz7" src="assets/pose/lirik.png"><img id="pz8" src="assets/pose/facepalm.png"><img id="pz9" src="assets/pose/dadah2.png"><img id="pz10" src="assets/pose/what.png"><img id="pz11" src="assets/pose/ngeledek.png"><img id="pz12" src="assets/pose/smug.png"></div></div></div></div></div></div>
 
   <div id="hdrL" class="clip full" data-start="0" data-duration="14.6" data-track-index="3" data-layout-allow-overlap>
     <div id="hdr"><div class="pill"><img src="assets/avatar.png">@arsyacassano</div></div>
@@ -158,8 +161,8 @@
   </div>
 
   <div id="curL" class="clip full" data-start="0" data-duration="14.6" data-track-index="4" data-layout-allow-overlap>
-    <div class="rip" id="ripA" style="left:540px;top:1243px"></div>
-    <div class="rip" id="ripD" style="left:885px;top:1302px"></div>
+    <div class="rip" id="ripA" style="left:540px;top:1094px"></div>
+    <div class="rip" id="ripD" style="left:844px;top:1146px"></div>
     <svg id="cur" viewBox="0 0 64 80"><path d="M6 4 L6 66 L22 52 L33 76 L44 71 L33 48 L54 48 Z" fill="#121614" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
   </div>
 
@@ -262,9 +265,7 @@ tl.fromTo("#w0",{opacity:0,filter:"blur(18px)",y:34,scale:1.08},{opacity:1,filte
 
 // A
 tl.from("#cA",{y:140,opacity:0,scale:.94,duration:.55,ease:"power3.out"},0.05);
-tl.fromTo("#chA",{y:520},{y:0,duration:.5,ease:"back.out(1.6)"},0.16);
-tl.to("#chA",{y:620,duration:.35,ease:"power2.in"},3.05);
-tl.fromTo("#cur",{x:980,y:1820},{x:520,y:1225,duration:.9,ease:"power2.inOut"},0.85);
+tl.fromTo("#cur",{x:980,y:1820},{x:520,y:1076,duration:.9,ease:"power2.inOut"},0.85);
 tl.to("#cur",{scale:.84,duration:.08,yoyo:true,repeat:1,transformOrigin:"10% 10%"},1.82);
 tl.to("#aBtn",{scale:.96,duration:.08,yoyo:true,repeat:1},1.82);
 tl.fromTo("#ripA",{scale:.2,opacity:.9},{immediateRender:false,scale:1.3,opacity:0,duration:.45,ease:"power2.out"},1.84);
@@ -275,7 +276,6 @@ tl.to("#cur",{x:1120,y:1500,duration:.6,ease:"power2.in"},2.7);
 tl.from("#cB",{y:120,opacity:0,scale:.92,duration:.4,ease:"power3.out"},3.45);
 tl.to("#gArc",{attr:{"stroke-dashoffset":345.5},duration:.75,ease:"power2.out"},3.6);
 const g={v:0}; tl.to(g,{v:50,duration:.75,ease:"power2.out",onUpdate:()=>{document.getElementById("gNum").textContent=Math.round(g.v)}},3.6);
-tl.fromTo("#chB",{y:700},{y:0,duration:.45,ease:"back.out(1.5)"},3.6);
 // C
 tl.from("#cC",{y:140,opacity:0,scale:.94,duration:.5,ease:"power3.out"},4.92);
 tl.fromTo("#ringC",{opacity:0},{opacity:1,duration:.25},5.3);
@@ -291,7 +291,7 @@ tl.from("#cD",{y:140,opacity:0,scale:.94,duration:.5,ease:"power3.out"},9.97);
 tl.fromTo("#dBar",{scaleX:0},{scaleX:.62,duration:1.4,ease:"power2.inOut"},10.4);
 tl.fromTo("#d1",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.4)"},11.92);
 tl.set("#cur",{x:1120,y:1700},12.2);
-tl.to("#cur",{x:870,y:1290,duration:.9,ease:"power2.inOut"},12.25);
+tl.to("#cur",{x:829,y:1134,duration:.9,ease:"power2.inOut"},12.25);
 tl.to("#cur",{scale:.84,duration:.08,yoyo:true,repeat:1,transformOrigin:"10% 10%"},13.22);
 tl.fromTo("#ripD",{scale:.2,opacity:.9},{immediateRender:false,scale:1.3,opacity:0,duration:.45,ease:"power2.out"},13.24);
 tl.to("#tg",{backgroundColor:"#0e8a63",duration:.2},13.26);
@@ -300,6 +300,118 @@ tl.to("#dBar",{scaleX:1,duration:.4,ease:"power2.out"},13.26);
 tl.set("#dSt",{textContent:"✓ Tetap bisa",className:"chip g"},13.3);
 tl.fromTo("#dSt",{scale:.7},{immediateRender:false,scale:1,duration:.3,ease:"back.out(2.4)"},13.3);
 tl.to("#cur",{x:1120,y:1600,duration:.6,ease:"power2.in"},13.85);
+// karakter
+tl.fromTo("#chr",{y:760},{y:0,duration:.6,ease:"back.out(1.3)"},0.05);
+tl.to("#chr",{x:300,y:90,scale:1.14,duration:.45,ease:"power3.out"},3.5);
+tl.to("#chr",{x:0,y:0,scale:1,duration:.45,ease:"power3.inOut"},4.86);
+tl.to("#chr",{y:60,duration:.45,ease:"power3.inOut"},9.95);
+tl.fromTo("#chrBreath",{scaleX:1,scaleY:1},{scaleX:.992,scaleY:1.018,duration:.8,yoyo:true,repeat:17,ease:"sine.inOut"},0);
+tl.fromTo("#chrSway",{rotation:-1.4},{rotation:1.4,duration:1.5,yoyo:true,repeat:9,ease:"sine.inOut"},0);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},0.000);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},0.070);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},0.532);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},0.602);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},0.887);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},0.957);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},1.242);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},1.312);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},1.419);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},1.489);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},1.774);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},1.844);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},2.661);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},2.731);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},2.838);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},2.908);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},3.763);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},3.833);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},4.265);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},4.335);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},5.097);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},5.167);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},5.293);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},5.363);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},5.878);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},5.948);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},6.268);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},6.338);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},7.081);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},7.151);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},7.412);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},7.482);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},7.744);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},7.814);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},7.910);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},7.980);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},8.573);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},8.643);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},9.237);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},9.307);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},10.186);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},10.256);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},10.527);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},10.597);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},11.038);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},11.108);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},11.379);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},11.449);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},11.721);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},11.791);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},11.891);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},11.961);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},12.232);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},12.302);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},12.573);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},12.643);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},12.914);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},12.984);
+tl.to("#chrTalk",{y:-11,duration:.07,ease:"power2.out"},13.255);
+tl.to("#chrTalk",{y:0,duration:.11,ease:"power2.in"},13.325);
+tl.set("#pz0",{opacity:1},0.0);
+tl.set("#pz1",{opacity:1},1.22);
+tl.set("#pz0",{opacity:0},1.22);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},1.22);
+tl.set("#pz2",{opacity:1},1.75);
+tl.set("#pz1",{opacity:0},1.75);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},1.75);
+tl.to("#chrPop",{y:-46,duration:.12,ease:"power2.out"},1.75);
+tl.to("#chrPop",{y:0,duration:.22,ease:"bounce.out"},1.87);
+tl.set("#pz3",{opacity:1},2.64);
+tl.set("#pz2",{opacity:0},2.64);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},2.64);
+tl.set("#pz4",{opacity:1},3.74);
+tl.set("#pz3",{opacity:0},3.74);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},3.74);
+tl.set("#pz5",{opacity:1},5.08);
+tl.set("#pz4",{opacity:0},5.08);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},5.08);
+tl.set("#pz6",{opacity:1},5.86);
+tl.set("#pz5",{opacity:0},5.86);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},5.86);
+tl.set("#pz7",{opacity:1},7.06);
+tl.set("#pz6",{opacity:0},7.06);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},7.06);
+tl.set("#pz8",{opacity:1},8.55);
+tl.set("#pz7",{opacity:0},8.55);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},8.55);
+tl.to("#chrPop",{y:-46,duration:.12,ease:"power2.out"},8.55);
+tl.to("#chrPop",{y:0,duration:.22,ease:"bounce.out"},8.67);
+tl.set("#pz9",{opacity:1},10.17);
+tl.set("#pz8",{opacity:0},10.17);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},10.17);
+tl.set("#pz10",{opacity:1},11.7);
+tl.set("#pz9",{opacity:0},11.7);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},11.7);
+tl.set("#pz11",{opacity:1},12.55);
+tl.set("#pz10",{opacity:0},12.55);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},12.55);
+tl.to("#chrPop",{y:-46,duration:.12,ease:"power2.out"},12.55);
+tl.to("#chrPop",{y:0,duration:.22,ease:"bounce.out"},12.67);
+tl.set("#pz12",{opacity:1},13.24);
+tl.set("#pz11",{opacity:0},13.24);
+tl.fromTo("#chrPop",{scaleX:1.07,scaleY:.92},{scaleX:1,scaleY:1,duration:.5,ease:"elastic.out(1,0.45)",immediateRender:false},13.24);
+tl.to("#chrPop",{rotation:3,duration:.05,yoyo:true,repeat:5},1.85);
+tl.to("#chrPop",{rotation:-2.5,duration:.06,yoyo:true,repeat:3},9.28);
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;
 </script>
