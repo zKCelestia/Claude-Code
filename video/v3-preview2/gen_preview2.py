@@ -280,6 +280,7 @@ HTML = f'''<!doctype html>
 </style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
+  <img id="bg" class="clip full" src="assets/bg.png" data-start="0" data-duration="{DUR}" data-track-index="0">
   <div id="pts" class="clip full" data-start="0" data-duration="{DUR}" data-track-index="1">
       {pt_h}
   </div>
