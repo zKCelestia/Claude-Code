@@ -45,7 +45,7 @@ MODE GABUNGAN ("look": "gabungan", disetujui bos 15 Des 2026; acuan preview-gaya
                 "sfx": [["pop2.mp3", "@[kata]+.1", 0.6]]}
     Penanda waktu di js/sfx: @[frasa] = awal frasa di narasi adegan, @0 = awal adegan, @1 = akhir adegan.
     Helper gambar: video/explainer/v3_illus.py. ID elemen harus unik per video.
-  - meme reaksi: "meme": {"at": "frasa", "top": "TEKS ATAS", "bottom": "TEKS BAWAH", "pose": "kaget", "dur": 2.2}
+  - meme reaksi (MATI default sejak 15 Des, bos bilang ganggu; nyalakan hanya dengan spec "meme_card": true): "meme": {"at": "frasa", "top": "TEKS ATAS", "bottom": "TEKS BAWAH", "pose": "kaget", "dur": 2.2}
   - posisi karakter per adegan: "chr_x", "chr_y" (bawaan gabungan: x 0, y 120).
 """
 from __future__ import annotations
@@ -521,7 +521,8 @@ def build(spec_path: Path) -> Path:
             scene_html.append(f'<div id="{sid}" class="clip full" data-start="{f3(t0)}" data-duration="{f3(t1 - t0)}" data-track-index="2">'
                               f'<div class="cam" id="cam{sid}"><div class="cw">{inner}</div></div></div>')
         chr_y = sc.spec.get("chr_y", chr_y)
-        if sc.spec.get("meme"):
+        # Kartu meme pop-up dimatikan (bos 15 Des: "ganggu"); hanya jalan kalau spec "meme_card": true.
+        if sc.spec.get("meme") and spec.get("meme_card") is True:
             mh, mjs, mpose, mt = meme(k, sc, t0, t1, sfx)
             # salinan per meme: img sama dengan pose karakter bikin lint duplicate_media
             shutil.copyfile(proj / "assets" / "pose_v3" / f"{mpose}.png", proj / "assets" / "pose_v3" / f"meme{k}.png")
