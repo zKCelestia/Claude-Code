@@ -1,0 +1,636 @@
+{
+ "style": "v3",
+ "audio": "../yt-ai-monetisasi/assets/narasi.mp3",
+ "audio_duration": 80.93,
+ "words": "../yt-ai-monetisasi/data/whisper.json",
+ "handle": "@arsyacassano",
+ "avatar": "../yt-ai-monetisasi/assets/avatar.png",
+ "poses": {
+  "dadah2": "../yt-ai-monetisasi/assets/pose/dadah2.png",
+  "facepalm": "../yt-ai-monetisasi/assets/pose/facepalm.png",
+  "kaget": "../yt-ai-monetisasi/assets/pose/kaget.png",
+  "lirik": "../yt-ai-monetisasi/assets/pose/lirik.png",
+  "mikir": "../yt-ai-monetisasi/assets/pose/mikir.png",
+  "ngeledek": "../yt-ai-monetisasi/assets/pose/ngeledek.png",
+  "nunjuk": "../yt-ai-monetisasi/assets/pose/nunjuk.png",
+  "serius": "../yt-ai-monetisasi/assets/pose/serius.png",
+  "shock": "../yt-ai-monetisasi/assets/pose/shock.png",
+  "smug": "../yt-ai-monetisasi/assets/pose/smug.png",
+  "tunjuk": "../yt-ai-monetisasi/assets/pose/tunjuk.png",
+  "what": "../yt-ai-monetisasi/assets/pose/what.png"
+ },
+ "music": {
+  "src": "../yt-ai-monetisasi/assets/music.mp3",
+  "volume": 0.07,
+  "fade_out": 2.0
+ },
+ "accent": {
+  "red": [
+   "dilarang",
+   "massal.",
+   "massal?",
+   "jangan.",
+   "dihentikan",
+   "sempit.",
+   "mati.",
+   "generik,",
+   "repetitif,",
+   "angin."
+  ],
+  "green": [
+   "benar.",
+   "tetap",
+   "dibolehkan.",
+   "mungkin,",
+   "berkarya,"
+  ],
+  "glow": [
+   "komentar."
+  ]
+ },
+ "scenes": [
+  {
+   "narration": "Katanya konten AI nggak bisa monetisasi di YouTube.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "lirik"
+    },
+    {
+     "at": "AI",
+     "pose": "what"
+    },
+    {
+     "at": "monetisasi",
+     "pose": "shock",
+     "shake": true
+    }
+   ],
+   "card": {
+    "title": "Monetisasi channel",
+    "icon": "yt",
+    "sub": "Status · pengajuan",
+    "items": [
+     {
+      "type": "row",
+      "text": "Isi konten",
+      "chip": "✦ dibuat pakai AI",
+      "tone": "n",
+      "at": "konten"
+     },
+     {
+      "type": "button",
+      "text": "Ajukan monetisasi",
+      "at": "monetisasi",
+      "chip": "✕ Nggak bisa?",
+      "tone": "r"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Setengah benar.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "benar.",
+     "pose": "smug"
+    }
+   ],
+   "card": {
+    "items": [
+     {
+      "type": "gauge",
+      "pct": 50,
+      "label": "Klaim \"AI dilarang\"",
+      "chip": "BENAR",
+      "tone": "g",
+      "at": "Setengah"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Yang dilarang bukan AI-nya, tapi konten yang kelihatan diproduksi massal.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "tapi",
+     "pose": "nunjuk"
+    },
+    {
+     "at": "massal.",
+     "pose": "facepalm"
+    }
+   ],
+   "card": {
+    "title": "Yang dibayar vs nggak",
+    "sub": "Kebijakan monetisasi",
+    "items": [
+     {
+      "type": "row",
+      "text": "🤖 Pakai AI",
+      "chip": "✓ Boleh",
+      "tone": "g",
+      "at": "bukan"
+     },
+     {
+      "type": "thumbs",
+      "n": 5,
+      "label": "produksi massal",
+      "chip": "✕ Ini yang kena",
+      "tone": "r",
+      "at": "konten"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "YouTube sendiri bilang channel yang pakai AI tetap bisa monetisasi.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "nunjuk"
+    },
+    {
+     "at": "tetap",
+     "pose": "smug"
+    }
+   ],
+   "card": {
+    "title": "Kebijakan YouTube",
+    "icon": "yt",
+    "sub": "Sumber · YouTube Help",
+    "items": [
+     {
+      "type": "row",
+      "text": "Channel pakai AI",
+      "chip": "✓ Tetap bisa",
+      "tone": "g",
+      "at": "tetap"
+     },
+     {
+      "type": "toggle",
+      "label": "Monetisasi",
+      "at": "monetisasi."
+     }
+    ]
+   }
+  },
+  {
+   "narration": "AI buat visualin karakter dan cerita buatan lu sendiri itu contoh yang dibolehkan.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "lirik"
+    },
+    {
+     "at": "cerita",
+     "pose": "nunjuk"
+    },
+    {
+     "at": "dibolehkan.",
+     "pose": "smug"
+    }
+   ],
+   "card": {
+    "title": "Contoh yang dibolehkan",
+    "icon": "✅",
+    "items": [
+     {
+      "type": "row",
+      "text": "🎨 Visual pakai AI",
+      "chip": "✓",
+      "tone": "g",
+      "at": "visualin"
+     },
+     {
+      "type": "row",
+      "text": "🧍 Karakter buatan sendiri",
+      "chip": "✓",
+      "tone": "g",
+      "at": "karakter"
+     },
+     {
+      "type": "row",
+      "text": "📖 Cerita buatan sendiri",
+      "chip": "✓",
+      "tone": "g",
+      "at": "cerita"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Yang nggak dibayar itu video template generik, repetitif, cuma ganti topik, tanpa sudut pandang kreatornya.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "repetitif,",
+     "pose": "what"
+    },
+    {
+     "at": "tanpa",
+     "pose": "mikir"
+    }
+   ],
+   "card": {
+    "title": "Yang nggak dibayar",
+    "icon": "💸",
+    "sub": "Kebijakan monetisasi",
+    "items": [
+     {
+      "type": "row",
+      "text": "📋 Template generik",
+      "chip": "✕",
+      "tone": "r",
+      "at": "template"
+     },
+     {
+      "type": "row",
+      "text": "🔁 Repetitif, ganti topik doang",
+      "chip": "✕",
+      "tone": "r",
+      "at": "repetitif,"
+     },
+     {
+      "type": "row",
+      "text": "👤 Tanpa sudut pandang kreator",
+      "chip": "✕",
+      "tone": "r",
+      "at": "sudut"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Kayak pabrik, tapi isinya angin.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "facepalm"
+    },
+    {
+     "at": "angin.",
+     "pose": "ngeledek"
+    }
+   ],
+   "card": {
+    "title": "Pabrik konten",
+    "icon": "🏭",
+    "items": [
+     {
+      "type": "thumbs",
+      "n": 5,
+      "label": "isinya: angin",
+      "chip": "✕ Kosong",
+      "tone": "r",
+      "at": "Kayak"
+     },
+     {
+      "type": "stamp",
+      "text": "NGGAK DIBAYAR",
+      "at": "angin."
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Persona AI yang ngaku ahli manusia buat nasihat keuangan, kesehatan, hukum, atau politik juga nggak bisa monetisasi.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "ahli",
+     "pose": "what"
+    },
+    {
+     "at": "juga",
+     "pose": "shock"
+    }
+   ],
+   "card": {
+    "title": "Persona AI ngaku ahli",
+    "icon": "🎭",
+    "sub": "Nasihat soal",
+    "items": [
+     {
+      "type": "row",
+      "text": "💰 Keuangan",
+      "chip": "✕",
+      "tone": "r",
+      "at": "keuangan,"
+     },
+     {
+      "type": "row",
+      "text": "🩺 Kesehatan",
+      "chip": "✕",
+      "tone": "r",
+      "at": "kesehatan,"
+     },
+     {
+      "type": "row",
+      "text": "⚖️ Hukum",
+      "chip": "✕",
+      "tone": "r",
+      "at": "hukum,"
+     },
+     {
+      "type": "row",
+      "text": "🗳️ Politik",
+      "chip": "✕",
+      "tone": "r",
+      "at": "politik"
+     },
+     {
+      "type": "stamp",
+      "text": "NGGAK BISA MONETISASI",
+      "at": "nggak"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "AI-nya boleh tampil, ngaku-ngakunya yang jangan.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "smug"
+    },
+    {
+     "at": "jangan.",
+     "pose": "ngeledek"
+    }
+   ],
+   "card": {
+    "title": "Bedanya",
+    "sub": "Persona AI",
+    "items": [
+     {
+      "type": "row",
+      "text": "🤖 AI tampil di video",
+      "chip": "✓ Boleh",
+      "tone": "g",
+      "at": "boleh"
+     },
+     {
+      "type": "row",
+      "text": "🎓 Ngaku ahli manusia",
+      "chip": "✕ Jangan",
+      "tone": "r",
+      "strike": true,
+      "at": "ngaku-ngakunya"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Tanggal 4 Desember 2026, YouTube umumkan royalti langganan Premium dan YouTube Music buat lagu full AI dihentikan bertahap.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "royalti",
+     "pose": "serius"
+    },
+    {
+     "at": "dihentikan",
+     "pose": "what"
+    }
+   ],
+   "card": {
+    "title": "Musik full AI",
+    "icon": "🎵",
+    "sub": "Pengumuman · 4 Des 2026",
+    "items": [
+     {
+      "type": "row",
+      "text": "Royalti Premium",
+      "chip": "✕ Dihentikan",
+      "tone": "r",
+      "at": "dihentikan"
+     },
+     {
+      "type": "row",
+      "text": "Royalti YouTube Music",
+      "chip": "✕ Dihentikan",
+      "tone": "r",
+      "at": "bertahap."
+     },
+     {
+      "type": "text",
+      "text": "Dihentikan bertahap, bukan langsung."
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Iklan masih mungkin, kalau lolos syarat.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "nunjuk"
+    },
+    {
+     "at": "syarat.",
+     "pose": "smug"
+    }
+   ],
+   "card": {
+    "title": "Musik full AI",
+    "icon": "🎵",
+    "items": [
+     {
+      "type": "row",
+      "text": "📺 Iklan",
+      "chip": "✓ Masih mungkin",
+      "tone": "g",
+      "at": "mungkin,"
+     },
+     {
+      "type": "text",
+      "text": "Asal lolos syarat monetisasi. Lagunya nggak dihapus."
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Label AI juga bukan vonis mati.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "nunjuk"
+    },
+    {
+     "at": "vonis",
+     "pose": "ngeledek"
+    }
+   ],
+   "card": {
+    "title": "Label AI",
+    "icon": "🏷️",
+    "sub": "label pengungkapan",
+    "items": [
+     {
+      "type": "row",
+      "text": "Video berlabel AI",
+      "chip": "terpasang",
+      "tone": "n",
+      "at": "Label"
+     },
+     {
+      "type": "stamp",
+      "text": "BUKAN VONIS MATI",
+      "at": "bukan"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "YouTube bilang label pengungkapan saja tidak mengubah rekomendasi atau kelayakan video buat menghasilkan uang.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "lirik"
+    },
+    {
+     "at": "kelayakan",
+     "pose": "smug"
+    }
+   ],
+   "card": {
+    "title": "Kata YouTube",
+    "icon": "yt",
+    "sub": "Label pengungkapan saja",
+    "items": [
+     {
+      "type": "row",
+      "text": "Rekomendasi",
+      "chip": "✓ Nggak berubah",
+      "tone": "g",
+      "at": "rekomendasi"
+     },
+     {
+      "type": "row",
+      "text": "Kelayakan dapat uang",
+      "chip": "✓ Nggak berubah",
+      "tone": "g",
+      "at": "kelayakan"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Tapi pintunya makin sempit.",
+   "chr": "big",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "sempit.",
+     "pose": "kaget",
+     "shake": true
+    }
+   ]
+  },
+  {
+   "narration": "Mulai 1 Februari 2027, pendaftar baru butuh 8 ribu jam tayang atau 20 juta views Shorts.",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "8",
+     "pose": "shock"
+    },
+    {
+     "at": "20",
+     "pose": "what"
+    }
+   ],
+   "card": {
+    "title": "Syarat YPP baru",
+    "icon": "yt",
+    "sub": "Pendaftar baru · 1 Feb 2027",
+    "items": [
+     {
+      "type": "stat",
+      "value": 8000,
+      "suffix": "",
+      "label": "jam tayang",
+      "at": "8"
+     },
+     {
+      "type": "stat",
+      "value": 20,
+      "suffix": " juta",
+      "label": "atau views Shorts",
+      "at": "20"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Jadi pertanyaannya: konten lu pakai AI buat berkarya, atau cuma buat produksi massal?",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "berkarya,",
+     "pose": "tunjuk"
+    },
+    {
+     "at": "produksi",
+     "pose": "ngeledek"
+    }
+   ],
+   "card": {
+    "title": "Konten lu yang mana?",
+    "items": [
+     {
+      "type": "row",
+      "text": "🎨 AI buat berkarya",
+      "chip": "✓",
+      "tone": "g",
+      "at": "berkarya,"
+     },
+     {
+      "type": "row",
+      "text": "🏭 Cuma produksi massal",
+      "chip": "✕",
+      "tone": "r",
+      "at": "produksi"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Tulis di komentar.",
+   "chr": "big",
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "dadah2"
+    }
+   ]
+  }
+ ]
+}
