@@ -35,6 +35,18 @@ ITEM ("at" = kata/frasa di narasi adegan; kosong = pas kartu masuk):
   {"type":"thumbs","n":5,"label":"template · repetitif","chip":"✕ Nggak dibayar","tone":"r","at":".."}
   {"type":"text","text":"keterangan kecil"}
   {"type":"stamp","text":"NGGAK DIBAYAR","at":".."}           # stempel miring di bawah kartu
+
+MODE GABUNGAN ("look": "gabungan", disetujui bos 15 Des 2026; acuan preview-gaya-v3-acuan2-bg-grid.mp4):
+  - subtitle kotak seleksi (kata aktif di kotak biru, yang lewat abu/warna aksen, yang belum diucap blur)
+    menggantikan judul raksasa. "accent" boleh pakai kelas: red, green, glow, num.
+  - label bab mono di kiri atas: adegan dengan "chapter": "judul" -> "// 01 — judul" (nomor otomatis).
+  - ilustrasi flat garis tebal per adegan (pengganti kartu):
+      "illus": {"html": "<svg ...>", "js": ["tl.from('#a1',{...},@[kata]);", ...],
+                "sfx": [["pop2.mp3", "@[kata]+.1", 0.6]]}
+    Penanda waktu di js/sfx: @[frasa] = awal frasa di narasi adegan, @0 = awal adegan, @1 = akhir adegan.
+    Helper gambar: video/explainer/v3_illus.py. ID elemen harus unik per video.
+  - meme reaksi: "meme": {"at": "frasa", "top": "TEKS ATAS", "bottom": "TEKS BAWAH", "pose": "kaget", "dur": 2.2}
+  - posisi karakter per adegan: "chr_x", "chr_y" (bawaan gabungan: x 0, y 120).
 """
 from __future__ import annotations
 
@@ -53,7 +65,7 @@ from build import align, norm, caption_word  # noqa: E402
 HERE = Path(__file__).parent
 V3 = HERE / "v3_assets"
 SFX_DUR = {"whoosh.wav": 0.6, "pop2.mp3": 0.52, "tick.mp3": 0.52, "ding.mp3": 0.52,
-           "levelup.mp3": 0.84, "stamp.wav": 0.25, "swish.mp3": 0.52}
+           "levelup.mp3": 0.84, "stamp.wav": 0.25, "swish.mp3": 0.52, "scratch2.mp3": 1.04, "hit.mp3": 0.62}
 CARD_TOP = 700          # dalam .cw (skala 0.88)
 CW = 0.88
 CHR_TOP = 1060
@@ -145,6 +157,126 @@ def phrases(tokens, times, accent):
             t_out = times[out[pi + 1][0]][0] - 0.06
             js.append(f'tl.to("#ph{pi}",{{opacity:0,filter:"blur(16px)",y:-26,duration:0.16,ease:"power2.in"}},{f3(t_out)});')
     return "\n        ".join(html_out), "\n".join(js)
+
+
+# ---------- mode gabungan: subtitle kotak seleksi ----------
+
+ACC_COL = {"red": "#e5484d", "green": "#0e8a63", "glow": "#0e8a63", "num": "#b06d00"}
+CAP_GREY = "#9aa39f"
+
+
+def group_words(tokens):
+    out, cur = [], []
+    for i, t in enumerate(tokens):
+        cur.append(i)
+        chars = sum(len(caption_word(tokens[k])) for k in cur)
+        end_punct = bool(re.search(r"[.,!?;:]$", t))
+        nxt_len = len(caption_word(tokens[i + 1])) if i + 1 < len(tokens) else 0
+        if end_punct or len(cur) >= 4 or chars + nxt_len > 22:
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    # satu kata tanpa tanda baca di belakang frasa lain: gabung ke frasa sebelumnya
+    res = []
+    for grp in out:
+        prev_ok = res and not re.search(r"[.!?;:]$", tokens[res[-1][-1]])
+        if len(grp) == 1 and prev_ok and sum(len(caption_word(tokens[k])) for k in res[-1] + grp) <= 28:
+            res[-1] = res[-1] + grp
+        else:
+            res.append(grp)
+    return res
+
+
+def captions_select(tokens, times, accent, total):
+    acc = {norm(w): ACC_COL[cls] for cls, ws in accent.items() for w in ws}
+    groups = group_words(tokens)
+    html_out, js = [], []
+    for pi, idx in enumerate(groups):
+        spans = " ".join(f'<span class="sw" id="c{k}"><span class="sel" id="sl{k}"><i></i><b></b></span>'
+                         f'<span class="tx" id="t{k}">{esc(caption_word(tokens[k]))}</span></span>' for k in idx)
+        html_out.append(f'<div class="cap" id="cp{pi}">{spans}</div>')
+        t_in = max(0.0, times[idx[0]][0] - 0.12)
+        js.append(f'tl.fromTo("#cp{pi}",{{opacity:0,y:14}},{{opacity:1,y:0,duration:.12}},{f3(t_in)});')
+        for k in idx:
+            js.append(f'tl.set("#t{k}",{{color:"{CAP_GREY}",filter:"blur(7px)",opacity:.55}},{f3(t_in)});')
+        for n, k in enumerate(idx):
+            col = acc.get(norm(tokens[k]), "#1f2233")
+            on = max(0.0, times[k][0] - 0.03)
+            js.append(f'tl.to("#t{k}",{{color:"{col}",filter:"blur(0px)",opacity:1,duration:.14}},{f3(on)});')
+            js.append(f'tl.fromTo("#sl{k}",{{opacity:0,scaleX:.6}},{{opacity:1,scaleX:1,duration:.12,ease:"power2.out"}},{f3(on)});')
+            if n + 1 < len(idx):
+                off = times[idx[n + 1]][0] - 0.03
+                js.append(f'tl.to("#t{k}",{{color:"{acc.get(norm(tokens[k]), "#8f8b84")}",duration:.1}},{f3(off)});')
+            elif pi + 1 < len(groups):
+                off = times[groups[pi + 1][0]][0] - 0.15
+            else:
+                off = total - 0.3
+            js.append(f'tl.to("#sl{k}",{{opacity:0,duration:.08}},{f3(off)});')
+        if pi + 1 < len(groups):
+            js.append(f'tl.to("#cp{pi}",{{opacity:0,y:-18,duration:.12}},{f3(times[groups[pi + 1][0]][0] - 0.14)});')
+    return "\n    ".join(html_out), "\n".join(js)
+
+
+def chapters(items):
+    """items: [(t, teks)] -> label mono yang diketik."""
+    h, js = [], []
+    for i, (t, txt) in enumerate(items):
+        full = f"// {i + 1:02d} — {txt}"
+        h.append(f'<div class="chp" id="ch{i}">' + "".join(f'<span id="ch{i}_{j}">{esc(c)}</span>' for j, c in enumerate(full)) + "</div>")
+        for j in range(len(full)):
+            js.append(f'tl.fromTo("#ch{i}_{j}",{{opacity:0}},{{opacity:1,duration:.01}},{f3(t + .05 + j * .022)});')
+        if i + 1 < len(items):
+            js.append(f'tl.to("#ch{i}",{{opacity:0,duration:.1}},{f3(items[i + 1][0] - .02)});')
+    return "\n    ".join(h), "\n".join(js)
+
+
+CUE = re.compile(r"@\[([^\]]+)\]|@0|@1")
+
+
+def cue_sub(text: str, sc: "Scene", t0: float, t1: float) -> str:
+    def rep(m):
+        if m.group(1):
+            return f3(sc.at(m.group(1), t0))
+        return f3(t0 if m.group(0) == "@0" else t1)
+    return CUE.sub(rep, text)
+
+
+def cue_num(expr, sc, t0, t1) -> float:
+    if isinstance(expr, (int, float)):
+        return float(expr)
+    e = cue_sub(expr, sc, t0, t1)
+    if not re.fullmatch(r"[0-9.+\- ]+", e):
+        raise SystemExit(f"waktu sfx tak valid: {expr!r}")
+    return float(eval(e))  # hanya angka dan +/-
+
+
+def illus(sid, sc, t0, t1, sfx):
+    il = sc.spec["illus"]
+    js = [cue_sub(x, sc, t0, t1) for x in il.get("js", [])]
+    for f, t, v in il.get("sfx", []):
+        if f not in SFX_DUR:
+            raise SystemExit(f"sfx tak dikenal: {f}")
+        sfx.append((f, max(0.0, cue_num(t, sc, t0, t1)), v))
+    js.append(f'tl.to("#ill{sid}",{{opacity:0,filter:"blur(10px)",duration:.18,ease:"power2.in"}},{f3(t1 - .18)});')
+    return f'<div class="ill" id="ill{sid}">{il["html"]}</div>', js
+
+
+def meme(k, sc, t0, t1, sfx):
+    m = sc.spec["meme"]
+    t = sc.at(m.get("at"), t0)
+    dur = min(float(m.get("dur", 2.2)), max(0.8, t1 - t + 0.6))
+    mid = f"mm{k}"
+    html_out = (f'<div id="{mid}" class="clip full" data-start="{f3(t)}" data-duration="{f3(dur)}" data-track-index="6" data-layout-allow-overlap style="z-index:60">'
+                f'<div class="mmdim" id="{mid}d"></div><div class="meme" id="{mid}c">'
+                f'<div class="mimg"><img src="assets/pose_v3/meme{k}.png"></div>'
+                f'<div class="mt top">{esc(m["top"])}</div><div class="mt bot">{esc(m["bottom"])}</div></div></div>')
+    js = [f'tl.fromTo("#{mid}d",{{opacity:0}},{{opacity:1,duration:.15}},{f3(t)});',
+          f'tl.fromTo("#{mid}c",{{scale:.4,rotation:-8,opacity:0}},{{scale:1,rotation:-2,opacity:1,duration:.32,ease:"back.out(1.8)"}},{f3(t)});',
+          f'tl.to("#{mid}c",{{scale:.9,opacity:0,duration:.16,ease:"power2.in"}},{f3(t + dur - .18)});',
+          f'tl.to("#{mid}d",{{opacity:0,duration:.16}},{f3(t + dur - .18)});']
+    sfx.append(("scratch2.mp3", t, 0.55))
+    return html_out, js, m["pose"], t
 
 
 # ---------- kartu ----------
@@ -366,20 +498,35 @@ def build(spec_path: Path) -> Path:
     starts = [0.0] + [max(0.0, times[a][0] - 0.15) for a, _ in ranges[1:]]
     ends = starts[1:] + [total]
 
+    gab = spec.get("look") == "gabungan"
     sfx: list = []
-    scene_html, scene_js, moves, pose_ev = [], [], [], []
+    scene_html, scene_js, moves, pose_ev, meme_html, chap = [], [], [], [], [], []
     for k, (sc, t0, t1) in enumerate(zip(scenes, starts, ends)):
         sid = f"s{k}"
         mode = sc.spec.get("chr", "small")
+        if sc.spec.get("chapter"):
+            chap.append((t0, sc.spec["chapter"]))
         if k:
             sfx.append(("whoosh.wav", max(0, t0 - 0.02), 0.4))
         inner, js = "", []
-        chr_y = 0
-        if sc.spec.get("card") and mode != "big":
-            inner, js, bottom = card(sid, sc, t0, t1, sfx)
-            chr_y = int(min(max(0, (bottom - 864) * 1.05 + 864 + 20 - CHR_TOP), 480))
-        scene_html.append(f'<div id="{sid}" class="clip full" data-start="{f3(t0)}" data-duration="{f3(t1 - t0)}" data-track-index="2">'
-                          f'<div class="cam" id="cam{sid}"><div class="cw">{inner}</div></div></div>')
+        chr_y = 120 if gab else 0
+        if sc.spec.get("illus"):
+            ill_html, js = illus(sid, sc, t0, t1, sfx)
+            scene_html.append(f'<div id="{sid}" class="clip full" data-start="{f3(t0)}" data-duration="{f3(t1 - t0)}" data-track-index="2">'
+                              f'<div class="cam" id="cam{sid}">{ill_html}</div></div>')
+        else:
+            if sc.spec.get("card") and mode != "big":
+                inner, js, bottom = card(sid, sc, t0, t1, sfx)
+                chr_y = int(min(max(0, (bottom - 864) * 1.05 + 864 + 20 - CHR_TOP), 480))
+            scene_html.append(f'<div id="{sid}" class="clip full" data-start="{f3(t0)}" data-duration="{f3(t1 - t0)}" data-track-index="2">'
+                              f'<div class="cam" id="cam{sid}"><div class="cw">{inner}</div></div></div>')
+        chr_y = sc.spec.get("chr_y", chr_y)
+        if sc.spec.get("meme"):
+            mh, mjs, mpose, mt = meme(k, sc, t0, t1, sfx)
+            # salinan per meme: img sama dengan pose karakter bikin lint duplicate_media
+            shutil.copyfile(proj / "assets" / "pose_v3" / f"{mpose}.png", proj / "assets" / "pose_v3" / f"meme{k}.png")
+            meme_html.append(mh)
+            js += mjs
         scene_js.append(f'tl.fromTo("#cam{sid}",{{scale:1}},{{scale:1.045,duration:{f3(t1 - t0)},ease:"none"}},{f3(t0)});')
         scene_js += js
         if mode == "big":
@@ -387,7 +534,7 @@ def build(spec_path: Path) -> Path:
         elif mode == "hide":
             moves.append(f'tl.to("#chr",{{x:0,y:900,scale:1,duration:.4,ease:"power3.in"}},{f3(t0 + .05)});')
         else:
-            moves.append(f'tl.to("#chr",{{x:0,y:{chr_y},scale:1,duration:.45,ease:"power3.inOut"}},{f3(t0 + .05)});')
+            moves.append(f'tl.to("#chr",{{x:{sc.spec.get("chr_x", 0)},y:{chr_y},scale:1,duration:.45,ease:"power3.inOut"}},{f3(t0 + .05)});')
         for p in sc.spec.get("poses", []):
             t = sc.at(p.get("at"), t0) if p.get("at") not in (None, "_start") else t0
             if p["pose"] not in spec["poses"]:
@@ -398,7 +545,13 @@ def build(spec_path: Path) -> Path:
     if not pose_ev or pose_ev[0][0] > 0.01:
         pose_ev.insert(0, (0.0, pose_ev[0][1] if pose_ev else next(iter(spec["poses"])), False, False))
 
-    ph_html, ph_js = phrases(tokens, times, spec.get("accent", {}))
+    if gab:
+        ph_html, ph_js = captions_select(tokens, times, spec.get("accent", {}), total)
+        ch_html, ch_js = chapters(chap)
+        ph_html = ch_html + "\n    " + ph_html
+        ph_js = ch_js + "\n" + ph_js
+    else:
+        ph_html, ph_js = phrases(tokens, times, spec.get("accent", {}))
     chr_html, chr_js = character(pose_ev, times, total, moves)
     pt_html, pt_js = particles(total)
 
@@ -413,10 +566,13 @@ def build(spec_path: Path) -> Path:
         audio.append(f'<audio id="sfx{i}" src="assets/sfx/{f}" data-start="{f3(s)}" data-duration="{SFX_DUR[f]}" data-volume="{v}" data-track-index="{9 + i % 3}"></audio>')
 
     page = TEMPLATE.format(
-        total=total, pts=pt_html, scenes="\n  ".join(scene_html), chr=chr_html, avatar=av,
+        total=total, pts=pt_html, scenes="\n  ".join(scene_html), chr=chr_html + "\n  " + "\n  ".join(meme_html), avatar=av,
         handle=esc(spec.get("handle", "")), heads=ph_html, audio="\n  ".join(audio),
         js="\n".join(["// partikel", pt_js, "// adegan", *scene_js, "// judul", ph_js, "// karakter", chr_js]))
     out = proj / "index.html"
+    dup = [k for k, v in __import__("collections").Counter(re.findall(r'id="([^"]+)"', page)).items() if v > 1]
+    if dup:  # id ganda bikin tween nyasar (mis. kursi "ch0" vs label bab "ch0")
+        raise SystemExit(f"id ganda di index.html: {dup[:10]}")
     out.write_text(page)
     for name, body in (("hyperframes.json", json.dumps({"$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
                                                         "paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"},
@@ -482,6 +638,21 @@ TEMPLATE = """<!doctype html>
 .cur{{position:absolute;left:58%;top:40%;width:64px;height:80px;opacity:0;z-index:3}}
 .rip{{position:absolute;left:58%;top:40%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:5px solid var(--mint);opacity:0}}
 .stamp{{position:absolute;padding:14px 34px;border:7px solid var(--red);color:var(--red);font-weight:800;font-size:54px;border-radius:18px;background:rgba(255,255,255,.92);letter-spacing:.02em;white-space:nowrap}}
+.chp{{position:absolute;left:24px;top:-40px;font-family:"Mono",monospace;font-size:32px;color:#6e695f;letter-spacing:.04em}}
+.cap{{position:absolute;left:30px;top:14px;width:900px;text-align:center;font-weight:700;font-size:82px;letter-spacing:-0.03em;line-height:1.16;opacity:0;color:#1f2233}}
+.sw{{position:relative;display:inline-block;padding:0 6px}}
+.tx{{position:relative;z-index:2}}
+.sel{{position:absolute;left:-4px;right:-4px;top:8px;bottom:2px;background:rgba(77,138,240,.16);border:3px solid #4d8af0;border-radius:6px;opacity:0;z-index:1;transform-origin:0 50%}}
+.sel i,.sel b{{position:absolute;width:16px;height:16px;border-radius:50%;background:#4d8af0}}
+.sel i{{left:-9px;top:-9px}} .sel b{{right:-9px;bottom:-9px}}
+.ill{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
+.ill svg{{position:absolute;overflow:visible}}
+.mmdim{{position:absolute;left:0;top:0;width:1080px;height:1920px;background:rgba(20,24,30,.42)}}
+.meme{{position:absolute;left:170px;top:430px;width:740px;height:800px;background:#ffe9a8;border:8px solid #1f2233;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}}
+.mimg{{position:absolute;left:0;top:0;width:740px;height:800px;overflow:hidden}}
+.mimg img{{position:absolute;left:70px;top:70px;width:600px;height:1071px}}
+.mt{{position:absolute;left:20px;width:700px;text-align:center;font-weight:800;font-size:66px;line-height:1.05;color:#fff;text-transform:uppercase;letter-spacing:-0.01em;-webkit-text-stroke:12px #111;paint-order:stroke fill}}
+.mt.top{{top:26px}} .mt.bot{{bottom:30px}}
 #chr{{position:absolute;left:-40px;top:1060px;width:616px;height:1100px;transform-origin:50% 100%}}
 #chr div{{position:absolute;left:0;top:0;width:616px;height:1100px;transform-origin:50% 100%}}
 #chr img{{position:absolute;left:0;top:0;width:616px;height:1100px;opacity:0}}

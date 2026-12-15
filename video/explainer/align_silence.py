@@ -7,7 +7,7 @@ SPOKEN = {"54": "lima puluh empat", "30": "tiga puluh", "86": "delapan puluh ena
           "366": "tiga ratus enam puluh enam", "2030": "dua ribu tiga puluh", "10,88": "sepuluh koma delapan delapan",
           "AI": "e ai", "4": "empat", "1": "satu", "8": "delapan", "20": "dua puluh",
           "2026": "dua ribu dua puluh enam", "2027": "dua ribu dua puluh tujuh", "YouTube": "yutub",
-          "ngaku-ngakunya": "ngaku ngakunya", "AI-nya": "e ai nya", "ASEAN": "a se an", "PDB": "pe de be", "AS": "a es"}
+          "ngaku-ngakunya": "ngaku ngakunya", "AI-nya": "e ai nya", "ASEAN": "a se an", "PDB": "pe de be", "AS": "a es", "SMK": "es em ka", "headline": "hedlain"}
 
 def syl(word):
     w = word.strip(".,?:!")

@@ -1,0 +1,966 @@
+{
+ "style": "v3",
+ "look": "gabungan",
+ "audio": "assets/narasi.mp3",
+ "audio_duration": 86.16,
+ "words": "data/whisper.json",
+ "handle": "@arsyacassano",
+ "avatar": "../yt-ai-monetisasi/assets/avatar.png",
+ "poses": {
+  "dadah2": "../yt-ai-monetisasi/assets/pose/dadah2.png",
+  "facepalm": "../yt-ai-monetisasi/assets/pose/facepalm.png",
+  "kaget": "../yt-ai-monetisasi/assets/pose/kaget.png",
+  "lirik": "../yt-ai-monetisasi/assets/pose/lirik.png",
+  "mikir": "../yt-ai-monetisasi/assets/pose/mikir.png",
+  "ngeledek": "../yt-ai-monetisasi/assets/pose/ngeledek.png",
+  "nunjuk": "../yt-ai-monetisasi/assets/pose/nunjuk.png",
+  "serius": "../yt-ai-monetisasi/assets/pose/serius.png",
+  "shock": "../yt-ai-monetisasi/assets/pose/shock.png",
+  "smug": "../yt-ai-monetisasi/assets/pose/smug.png",
+  "tunjuk": "../yt-ai-monetisasi/assets/pose/tunjuk.png",
+  "what": "../yt-ai-monetisasi/assets/pose/what.png"
+ },
+ "music": {
+  "src": "../yt-ai-monetisasi/assets/music.mp3",
+  "volume": 0.06,
+  "fade_out": 2.0
+ },
+ "accent": {
+  "red": [
+   "nganggur.",
+   "Belum,",
+   "kurang.",
+   "sendiri?",
+   "siapa?",
+   "mengular."
+  ],
+  "green": [
+   "komentar."
+  ],
+  "num": [
+   "sejuta",
+   "satu",
+   "koma",
+   "nol",
+   "tiga",
+   "juta",
+   "delapan",
+   "ratus",
+   "puluh",
+   "ribu",
+   "ribu.",
+   "lima",
+   "sembilan",
+   "tujuh",
+   "dua",
+   "2027.",
+   "persen,",
+   "persen",
+   "dua.",
+   "lima."
+  ]
+ },
+ "scenes": [
+  {
+   "narration": "Lebih dari sejuta sarjana nganggur.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(170,600) scale(1.25)\"><g id=\"q0big\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/><rect x=\"16\" y=\"-96\" width=\"48\" height=\"22\" rx=\"10\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"34\" y=\"-96\" width=\"8\" height=\"22\" fill=\"#e5484d\"/></g></g><g transform=\"translate(300,560) scale(0.92)\"><g id=\"q0\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/><rect x=\"18\" y=\"-92\" width=\"34\" height=\"44\" rx=\"4\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(405,552) scale(0.87)\"><g id=\"q1\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/><rect x=\"18\" y=\"-92\" width=\"34\" height=\"44\" rx=\"4\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(510,544) scale(0.8200000000000001)\"><g id=\"q2\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/><rect x=\"18\" y=\"-92\" width=\"34\" height=\"44\" rx=\"4\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(615,536) scale(0.77)\"><g id=\"q3\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/><rect x=\"18\" y=\"-92\" width=\"34\" height=\"44\" rx=\"4\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(720,528) scale(0.72)\"><g id=\"q4\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/><rect x=\"18\" y=\"-92\" width=\"34\" height=\"44\" rx=\"4\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(825,520) scale(0.67)\"><g id=\"q5\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/><rect x=\"18\" y=\"-92\" width=\"34\" height=\"44\" rx=\"4\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(930,512) scale(0.62)\"><g id=\"q6\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/><rect x=\"18\" y=\"-92\" width=\"34\" height=\"44\" rx=\"4\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(950,300)\"><g id=\"lw\"><rect x=\"-70\" y=\"-60\" width=\"140\" height=\"110\" rx=\"10\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M0 50 L0 190\" stroke=\"#1f2233\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-18\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"22\" fill=\"#e5484d\">LOWONGAN</text><text x=\"0\" y=\"26\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#1f2233\">1</text></g></g><g transform=\"translate(540,70)\"><g id=\"tg1\"><rect x=\"-223.5\" y=\"-28\" width=\"447\" height=\"56\" rx=\"12\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"12.24\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"34\" fill=\"#fff\" letter-spacing=\"2\">1,03 JUTA SARJANA</text></g></g><text id=\"tg1m\" x=\"540\" y=\"140\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">BPS · SAKERNAS MEI 2026</text></svg>",
+    "js": [
+     "tl.from(\"#q0big\",{scale:0,opacity:0,transformOrigin:\"50% 100%\",duration:0.32,ease:\"back.out(2.2)\"},@0+.1);",
+     "tl.from(\"#q0\",{y:80,opacity:0,duration:.3,ease:\"back.out(1.8)\"},@0+0.25);",
+     "tl.from(\"#q1\",{y:80,opacity:0,duration:.3,ease:\"back.out(1.8)\"},@0+0.34);",
+     "tl.from(\"#q2\",{y:80,opacity:0,duration:.3,ease:\"back.out(1.8)\"},@0+0.43);",
+     "tl.from(\"#q3\",{y:80,opacity:0,duration:.3,ease:\"back.out(1.8)\"},@0+0.52);",
+     "tl.from(\"#q4\",{y:80,opacity:0,duration:.3,ease:\"back.out(1.8)\"},@0+0.61);",
+     "tl.from(\"#q5\",{y:80,opacity:0,duration:.3,ease:\"back.out(1.8)\"},@0+0.70);",
+     "tl.from(\"#q6\",{y:80,opacity:0,duration:.3,ease:\"back.out(1.8)\"},@0+0.79);",
+     "tl.from(\"#tg1\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[sejuta]);",
+     "tl.from(\"#tg1m\",{y:20,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[sejuta]+.2);",
+     "tl.from(\"#lw\",{scale:0,opacity:0,transformOrigin:\"50% 100%\",duration:0.32,ease:\"back.out(2.2)\"},@[nganggur.]);",
+     "tl.fromTo(\"#q0big\",{x:-6},{x:6,duration:.05,yoyo:true,repeat:3,immediateRender:false},@[nganggur.]+.2);tl.set(\"#q0big\",{x:0},@[nganggur.]+.2+0.20);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@0+.15",
+      0.5
+     ],
+     [
+      "hit.mp3",
+      "@[sejuta]",
+      0.6
+     ],
+     [
+      "pop2.mp3",
+      "@[nganggur.]",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "sejuta",
+     "pose": "kaget",
+     "shake": true
+    }
+   ],
+   "chapter": "sejuta nganggur"
+  },
+  {
+   "narration": "Empat tahun kuliah, skripsi revisi berkali-kali,",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><text x=\"270\" y=\"170\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"28\" fill=\"#6e695f\" letter-spacing=\"2\">4 TAHUN KULIAH</text><rect id=\"yb0\" x=\"80\" y=\"200\" width=\"95\" height=\"70\" rx=\"10\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"127\" y=\"246\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#fff\">1</text><rect id=\"yb1\" x=\"185\" y=\"200\" width=\"95\" height=\"70\" rx=\"10\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"232\" y=\"246\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#fff\">2</text><rect id=\"yb2\" x=\"290\" y=\"200\" width=\"95\" height=\"70\" rx=\"10\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"337\" y=\"246\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#fff\">3</text><rect id=\"yb3\" x=\"395\" y=\"200\" width=\"95\" height=\"70\" rx=\"10\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"442\" y=\"246\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#fff\">4</text><rect x=\"80\" y=\"300\" width=\"410\" height=\"16\" rx=\"8\" fill=\"#e5e1d8\"/><rect id=\"ybar\" x=\"80\" y=\"300\" width=\"410\" height=\"16\" rx=\"8\" fill=\"#0e8a63\"/><g transform=\"translate(780,330)\"><g id=\"pap\"><rect x=\"-150\" y=\"-190\" width=\"300\" height=\"380\" rx=\"12\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-130\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#1f2233\">SKRIPSI</text><rect x=\"-110\" y=\"-90\" width=\"220\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><rect x=\"-110\" y=\"-56\" width=\"180\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><rect x=\"-110\" y=\"-22\" width=\"140\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><rect x=\"-110\" y=\"12\" width=\"220\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><rect x=\"-110\" y=\"46\" width=\"180\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><rect x=\"-110\" y=\"80\" width=\"140\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><rect x=\"-110\" y=\"114\" width=\"220\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><g transform=\"translate(16,-40)\"><g id=\"rv0\"><rect x=\"-120\" y=\"-30\" width=\"240\" height=\"60\" rx=\"10\" fill=\"rgba(255,255,255,.85)\" stroke=\"#e5484d\" stroke-width=\"6\"/><text x=\"0\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#e5484d\">REVISI 1</text></g></g><g transform=\"translate(40,-2)\"><g id=\"rv1\"><rect x=\"-120\" y=\"-30\" width=\"240\" height=\"60\" rx=\"10\" fill=\"rgba(255,255,255,.85)\" stroke=\"#e5484d\" stroke-width=\"6\"/><text x=\"0\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#e5484d\">REVISI 2</text></g></g><g transform=\"translate(64,36)\"><g id=\"rv2\"><rect x=\"-120\" y=\"-30\" width=\"240\" height=\"60\" rx=\"10\" fill=\"rgba(255,255,255,.85)\" stroke=\"#e5484d\" stroke-width=\"6\"/><text x=\"0\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#e5484d\">REVISI 3</text></g></g><g transform=\"translate(16,74)\"><g id=\"rv3\"><rect x=\"-120\" y=\"-30\" width=\"240\" height=\"60\" rx=\"10\" fill=\"rgba(255,255,255,.85)\" stroke=\"#e5484d\" stroke-width=\"6\"/><text x=\"0\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#e5484d\">REVISI 4</text></g></g><g transform=\"translate(40,112)\"><g id=\"rv4\"><rect x=\"-120\" y=\"-30\" width=\"240\" height=\"60\" rx=\"10\" fill=\"rgba(255,255,255,.85)\" stroke=\"#e5484d\" stroke-width=\"6\"/><text x=\"0\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#e5484d\">REVISI 5</text></g></g><g transform=\"translate(64,150)\"><g id=\"rv5\"><rect x=\"-120\" y=\"-30\" width=\"240\" height=\"60\" rx=\"10\" fill=\"rgba(255,255,255,.85)\" stroke=\"#e5484d\" stroke-width=\"6\"/><text x=\"0\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#e5484d\">REVISI 6</text></g></g></g></g></svg>",
+    "js": [
+     "tl.from(\"#pap\",{y:80,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.from(\"#yb0\",{y:40,opacity:0,duration:.25,ease:\"back.out(2)\"},@[Empat]+0.00);",
+     "tl.from(\"#yb1\",{y:40,opacity:0,duration:.25,ease:\"back.out(2)\"},@[Empat]+0.18);",
+     "tl.from(\"#yb2\",{y:40,opacity:0,duration:.25,ease:\"back.out(2)\"},@[Empat]+0.36);",
+     "tl.from(\"#yb3\",{y:40,opacity:0,duration:.25,ease:\"back.out(2)\"},@[Empat]+0.54);",
+     "tl.fromTo(\"#ybar\",{scaleX:0},{scaleX:1,transformOrigin:\"0% 50%\",duration:.9,ease:\"power2.inOut\"},@[Empat]);",
+     "tl.from(\"#rv0\",{scale:2,opacity:0,rotation:-12,transformOrigin:\"50% 50%\",duration:.16,ease:\"power4.in\"},@[revisi]+0.00);",
+     "tl.from(\"#rv1\",{scale:2,opacity:0,rotation:-12,transformOrigin:\"50% 50%\",duration:.16,ease:\"power4.in\"},@[revisi]+0.22);",
+     "tl.from(\"#rv2\",{scale:2,opacity:0,rotation:-12,transformOrigin:\"50% 50%\",duration:.16,ease:\"power4.in\"},@[revisi]+0.44);",
+     "tl.from(\"#rv3\",{scale:2,opacity:0,rotation:-12,transformOrigin:\"50% 50%\",duration:.16,ease:\"power4.in\"},@[revisi]+0.66);",
+     "tl.from(\"#rv4\",{scale:2,opacity:0,rotation:-12,transformOrigin:\"50% 50%\",duration:.16,ease:\"power4.in\"},@[revisi]+0.88);",
+     "tl.from(\"#rv5\",{scale:2,opacity:0,rotation:-12,transformOrigin:\"50% 50%\",duration:.16,ease:\"power4.in\"},@[revisi]+1.10);",
+     "tl.fromTo(\"#pap\",{x:-6},{x:6,duration:.05,yoyo:true,repeat:5,immediateRender:false},@[berkali-kali,]);tl.set(\"#pap\",{x:0},@[berkali-kali,]+0.30);"
+    ],
+    "sfx": [
+     [
+      "tick.mp3",
+      "@[Empat]",
+      0.6
+     ],
+     [
+      "tick.mp3",
+      "@[Empat]+.36",
+      0.6
+     ],
+     [
+      "stamp.wav",
+      "@[revisi]+0.14",
+      0.55
+     ],
+     [
+      "stamp.wav",
+      "@[revisi]+0.58",
+      0.55
+     ],
+     [
+      "stamp.wav",
+      "@[revisi]+1.02",
+      0.55
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "berkali-kali,",
+     "pose": "facepalm"
+    }
+   ]
+  },
+  {
+   "narration": "ujungnya ijazah cuma menang lawan pertanyaan tetangga: kerja di mana?",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(250,330)\"><g id=\"ij\"><rect x=\"-170\" y=\"-80\" width=\"340\" height=\"160\" rx=\"70\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-14\" y=\"-80\" width=\"28\" height=\"160\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"5\"/><text x=\"0\" y=\"-100\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">IJAZAH</text></g></g><g transform=\"translate(520,330)\"><g id=\"vs\"><circle r=\"52\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"16\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"44\" fill=\"#1f2233\">VS</text></g></g><g transform=\"translate(820,470)\"><g id=\"hs\"><path d=\"M-170 -140 L0 -280 L170 -140 Z\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-150\" y=\"-140\" width=\"300\" height=\"240\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-100\" y=\"-100\" width=\"120\" height=\"100\" rx=\"8\" fill=\"#bfe3f0\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-40\" cy=\"-46\" r=\"28\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-48\" cy=\"-50\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"-31\" cy=\"-50\" r=\"3.5\" fill=\"#1f2233\"/><rect x=\"50\" y=\"-10\" width=\"70\" height=\"110\" rx=\"6\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(790,90)\"><g id=\"bb\"><path d=\"M-202.0 -42 Q-202.0 -60 -184.0 -60 L184.0 -60 Q202.0 -60 202.0 -42 L202.0 22 Q202.0 40 184.0 40 L-140.0 40 L-172.0 76 L-162.0 40 L-184.0 40 Q-202.0 40 -202.0 22 Z\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"44\" fill=\"#1f2233\">Kerja di mana?</text></g></g><text id=\"ijl\" x=\"250\" y=\"470\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#6e695f\" letter-spacing=\"2\">PENANTANG</text><text id=\"hsl\" x=\"820\" y=\"640\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#6e695f\" letter-spacing=\"2\">TETANGGA</text></svg>",
+    "js": [
+     "tl.from(\"#ij\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[ijazah]-.1);",
+     "tl.from(\"#ijl\",{y:20,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[ijazah]);",
+     "tl.from(\"#vs\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[lawan]);",
+     "tl.from(\"#hs\",{y:80,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[pertanyaan]);",
+     "tl.from(\"#hsl\",{y:20,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[tetangga:]);",
+     "tl.from(\"#bb\",{scale:0,opacity:0,transformOrigin:\"20% 100%\",duration:0.32,ease:\"back.out(2.2)\"},@[tetangga:]+.1);",
+     "tl.to(\"#ij\",{rotation:-8,y:40,duration:.3,ease:\"power2.in\",transformOrigin:\"50% 50%\"},@[kerja]);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[lawan]",
+      0.6
+     ],
+     [
+      "pop2.mp3",
+      "@[tetangga:]+.1",
+      0.7
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "lirik"
+    },
+    {
+     "at": "pertanyaan",
+     "pose": "what"
+    }
+   ],
+   "meme": {
+    "at": "kerja di mana?",
+    "top": "Baru wisuda",
+    "bottom": "Langsung ditanya kerja",
+    "pose": "kaget",
+    "dur": 2.0
+   }
+  },
+  {
+   "narration": "Tapi jangan telan headline mentah-mentah.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(540,330)\"><g id=\"nw\"><rect x=\"-300\" y=\"-230\" width=\"600\" height=\"460\" rx=\"10\" fill=\"#f4f1ea\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-170\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"3\">KORAN NETIZEN</text><path d=\"M-260 -150 L260 -150\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-78\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"56\" fill=\"#1f2233\">SEJUTA SARJANA</text><text x=\"0\" y=\"-12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"66\" fill=\"#e5484d\">NGANGGUR!</text><rect x=\"-260\" y=\"40\" width=\"520\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><rect x=\"-260\" y=\"70\" width=\"380\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><rect x=\"-260\" y=\"100\" width=\"520\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><rect x=\"-260\" y=\"130\" width=\"380\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><rect x=\"-260\" y=\"160\" width=\"520\" height=\"12\" rx=\"6\" fill=\"#d9d3c7\"/><text x=\"-80\" y=\"210\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#8a857c\">data: Mei 2026</text></g></g><g transform=\"translate(760,140)\"><g id=\"mg\"><circle r=\"74\" fill=\"rgba(191,227,240,.35)\" stroke=\"#1f2233\" stroke-width=\"10\"/><path d=\"M52 52 L120 120\" stroke=\"#1f2233\" stroke-width=\"22\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(540,640)\"><g id=\"ck\"><rect x=\"-220\" y=\"-40\" width=\"440\" height=\"80\" rx=\"14\" fill=\"rgba(255,255,255,.9)\" stroke=\"#e5484d\" stroke-width=\"7\"/><text x=\"0\" y=\"16\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"46\" fill=\"#e5484d\">CEK BULANNYA</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#nw\",{y:80,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.from(\"#mg\",{x:260,y:-120,opacity:0,duration:.5,ease:\"power3.out\"},@[headline]);",
+     "tl.to(\"#mg\",{x:-380,y:380,duration:.9,ease:\"power2.inOut\"},@[mentah-mentah.]-.2);",
+     "tl.from(\"#ck\",{scale:2.2,opacity:0,rotation:-14,transformOrigin:\"50% 50%\",duration:.2,ease:\"power4.in\"},@[mentah-mentah.]+.35);"
+    ],
+    "sfx": [
+     [
+      "swish.mp3",
+      "@[headline]",
+      0.5
+     ],
+     [
+      "stamp.wav",
+      "@[mentah-mentah.]+.52",
+      0.8
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "nunjuk"
+    },
+    {
+     "at": "mentah-mentah.",
+     "pose": "serius"
+    }
+   ],
+   "chapter": "angkanya beda bulan"
+  },
+  {
+   "narration": "Satu koma nol tiga juta itu data Mei. Agustus turun jadi delapan ratus delapan puluh ribu.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><path d=\"M140 570 L940 570\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"bm\" x=\"230\" y=\"170\" width=\"200\" height=\"400\" rx=\"14\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"ba\" x=\"650\" y=\"229\" width=\"200\" height=\"341\" rx=\"14\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"330\" y=\"615\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">MEI 2026</text><text x=\"750\" y=\"615\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">AGUSTUS 2026</text><text id=\"nm\" x=\"330\" y=\"140\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"56\" fill=\"#2d3a6b\">0</text><text id=\"na\" x=\"750\" y=\"199\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"56\" fill=\"#1aa3a3\">0</text><path id=\"ar\" d=\"M440 130 C 540 50 600 109 680 169\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"420\" stroke-dashoffset=\"420\"/><path id=\"arh\" d=\"M650 137 L682 171 L640 185\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0\"/><g transform=\"translate(560,40)\"><g id=\"dn\"><rect x=\"-180.0\" y=\"-28\" width=\"360\" height=\"56\" rx=\"12\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"10.799999999999999\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"30\" fill=\"#fff\" letter-spacing=\"2\">TURUN ±150 RIBU</text></g></g><text x=\"880\" y=\"735\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">BPS · SAKERNAS MEI &amp; AGUSTUS 2026</text></svg>",
+    "js": [
+     "tl.from(\"#bm\",{scaleY:0,transformOrigin:\"50% 100%\",duration:.6,ease:\"power3.out\"},@[Satu]);",
+     "(()=>{const o={v:0};tl.to(o,{v:1.03,duration:0.7,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"nm\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:2,maximumFractionDigits:2})+\" jt\"}},@[Satu])})();",
+     "tl.from(\"#ba\",{scaleY:0,transformOrigin:\"50% 100%\",duration:.6,ease:\"power3.out\"},@[Agustus]);",
+     "(()=>{const o={v:0};tl.to(o,{v:880,duration:0.8,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"na\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:0,maximumFractionDigits:0})+\" rb\"}},@[delapan])})();",
+     "tl.to(\"#ar\",{strokeDashoffset:0,duration:0.5,ease:\"power2.out\"},@[turun]);tl.to(\"#arh\",{opacity:1,duration:.05},@[turun]+0.46);",
+     "tl.from(\"#dn\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[turun]+.45);"
+    ],
+    "sfx": [
+     [
+      "levelup.mp3",
+      "@[Satu]",
+      0.5
+     ],
+     [
+      "levelup.mp3",
+      "@[delapan]",
+      0.5
+     ],
+     [
+      "swish.mp3",
+      "@[turun]",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[turun]+.45",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "Agustus",
+     "pose": "nunjuk"
+    },
+    {
+     "at": "turun",
+     "pose": "smug"
+    }
+   ]
+  },
+  {
+   "narration": "Turun, iya. Lega? Belum, antreannya masih mengular.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><path id=\"snp\" d=\"M140 160 L950 160 Q1010 160 1010 230 L1010 290 Q1010 360 940 360 L140 380 Q80 380 80 450 L80 520 Q80 580 150 580 L960 590\" fill=\"none\" stroke=\"#c9c2b6\" stroke-width=\"10\" stroke-dasharray=\"18 16\" stroke-linecap=\"round\"/><g transform=\"translate(140,160) scale(0.62)\"><g id=\"sn0\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(420,160) scale(0.62)\"><g id=\"sn1\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(700,160) scale(0.62)\"><g id=\"sn2\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(950,190) scale(0.62)\"><g id=\"sn3\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(950,370) scale(0.62)\"><g id=\"sn4\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(700,380) scale(0.62)\"><g id=\"sn5\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(420,380) scale(0.62)\"><g id=\"sn6\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(140,400) scale(0.62)\"><g id=\"sn7\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(140,580) scale(0.62)\"><g id=\"sn8\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(420,600) scale(0.62)\"><g id=\"sn9\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(700,600) scale(0.62)\"><g id=\"sn10\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(950,600) scale(0.62)\"><g id=\"sn11\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(300,-10)\"><g id=\"lg\"><path d=\"M-91.5 -42 Q-91.5 -60 -73.5 -60 L73.5 -60 Q91.5 -60 91.5 -42 L91.5 22 Q91.5 40 73.5 40 L-29.5 40 L-61.5 76 L-51.5 40 L-73.5 40 Q-91.5 40 -91.5 22 Z\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"44\" fill=\"#1f2233\">Lega?</text></g></g><g transform=\"translate(760,-10)\"><g id=\"bl\"><rect x=\"-150\" y=\"-42\" width=\"300\" height=\"84\" rx=\"14\" fill=\"rgba(255,255,255,.92)\" stroke=\"#e5484d\" stroke-width=\"7\"/><text x=\"0\" y=\"18\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"54\" fill=\"#e5484d\">BELUM</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#snp\",{opacity:0,duration:.3},@0+.05);",
+     "tl.fromTo(\"#snp\",{strokeDashoffset:0},{strokeDashoffset:-170,duration:5,ease:\"none\"},@0);",
+     "tl.from(\"#sn0\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.10);",
+     "tl.from(\"#sn1\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.18);",
+     "tl.from(\"#sn2\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.26);",
+     "tl.from(\"#sn3\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.34);",
+     "tl.from(\"#sn4\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.42);",
+     "tl.from(\"#sn5\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.50);",
+     "tl.from(\"#sn6\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.58);",
+     "tl.from(\"#sn7\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.66);",
+     "tl.from(\"#sn8\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.74);",
+     "tl.from(\"#sn9\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.82);",
+     "tl.from(\"#sn10\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.90);",
+     "tl.from(\"#sn11\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@0+0.98);",
+     "tl.from(\"#lg\",{scale:0,opacity:0,transformOrigin:\"20% 100%\",duration:0.32,ease:\"back.out(2.2)\"},@[Lega?]);",
+     "tl.from(\"#bl\",{scale:2.2,opacity:0,rotation:-14,transformOrigin:\"50% 50%\",duration:.2,ease:\"power4.in\"},@[Belum,]);",
+     "tl.fromTo(\"#sn0\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.00);",
+     "tl.fromTo(\"#sn1\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.03);",
+     "tl.fromTo(\"#sn2\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.06);",
+     "tl.fromTo(\"#sn3\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.09);",
+     "tl.fromTo(\"#sn4\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.12);",
+     "tl.fromTo(\"#sn5\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.15);",
+     "tl.fromTo(\"#sn6\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.18);",
+     "tl.fromTo(\"#sn7\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.21);",
+     "tl.fromTo(\"#sn8\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.24);",
+     "tl.fromTo(\"#sn9\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.27);",
+     "tl.fromTo(\"#sn10\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.30);",
+     "tl.fromTo(\"#sn11\",{x:-6},{x:6,duration:.18,yoyo:true,repeat:3,ease:\"sine.inOut\",immediateRender:false},@[mengular.]+0.33);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[Lega?]",
+      0.6
+     ],
+     [
+      "stamp.wav",
+      "@[Belum,]+.15",
+      0.8
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "smug"
+    },
+    {
+     "at": "Belum,",
+     "pose": "ngeledek"
+    }
+   ],
+   "meme": {
+    "at": "masih mengular.",
+    "top": "Angkanya turun",
+    "bottom": "Antreannya nggak",
+    "pose": "ngeledek",
+    "dur": 1.9
+   }
+  },
+  {
+   "narration": "Pengangguran sarjana lima koma nol sembilan persen, di atas nasional empat koma tujuh lima. SMK malah delapan koma dua.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><text x=\"80\" y=\"60\" text-anchor=\"start\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">TINGKAT PENGANGGURAN TERBUKA</text><text x=\"80\" y=\"96\" text-anchor=\"start\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">MENURUT PENDIDIKAN · AGUSTUS 2026</text><text x=\"80\" y=\"144\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"36\" fill=\"#1f2233\">SARJANA</text><rect x=\"80\" y=\"170\" width=\"640\" height=\"76\" rx=\"16\" fill=\"#ece8e0\"/><rect id=\"hb0\" x=\"80\" y=\"170\" width=\"347\" height=\"76\" rx=\"16\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"hv0\" x=\"451\" y=\"224\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#e8457c\">0</text><text x=\"80\" y=\"314\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"36\" fill=\"#1f2233\">NASIONAL</text><rect x=\"80\" y=\"340\" width=\"640\" height=\"76\" rx=\"16\" fill=\"#ece8e0\"/><rect id=\"hb1\" x=\"80\" y=\"340\" width=\"324\" height=\"76\" rx=\"16\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"hv1\" x=\"428\" y=\"394\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#2d3a6b\">0</text><text x=\"80\" y=\"484\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"36\" fill=\"#1f2233\">SMK</text><rect x=\"80\" y=\"510\" width=\"640\" height=\"76\" rx=\"16\" fill=\"#ece8e0\"/><rect id=\"hb2\" x=\"80\" y=\"510\" width=\"560\" height=\"76\" rx=\"16\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"hv2\" x=\"664\" y=\"564\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#b06d00\">0</text><g transform=\"translate(900,570)\"><g id=\"hi\"><rect x=\"-106.5\" y=\"-28\" width=\"213\" height=\"56\" rx=\"12\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"9.36\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#fff\" letter-spacing=\"2\">TERTINGGI</text></g></g><text x=\"880\" y=\"735\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">BPS · SAKERNAS AGUSTUS 2026</text></svg>",
+    "js": [
+     "tl.from(\"#hb0\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.7,ease:\"power3.out\"},@[lima]);",
+     "(()=>{const o={v:0};tl.to(o,{v:5.09,duration:0.7,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"hv0\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:2,maximumFractionDigits:2})+\"%\"}},@[lima])})();",
+     "tl.from(\"#hb1\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.7,ease:\"power3.out\"},@[empat]);",
+     "(()=>{const o={v:0};tl.to(o,{v:4.75,duration:0.7,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"hv1\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:2,maximumFractionDigits:2})+\"%\"}},@[empat])})();",
+     "tl.from(\"#hb2\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.7,ease:\"power3.out\"},@[SMK]);",
+     "(()=>{const o={v:0};tl.to(o,{v:8.2,duration:0.7,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"hv2\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:2,maximumFractionDigits:2})+\"%\"}},@[SMK])})();",
+     "tl.from(\"#hi\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[malah]+.3);"
+    ],
+    "sfx": [
+     [
+      "levelup.mp3",
+      "@[lima]",
+      0.45
+     ],
+     [
+      "levelup.mp3",
+      "@[empat]",
+      0.45
+     ],
+     [
+      "levelup.mp3",
+      "@[SMK]",
+      0.45
+     ],
+     [
+      "pop2.mp3",
+      "@[malah]+.3",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "SMK",
+     "pose": "nunjuk"
+    }
+   ],
+   "chapter": "di atas rata-rata"
+  },
+  {
+   "narration": "Gelar naik, antrean tetap panjang. Keren, sistemnya konsisten.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><rect x=\"60\" y=\"560\" width=\"440\" height=\"90\" fill=\"#e5e1d8\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"115\" y=\"620\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"28\" fill=\"#1f2233\">SD</text><rect x=\"170\" y=\"470\" width=\"330\" height=\"90\" fill=\"#d9d3c7\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"225\" y=\"530\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"28\" fill=\"#1f2233\">SMP</text><rect x=\"280\" y=\"380\" width=\"220\" height=\"90\" fill=\"#cdc6b8\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"335\" y=\"440\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"28\" fill=\"#1f2233\">SMA</text><rect x=\"390\" y=\"290\" width=\"110\" height=\"90\" fill=\"#c1b9a9\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"445\" y=\"350\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"28\" fill=\"#1f2233\">S1</text><g transform=\"translate(120,560) scale(0.75)\"><g id=\"cl\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(640,640) scale(0.6)\"><g id=\"ln0\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/></g></g><g transform=\"translate(710,640) scale(0.6)\"><g id=\"ln1\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/></g></g><g transform=\"translate(780,640) scale(0.6)\"><g id=\"ln2\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/></g></g><g transform=\"translate(850,640) scale(0.6)\"><g id=\"ln3\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/></g></g><g transform=\"translate(920,640) scale(0.6)\"><g id=\"ln4\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/></g></g><g transform=\"translate(780,330)\"><g id=\"tp\"><rect x=\"-150.5\" y=\"-28\" width=\"301\" height=\"56\" rx=\"12\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"10.08\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"28\" fill=\"#fff\" letter-spacing=\"2\">ANTREAN TETAP</text></g></g><g transform=\"translate(540,120)\"><g id=\"kr\"><rect x=\"-230\" y=\"-48\" width=\"460\" height=\"96\" rx=\"48\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"18\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#fff\">KONSISTEN ✓</text></g></g></svg>",
+    "js": [
+     "tl.to(\"#cl\",{x:110,y:-90,duration:.25,ease:\"power2.out\"},@[Gelar]);",
+     "tl.to(\"#cl\",{x:220,y:-180,duration:.25,ease:\"power2.out\"},@[Gelar]+.3);",
+     "tl.to(\"#cl\",{x:330,y:-270,duration:.25,ease:\"power2.out\"},@[naik,]);",
+     "tl.from(\"#ln0\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@[antrean]+0.00);",
+     "tl.from(\"#ln1\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@[antrean]+0.07);",
+     "tl.from(\"#ln2\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@[antrean]+0.14);",
+     "tl.from(\"#ln3\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@[antrean]+0.21);",
+     "tl.from(\"#ln4\",{y:40,opacity:0,duration:.22,ease:\"back.out(2)\"},@[antrean]+0.28);",
+     "tl.from(\"#tp\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[panjang.]);",
+     "tl.from(\"#kr\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[Keren,]);"
+    ],
+    "sfx": [
+     [
+      "tick.mp3",
+      "@[Gelar]",
+      0.5
+     ],
+     [
+      "tick.mp3",
+      "@[Gelar]+.3",
+      0.5
+     ],
+     [
+      "tick.mp3",
+      "@[naik,]",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[panjang.]",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "smug"
+    }
+   ],
+   "meme": {
+    "at": "Keren,",
+    "top": "Bukan lomba",
+    "bottom": "Siapa paling sengsara",
+    "pose": "serius",
+    "dur": 2.0
+   }
+  },
+  {
+   "narration": "Pemerintah minta kampus berbenah, targetnya 2027.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(70,690)\"><g id=\"cr\"><path d=\"M0 0 L0 -470 L330 -470\" fill=\"none\" stroke=\"#e0a526\" stroke-width=\"18\" stroke-linecap=\"round\"/><path d=\"M0 -470 L-60 -470\" stroke=\"#e0a526\" stroke-width=\"18\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(400,690)\"><g id=\"cb\"><path d=\"M0 -440 L0 -300\" stroke=\"#1f2233\" stroke-width=\"4\"/><rect x=\"-120\" y=\"-300\" width=\"240\" height=\"70\" rx=\"10\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-254\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"32\" fill=\"#fff\">KURIKULUM</text></g></g><g transform=\"translate(400,540)\"><g id=\"cp\"><path d=\"M-260 -170 L0 -290 L260 -170 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-240\" y=\"-170\" width=\"480\" height=\"40\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-215\" y=\"-130\" width=\"50\" height=\"230\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-120\" y=\"-130\" width=\"50\" height=\"230\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-25\" y=\"-130\" width=\"50\" height=\"230\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"70\" y=\"-130\" width=\"50\" height=\"230\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"-130\" width=\"50\" height=\"230\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-270\" y=\"100\" width=\"540\" height=\"40\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-146\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"30\" fill=\"#1f2233\">KAMPUS</text></g></g><g transform=\"translate(860,330)\"><g id=\"cl7\"><rect x=\"-110\" y=\"-110\" width=\"220\" height=\"230\" rx=\"20\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-110 -86 Q-110 -110 -86 -110 L86 -110 Q110 -110 110 -86 L110 -40 L-110 -40 Z\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-58\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"32\" fill=\"#fff\">TARGET</text><text x=\"0\" y=\"74\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"80\" fill=\"#1f2233\">2027</text></g></g><text id=\"cl7m\" x=\"860\" y=\"500\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">TAHUN PERBAIKAN</text></svg>",
+    "js": [
+     "tl.from(\"#cp\",{y:100,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.from(\"#cr\",{scaleY:0,transformOrigin:\"50% 100%\",duration:.5,ease:\"power3.out\"},@[kampus]);",
+     "tl.from(\"#cb\",{y:-300,opacity:0,duration:.6,ease:\"bounce.out\"},@[berbenah,]);",
+     "tl.from(\"#cl7\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[targetnya]);",
+     "tl.from(\"#cl7m\",{y:20,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[2027.]);"
+    ],
+    "sfx": [
+     [
+      "whoosh.wav",
+      "@[kampus]",
+      0.4
+     ],
+     [
+      "hit.mp3",
+      "@[berbenah,]+.4",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[targetnya]",
+      0.7
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "2027.",
+     "pose": "nunjuk"
+    }
+   ],
+   "chapter": "kampus berbenah"
+  },
+  {
+   "narration": "Netizen nanya balik: kampus disuruh siapin lulusan, tapi lapangan kerjanya disiapin siapa?",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(170,400)\"><g id=\"n1\"><rect x=\"-130\" y=\"-90\" width=\"260\" height=\"180\" rx=\"24\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#fff\">KAMPUS</text></g></g><g transform=\"translate(540,500) scale(0.9)\"><g id=\"n2\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/><rect x=\"16\" y=\"-96\" width=\"48\" height=\"22\" rx=\"10\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"34\" y=\"-96\" width=\"8\" height=\"22\" fill=\"#e5484d\"/></g></g><g transform=\"translate(900,400)\"><g id=\"n3\"><rect x=\"-140\" y=\"-120\" width=\"280\" height=\"240\" rx=\"24\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-dasharray=\"20 14\"/><text x=\"0\" y=\"-50\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"30\" fill=\"#1f2233\">LAPANGAN</text><text x=\"0\" y=\"-12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"30\" fill=\"#1f2233\">KERJA</text><text id=\"qm\" x=\"0\" y=\"92\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"110\" fill=\"#e5484d\">?</text></g></g><path id=\"a1\" d=\"M310 400 L430 400\" fill=\"none\" stroke=\"#1aa3a3\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"140\" stroke-dashoffset=\"140\"/><path id=\"a1h\" d=\"M410 382 L432 400 L410 418\" fill=\"none\" stroke=\"#1aa3a3\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0\"/><path id=\"a2\" d=\"M640 400 L740 400\" fill=\"none\" stroke=\"#9aa3a0\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"120\" stroke-dashoffset=\"120\"/><path id=\"a2h\" d=\"M720 382 L742 400 L720 418\" fill=\"none\" stroke=\"#9aa3a0\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0\"/><text id=\"n2l\" x=\"540\" y=\"560\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">LULUSAN</text><g transform=\"translate(300,80)\"><g id=\"nt\"><path d=\"M-268.0 -42 Q-268.0 -60 -250.0 -60 L250.0 -60 Q268.0 -60 268.0 -42 L268.0 22 Q268.0 40 250.0 40 L-206.0 40 L-238.0 76 L-228.0 40 L-250.0 40 Q-268.0 40 -268.0 22 Z\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"34\" fill=\"#1f2233\">@netizen: terus kerjanya?</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#nt\",{scale:0,opacity:0,transformOrigin:\"20% 100%\",duration:0.32,ease:\"back.out(2.2)\"},@[Netizen]);",
+     "tl.from(\"#n1\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[kampus]);",
+     "tl.to(\"#a1\",{strokeDashoffset:0,duration:0.35,ease:\"power2.out\"},@[siapin]);tl.to(\"#a1h\",{opacity:1,duration:.05},@[siapin]+0.31);",
+     "tl.from(\"#n2\",{scale:0,opacity:0,transformOrigin:\"50% 100%\",duration:0.32,ease:\"back.out(2.2)\"},@[lulusan,]);",
+     "tl.from(\"#n2l\",{y:20,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[lulusan,]);",
+     "tl.to(\"#a2\",{strokeDashoffset:0,duration:0.35,ease:\"power2.out\"},@[tapi]);tl.to(\"#a2h\",{opacity:1,duration:.05},@[tapi]+0.31);",
+     "tl.from(\"#n3\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[lapangan]);",
+     "tl.fromTo(\"#qm\",{scale:.3,transformOrigin:\"50% 50%\"},{scale:1,duration:.35,ease:\"back.out(3)\"},@[siapa?]);",
+     "tl.fromTo(\"#n3\",{x:-8},{x:8,duration:.05,yoyo:true,repeat:5,immediateRender:false},@[siapa?]+.3);tl.set(\"#n3\",{x:0},@[siapa?]+.3+0.30);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[Netizen]",
+      0.6
+     ],
+     [
+      "swish.mp3",
+      "@[siapin]",
+      0.4
+     ],
+     [
+      "swish.mp3",
+      "@[tapi]",
+      0.4
+     ],
+     [
+      "hit.mp3",
+      "@[siapa?]",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "siapa?",
+     "pose": "what",
+     "shake": true
+    }
+   ]
+  },
+  {
+   "narration": "Masa lulusan disuruh bikin lowongan sendiri?",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(700,330)\"><g id=\"bd\"><rect x=\"-230\" y=\"-220\" width=\"460\" height=\"400\" rx=\"16\" fill=\"#c9a77a\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-200\" y=\"-190\" width=\"400\" height=\"340\" rx=\"8\" fill=\"#e8d3b0\"/><text x=\"0\" y=\"-140\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"28\" fill=\"#1f2233\" letter-spacing=\"2\">PAPAN LOWONGAN</text><g transform=\"translate(0,30)\"><g id=\"pst\"><rect x=\"-130\" y=\"-110\" width=\"260\" height=\"210\" rx=\"6\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-100\" r=\"10\" fill=\"#e5484d\"/><text x=\"0\" y=\"-40\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"36\" fill=\"#e5484d\">DICARI:</text><text x=\"0\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"54\" fill=\"#1f2233\">SAYA</text><text x=\"0\" y=\"66\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"22\" fill=\"#8a857c\">pengalaman 0 thn</text></g></g></g></g><g transform=\"translate(300,620)\"><g id=\"gr\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g></svg>",
+    "js": [
+     "tl.from(\"#bd\",{y:80,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.from(\"#gr\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[lulusan]);",
+     "tl.from(\"#pst\",{rotation:-30,y:-200,opacity:0,transformOrigin:\"50% 0%\",duration:.5,ease:\"back.out(1.6)\"},@[bikin]);"
+    ],
+    "sfx": [
+     [
+      "swish.mp3",
+      "@[bikin]",
+      0.5
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "ngeledek"
+    }
+   ],
+   "meme": {
+    "at": "lowongan sendiri?",
+    "top": "Kampus berbenah",
+    "bottom": "Kerjaannya mana",
+    "pose": "nunjuk",
+    "dur": 1.9
+   }
+  },
+  {
+   "narration": "Hitung kursinya. Lulusan sedikitnya dua juta per tahun, pekerja formal cuma nambah sekitar empat ratus sepuluh ribu.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(120,300) scale(0.68)\"><g id=\"gd0\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(214,300) scale(0.68)\"><g id=\"gd1\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(308,300) scale(0.68)\"><g id=\"gd2\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(402,300) scale(0.68)\"><g id=\"gd3\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(496,300) scale(0.68)\"><g id=\"gd4\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(590,300) scale(0.68)\"><g id=\"gd5\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(684,300) scale(0.68)\"><g id=\"gd6\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(778,300) scale(0.68)\"><g id=\"gd7\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(872,300) scale(0.68)\"><g id=\"gd8\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(966,300) scale(0.68)\"><g id=\"gd9\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(540,30)\"><g id=\"gl\"><rect x=\"-251.0\" y=\"-28\" width=\"502\" height=\"56\" rx=\"12\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"10.799999999999999\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"30\" fill=\"#fff\" letter-spacing=\"2\">2 JUTA LULUSAN / TAHUN</text></g></g><g transform=\"translate(440,640) scale(1.1)\"><g id=\"kc0\"><rect x=\"-34\" y=\"-120\" width=\"68\" height=\"70\" rx=\"12\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-44\" y=\"-56\" width=\"88\" height=\"22\" rx=\"8\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-34 -34 L-38 0 M34 -34 L38 0\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(640,640) scale(1.1)\"><g id=\"kc1\"><rect x=\"-34\" y=\"-120\" width=\"68\" height=\"70\" rx=\"12\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-44\" y=\"-56\" width=\"88\" height=\"22\" rx=\"8\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-34 -34 L-38 0 M34 -34 L38 0\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(540,420)\"><g id=\"chl\"><rect x=\"-271.5\" y=\"-28\" width=\"543\" height=\"56\" rx=\"12\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"10.799999999999999\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"30\" fill=\"#fff\" letter-spacing=\"2\">+410 RIBU PEKERJA FORMAL</text></g></g><text id=\"lgd\" x=\"540\" y=\"505\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#6e695f\" letter-spacing=\"2\">1 IKON ≈ 200 RIBU ORANG</text><text x=\"880\" y=\"735\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">BPS AGU 2025-2026 · WAMENDIKTISAINTEK</text></svg>",
+    "js": [
+     "tl.from(\"#gl\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[Lulusan]);",
+     "tl.from(\"#gd0\",{y:50,opacity:0,duration:.2,ease:\"back.out(2)\"},@[dua]+0.00);",
+     "tl.from(\"#gd1\",{y:50,opacity:0,duration:.2,ease:\"back.out(2)\"},@[dua]+0.07);",
+     "tl.from(\"#gd2\",{y:50,opacity:0,duration:.2,ease:\"back.out(2)\"},@[dua]+0.14);",
+     "tl.from(\"#gd3\",{y:50,opacity:0,duration:.2,ease:\"back.out(2)\"},@[dua]+0.21);",
+     "tl.from(\"#gd4\",{y:50,opacity:0,duration:.2,ease:\"back.out(2)\"},@[dua]+0.28);",
+     "tl.from(\"#gd5\",{y:50,opacity:0,duration:.2,ease:\"back.out(2)\"},@[dua]+0.35);",
+     "tl.from(\"#gd6\",{y:50,opacity:0,duration:.2,ease:\"back.out(2)\"},@[dua]+0.42);",
+     "tl.from(\"#gd7\",{y:50,opacity:0,duration:.2,ease:\"back.out(2)\"},@[dua]+0.49);",
+     "tl.from(\"#gd8\",{y:50,opacity:0,duration:.2,ease:\"back.out(2)\"},@[dua]+0.56);",
+     "tl.from(\"#gd9\",{y:50,opacity:0,duration:.2,ease:\"back.out(2)\"},@[dua]+0.63);",
+     "tl.from(\"#lgd\",{y:20,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[dua]+.6);",
+     "tl.from(\"#chl\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[pekerja]);",
+     "tl.from(\"#kc0\",{scale:0,transformOrigin:\"50% 100%\",duration:.3,ease:\"back.out(2.4)\"},@[empat]+0.00);",
+     "tl.from(\"#kc1\",{scale:0,transformOrigin:\"50% 100%\",duration:.3,ease:\"back.out(2.4)\"},@[empat]+0.25);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[Lulusan]",
+      0.6
+     ],
+     [
+      "tick.mp3",
+      "@[dua]",
+      0.5
+     ],
+     [
+      "tick.mp3",
+      "@[dua]+.35",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[pekerja]",
+      0.6
+     ],
+     [
+      "pop2.mp3",
+      "@[empat]",
+      0.6
+     ],
+     [
+      "pop2.mp3",
+      "@[empat]+.25",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "nunjuk"
+    },
+    {
+     "at": "pekerja",
+     "pose": "serius"
+    }
+   ],
+   "chapter": "kursi formal kurang"
+  },
+  {
+   "narration": "Ini bukan seleksi alam, ini rebutan kursi yang kursinya memang kurang.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(540,80)\"><g id=\"sa\"><rect x=\"-230\" y=\"-44\" width=\"460\" height=\"88\" rx=\"16\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"18\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"46\" fill=\"#fff\">SELEKSI ALAM</text><path id=\"sas\" d=\"M-250 0 L250 0\" stroke=\"#e5484d\" stroke-width=\"9\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(460,470) scale(1.1)\"><g id=\"c2a\"><rect x=\"-34\" y=\"-120\" width=\"68\" height=\"70\" rx=\"12\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-44\" y=\"-56\" width=\"88\" height=\"22\" rx=\"8\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-34 -34 L-38 0 M34 -34 L38 0\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(640,470) scale(1.1)\"><g id=\"c2b\"><rect x=\"-34\" y=\"-120\" width=\"68\" height=\"70\" rx=\"12\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-44\" y=\"-56\" width=\"88\" height=\"22\" rx=\"8\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-34 -34 L-38 0 M34 -34 L38 0\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(300,560) scale(0.6)\"><g id=\"cw0\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(395,560) scale(0.6)\"><g id=\"cw1\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(490,560) scale(0.6)\"><g id=\"cw2\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(585,560) scale(0.6)\"><g id=\"cw3\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(680,560) scale(0.6)\"><g id=\"cw4\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(775,560) scale(0.6)\"><g id=\"cw5\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(340,620) scale(0.6)\"><g id=\"cw6\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(435,620) scale(0.6)\"><g id=\"cw7\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(530,620) scale(0.6)\"><g id=\"cw8\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(625,620) scale(0.6)\"><g id=\"cw9\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(720,620) scale(0.6)\"><g id=\"cw10\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(815,620) scale(0.6)\"><g id=\"cw11\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(540,250)\"><g id=\"rb\"><rect x=\"-240\" y=\"-42\" width=\"480\" height=\"84\" rx=\"14\" fill=\"rgba(255,255,255,.92)\" stroke=\"#e5484d\" stroke-width=\"7\"/><text x=\"0\" y=\"18\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#e5484d\">REBUTAN KURSI</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#sa\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@0+.05);",
+     "tl.from(\"#sas\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.3,ease:\"power2.out\"},@[bukan]);",
+     "tl.from(\"#c2a\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[rebutan]-.2);",
+     "tl.from(\"#c2b\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[rebutan]-.1);",
+     "tl.from(\"#cw0\",{x:300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.00);",
+     "tl.from(\"#cw1\",{x:-300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.04);",
+     "tl.from(\"#cw2\",{x:300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.08);",
+     "tl.from(\"#cw3\",{x:-300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.12);",
+     "tl.from(\"#cw4\",{x:300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.16);",
+     "tl.from(\"#cw5\",{x:-300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.20);",
+     "tl.from(\"#cw6\",{x:300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.24);",
+     "tl.from(\"#cw7\",{x:-300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.28);",
+     "tl.from(\"#cw8\",{x:300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.32);",
+     "tl.from(\"#cw9\",{x:-300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.36);",
+     "tl.from(\"#cw10\",{x:300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.40);",
+     "tl.from(\"#cw11\",{x:-300,opacity:0,duration:.35,ease:\"power3.out\"},@[rebutan]+0.44);",
+     "tl.fromTo(\"#cw0\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.30);tl.set(\"#cw0\",{x:0},@[kursi]+0.30+0.40);",
+     "tl.fromTo(\"#cw1\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.32);tl.set(\"#cw1\",{x:0},@[kursi]+0.32+0.40);",
+     "tl.fromTo(\"#cw2\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.34);tl.set(\"#cw2\",{x:0},@[kursi]+0.34+0.40);",
+     "tl.fromTo(\"#cw3\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.36);tl.set(\"#cw3\",{x:0},@[kursi]+0.36+0.40);",
+     "tl.fromTo(\"#cw4\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.38);tl.set(\"#cw4\",{x:0},@[kursi]+0.38+0.40);",
+     "tl.fromTo(\"#cw5\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.40);tl.set(\"#cw5\",{x:0},@[kursi]+0.40+0.40);",
+     "tl.fromTo(\"#cw6\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.42);tl.set(\"#cw6\",{x:0},@[kursi]+0.42+0.40);",
+     "tl.fromTo(\"#cw7\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.44);tl.set(\"#cw7\",{x:0},@[kursi]+0.44+0.40);",
+     "tl.fromTo(\"#cw8\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.46);tl.set(\"#cw8\",{x:0},@[kursi]+0.46+0.40);",
+     "tl.fromTo(\"#cw9\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.48);tl.set(\"#cw9\",{x:0},@[kursi]+0.48+0.40);",
+     "tl.fromTo(\"#cw10\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.50);tl.set(\"#cw10\",{x:0},@[kursi]+0.50+0.40);",
+     "tl.fromTo(\"#cw11\",{x:-7},{x:7,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[kursi]+0.52);tl.set(\"#cw11\",{x:0},@[kursi]+0.52+0.40);",
+     "tl.from(\"#rb\",{scale:2.2,opacity:0,rotation:-14,transformOrigin:\"50% 50%\",duration:.2,ease:\"power4.in\"},@[kursi]);"
+    ],
+    "sfx": [
+     [
+      "swish.mp3",
+      "@[bukan]",
+      0.5
+     ],
+     [
+      "whoosh.wav",
+      "@[rebutan]",
+      0.5
+     ],
+     [
+      "stamp.wav",
+      "@[kursi]+.18",
+      0.8
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "rebutan",
+     "pose": "shock"
+    }
+   ],
+   "meme": {
+    "at": "memang kurang.",
+    "top": "Lulusan dua juta",
+    "bottom": "Kursi empat ratus ribu",
+    "pose": "facepalm",
+    "dur": 2.0
+   }
+  },
+  {
+   "narration": "Akhirnya banyak yang banting setir ke informal.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(300,360)\"><g id=\"wh\"><circle r=\"150\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"34\"/><circle r=\"150\" fill=\"none\" stroke=\"#2d3a6b\" stroke-width=\"20\"/><circle r=\"44\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-140 0 L-44 0 M44 0 L140 0 M0 44 L0 140\" stroke=\"#2d3a6b\" stroke-width=\"22\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(780,220)\"><g id=\"sg\"><path d=\"M0 0 L0 330\" stroke=\"#1f2233\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g id=\"sgK\"><path d=\"M-10 -10 L-260 -10 L-300 30 L-260 70 L-10 70 Z\" fill=\"#d9d3c7\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-150\" y=\"45\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"36\" fill=\"#8a857c\">KANTOR</text><path d=\"M-230 -6 L-70 66 M-70 -6 L-230 66\" stroke=\"#e5484d\" stroke-width=\"10\" stroke-linecap=\"round\"/></g><g id=\"sgI\"><path d=\"M10 110 L260 110 L300 150 L260 190 L10 190 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"150\" y=\"165\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"36\" fill=\"#fff\">INFORMAL</text></g></g></g></svg>",
+    "js": [
+     "tl.from(\"#wh\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.to(\"#wh\",{rotation:200,transformOrigin:\"50% 50%\",duration:.6,ease:\"back.out(1.4)\"},@[banting]);",
+     "tl.from(\"#sgK\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[banting]+.2);",
+     "tl.from(\"#sgI\",{x:-120,opacity:0,duration:.35,ease:\"back.out(2)\"},@[informal.]);"
+    ],
+    "sfx": [
+     [
+      "swish.mp3",
+      "@[banting]",
+      0.6
+     ],
+     [
+      "hit.mp3",
+      "@[setir]",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[informal.]",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "banting",
+     "pose": "shock",
+     "shake": true
+    }
+   ],
+   "chapter": "banting setir"
+  },
+  {
+   "narration": "Pekerja informal sekarang lima puluh tujuh koma sembilan tiga persen dari semua pekerja.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(340,360)\"><g id=\"dn0\"><circle r=\"210\" fill=\"none\" stroke=\"#1aa3a3\" stroke-width=\"90\"/><circle id=\"dnI\" r=\"210\" fill=\"none\" stroke=\"#e8457c\" stroke-width=\"90\" stroke-dasharray=\"1319.5\" stroke-dashoffset=\"1319.5\" transform=\"rotate(-90)\"/><circle r=\"255\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle r=\"165\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"dnv\" x=\"0\" y=\"20\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"70\" fill=\"#1f2233\">0</text></g></g><g transform=\"translate(720,230)\"><g id=\"lg1\"><rect x=\"-30\" y=\"-30\" width=\"60\" height=\"60\" rx=\"10\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"50\" y=\"0\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"32\" fill=\"#1f2233\">INFORMAL</text><text x=\"50\" y=\"44\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#e8457c\">57,93%</text></g></g><g transform=\"translate(720,380)\"><g id=\"lg2\"><rect x=\"-30\" y=\"-30\" width=\"60\" height=\"60\" rx=\"10\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"50\" y=\"0\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"32\" fill=\"#1f2233\">FORMAL</text><text x=\"50\" y=\"44\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#1aa3a3\">42,07%</text></g></g><g transform=\"translate(540,680)\"><g id=\"sm\"><rect x=\"-222.5\" y=\"-28\" width=\"445\" height=\"56\" rx=\"12\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"11.52\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"32\" fill=\"#fff\" letter-spacing=\"2\">DARI SEMUA PEKERJA</text></g></g><text x=\"880\" y=\"735\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">BPS · SAKERNAS AGUSTUS 2026</text></svg>",
+    "js": [
+     "tl.from(\"#dn0\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@0+.05);",
+     "tl.to(\"#dnI\",{strokeDashoffset:555.1,duration:1.1,ease:\"power2.inOut\"},@[lima]);",
+     "(()=>{const o={v:0};tl.to(o,{v:57.93,duration:1.1,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"dnv\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:2,maximumFractionDigits:2})+\"%\"}},@[lima])})();",
+     "tl.from(\"#lg1\",{y:20,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[lima]+.4);",
+     "tl.from(\"#lg2\",{y:20,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[lima]+.6);",
+     "tl.from(\"#sm\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[semua]);"
+    ],
+    "sfx": [
+     [
+      "levelup.mp3",
+      "@[lima]+.2",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[semua]",
+      0.7
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "semua",
+     "pose": "nunjuk"
+    }
+   ]
+  },
+  {
+   "narration": "Bukan nggak mau kerja kantoran. Perut nggak bisa disuruh nunggu kurikulum selesai direvisi.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(230,430)\"><g id=\"of\"><rect x=\"-130\" y=\"-240\" width=\"260\" height=\"300\" rx=\"10\" fill=\"#bfe3f0\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-100\" y=\"-210\" width=\"50\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-25\" y=\"-210\" width=\"50\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"50\" y=\"-210\" width=\"50\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-100\" y=\"-130\" width=\"50\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-25\" y=\"-130\" width=\"50\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"50\" y=\"-130\" width=\"50\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-100\" y=\"-50\" width=\"50\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-25\" y=\"-50\" width=\"50\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"50\" y=\"-50\" width=\"50\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(230,560)\"><g id=\"mk\"><rect x=\"-113.0\" y=\"-34.199999999999996\" width=\"226\" height=\"68.39999999999999\" rx=\"34.199999999999996\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"12.959999999999999\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"36\" fill=\"#fff\">MAU KOK</text></g></g><g transform=\"translate(760,300)\"><g id=\"pl\"><ellipse cx=\"0\" cy=\"0\" rx=\"150\" ry=\"60\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"0\" cy=\"-4\" rx=\"100\" ry=\"36\" fill=\"#f1ede5\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"kr2\" x=\"0\" y=\"-110\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"48\" fill=\"#e5484d\">KRUUUK</text></g></g><g transform=\"translate(700,590)\"><g id=\"ld\"><rect x=\"-230\" y=\"-60\" width=\"460\" height=\"120\" rx=\"20\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-200\" y=\"-16\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"600\" font-size=\"28\" fill=\"#1f2233\">Revisi kurikulum...</text><rect x=\"-200\" y=\"10\" width=\"400\" height=\"26\" rx=\"13\" fill=\"#ece8e0\"/><rect id=\"ldb\" x=\"-200\" y=\"10\" width=\"48\" height=\"26\" rx=\"13\" fill=\"#e0a526\"/><text x=\"215\" y=\"34\" text-anchor=\"end\" font-family=\"Pop\" font-weight=\"800\" font-size=\"26\" fill=\"#b06d00\">12%</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#of\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.from(\"#mk\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[kantoran.]);",
+     "tl.from(\"#pl\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[Perut]);",
+     "tl.from(\"#kr2\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[bisa]);",
+     "tl.fromTo(\"#kr2\",{x:-6},{x:6,duration:.05,yoyo:true,repeat:7,immediateRender:false},@[bisa]+.3);tl.set(\"#kr2\",{x:0},@[bisa]+.3+0.40);",
+     "tl.from(\"#ld\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[nunggu]);",
+     "tl.fromTo(\"#ldb\",{attr:{width:20}},{attr:{width:48},duration:3,ease:\"none\"},@[nunggu]);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[kantoran.]",
+      0.6
+     ],
+     [
+      "pop2.mp3",
+      "@[Perut]",
+      0.5
+     ],
+     [
+      "hit.mp3",
+      "@[bisa]",
+      0.5
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "Perut",
+     "pose": "ngeledek"
+    }
+   ],
+   "meme": {
+    "at": "kurikulum",
+    "top": "Nunggu kurikulum",
+    "bottom": "Perut nggak ikut",
+    "pose": "ngeledek",
+    "dur": 2.0
+   }
+  },
+  {
+   "narration": "Jadi yang berbenah kampus, perusahaan, atau negara?",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(540,90)\"><g id=\"k1\"><rect x=\"-170\" y=\"-60\" width=\"340\" height=\"120\" rx=\"60\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"16\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#fff\">KAMPUS</text></g></g><g transform=\"translate(250,560)\"><g id=\"k2\"><rect x=\"-170\" y=\"-60\" width=\"340\" height=\"120\" rx=\"60\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"16\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#1f2233\">PERUSAHAAN</text></g></g><g transform=\"translate(830,560)\"><g id=\"k3\"><rect x=\"-170\" y=\"-60\" width=\"340\" height=\"120\" rx=\"60\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"16\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#fff\">NEGARA</text></g></g><path id=\"cy1\" d=\"M690 150 C 830 220 880 360 860 470\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"420\" stroke-dashoffset=\"420\"/><path id=\"cy1h\" d=\"M836 450 L860 474 L882 446\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0\"/><path id=\"cy2\" d=\"M650 590 L440 590\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"240\" stroke-dashoffset=\"240\"/><path id=\"cy2h\" d=\"M466 568 L438 590 L466 612\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0\"/><path id=\"cy3\" d=\"M220 470 C 200 340 260 200 390 140\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"420\" stroke-dashoffset=\"420\"/><path id=\"cy3h\" d=\"M362 128 L392 138 L378 166\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0\"/><text id=\"bq\" x=\"540\" y=\"400\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"160\" fill=\"#e5484d\">?</text></svg>",
+    "js": [
+     "tl.from(\"#k1\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[kampus,]);",
+     "tl.from(\"#k2\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[perusahaan,]);",
+     "tl.from(\"#k3\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[negara?]);",
+     "tl.to(\"#cy1\",{strokeDashoffset:0,duration:0.35,ease:\"power2.out\"},@[negara?]);tl.to(\"#cy1h\",{opacity:1,duration:.05},@[negara?]+0.31);",
+     "tl.to(\"#cy2\",{strokeDashoffset:0,duration:0.3,ease:\"power2.out\"},@[negara?]+.25);tl.to(\"#cy2h\",{opacity:1,duration:.05},@[negara?]+.25+0.26);",
+     "tl.to(\"#cy3\",{strokeDashoffset:0,duration:0.35,ease:\"power2.out\"},@[negara?]+.5);tl.to(\"#cy3h\",{opacity:1,duration:.05},@[negara?]+.5+0.31);",
+     "tl.from(\"#bq\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[negara?]+.7);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[kampus,]",
+      0.6
+     ],
+     [
+      "pop2.mp3",
+      "@[perusahaan,]",
+      0.6
+     ],
+     [
+      "pop2.mp3",
+      "@[negara?]",
+      0.6
+     ],
+     [
+      "swish.mp3",
+      "@[negara?]+.3",
+      0.5
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "negara?",
+     "pose": "what"
+    }
+   ],
+   "chapter": "salah siapa?"
+  },
+  {
+   "narration": "Kalau semua saling tunjuk, yang bergerak cuma antreannya, makin panjang. Tulis di komentar.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><text x=\"120\" y=\"300\" text-anchor=\"start\" font-family=\"Mono\" font-weight=\"500\" font-size=\"28\" fill=\"#6e695f\" letter-spacing=\"2\">ANTREAN KERJA</text><path d=\"M60 430 L1040 430\" stroke=\"#c9c2b6\" stroke-width=\"8\" stroke-dasharray=\"18 14\"/><g transform=\"translate(90,420) scale(0.6)\"><g id=\"lq0\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(172,420) scale(0.6)\"><g id=\"lq1\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(254,420) scale(0.6)\"><g id=\"lq2\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(336,420) scale(0.6)\"><g id=\"lq3\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(418,420) scale(0.6)\"><g id=\"lq4\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(500,420) scale(0.6)\"><g id=\"lq5\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(582,420) scale(0.6)\"><g id=\"lq6\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(664,420) scale(0.6)\"><g id=\"lq7\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(746,420) scale(0.6)\"><g id=\"lq8\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(828,420) scale(0.6)\"><g id=\"lq9\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(910,420) scale(0.6)\"><g id=\"lq10\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(992,420) scale(0.6)\"><g id=\"lq11\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><path d=\"M-40 -170 L0 -186 L40 -170 L0 -154 Z\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -173 L34 -146\" stroke=\"#e0a526\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"-142\" r=\"6\" fill=\"#e0a526\"/></g></g><g transform=\"translate(900,250)\"><g id=\"pj\"><rect x=\"-80\" y=\"-38\" width=\"160\" height=\"76\" rx=\"38\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#fff\">+++</text></g></g><g transform=\"translate(540,120)\"><g id=\"km\"><rect x=\"-330\" y=\"-62\" width=\"660\" height=\"124\" rx=\"62\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"20\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"54\" fill=\"#fff\">TULIS DI KOMENTAR</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#lq0\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+0.00);",
+     "tl.from(\"#lq1\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+0.12);",
+     "tl.from(\"#lq2\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+0.24);",
+     "tl.from(\"#lq3\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+0.36);",
+     "tl.from(\"#lq4\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+0.48);",
+     "tl.from(\"#lq5\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+0.60);",
+     "tl.from(\"#lq6\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+0.72);",
+     "tl.from(\"#lq7\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+0.84);",
+     "tl.from(\"#lq8\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+0.96);",
+     "tl.from(\"#lq9\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+1.08);",
+     "tl.from(\"#lq10\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+1.20);",
+     "tl.from(\"#lq11\",{x:60,opacity:0,duration:.25,ease:\"back.out(2)\"},@[antreannya,]+1.32);",
+     "tl.from(\"#pj\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[makin]);",
+     "tl.from(\"#km\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[Tulis]);",
+     "tl.to(\"#km\",{scale:1.06,transformOrigin:\"50% 50%\",duration:.3,yoyo:true,repeat:3},@[komentar.]);"
+    ],
+    "sfx": [
+     [
+      "tick.mp3",
+      "@[antreannya,]",
+      0.5
+     ],
+     [
+      "tick.mp3",
+      "@[antreannya,]+.6",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[makin]",
+      0.6
+     ],
+     [
+      "ding.mp3",
+      "@[Tulis]",
+      0.7
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "tunjuk"
+    },
+    {
+     "at": "antreannya,",
+     "pose": "facepalm"
+    },
+    {
+     "at": "Tulis",
+     "pose": "dadah2"
+    }
+   ],
+   "meme": {
+    "at": "saling tunjuk,",
+    "top": "Semua nunjuk",
+    "bottom": "Nggak ada yang gerak",
+    "pose": "facepalm",
+    "dur": 1.9
+   }
+  }
+ ]
+}
