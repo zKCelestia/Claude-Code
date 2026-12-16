@@ -1,0 +1,819 @@
+{
+ "style": "v3",
+ "look": "gabungan",
+ "audio": "assets/narasi.mp3",
+ "audio_duration": 74.27,
+ "words": "data/whisper.json",
+ "handle": "@arsyacassano",
+ "avatar": "../yt-ai-monetisasi/assets/avatar.png",
+ "poses": {
+  "dadah2": "../yt-ai-monetisasi/assets/pose/dadah2.png",
+  "facepalm": "../yt-ai-monetisasi/assets/pose/facepalm.png",
+  "kaget": "../yt-ai-monetisasi/assets/pose/kaget.png",
+  "lirik": "../yt-ai-monetisasi/assets/pose/lirik.png",
+  "mikir": "../yt-ai-monetisasi/assets/pose/mikir.png",
+  "ngeledek": "../yt-ai-monetisasi/assets/pose/ngeledek.png",
+  "nunjuk": "../yt-ai-monetisasi/assets/pose/nunjuk.png",
+  "serius": "../yt-ai-monetisasi/assets/pose/serius.png",
+  "shock": "../yt-ai-monetisasi/assets/pose/shock.png",
+  "smug": "../yt-ai-monetisasi/assets/pose/smug.png",
+  "tunjuk": "../yt-ai-monetisasi/assets/pose/tunjuk.png",
+  "what": "../yt-ai-monetisasi/assets/pose/what.png"
+ },
+ "music": {
+  "src": "../yt-ai-monetisasi/assets/music.mp3",
+  "volume": 0.06,
+  "fade_out": 2.0
+ },
+ "accent": {
+  "red": [
+   "lebay.",
+   "prestasi.",
+   "jual?",
+   "meleset",
+   "cukup."
+  ],
+  "green": [
+   "kepercayaan."
+  ],
+  "num": [
+   "enam",
+   "belas",
+   "ribu",
+   "tiga",
+   "ratus",
+   "sembilan",
+   "puluh",
+   "dua",
+   "empat",
+   "delapan",
+   "ratusan.",
+   "koma",
+   "persen",
+   "persen,",
+   "persen.",
+   "sepuluh",
+   "ribu.",
+   "Desember,"
+  ]
+ },
+ "scenes": [
+  {
+   "narration": "Hitungan Bloomberg: rupiah wajarnya enam belas ribu tiga ratus sembilan puluh dua per dolar.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(560,260)\"><g id=\"tgp\"><path d=\"M-260 -120 L180 -120 L280 0 L180 120 L-260 120 Q-280 120 -280 100 L-280 -100 Q-280 -120 -260 -120 Z\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"0\" r=\"18\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-40\" y=\"-52\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"600\" font-size=\"34\" fill=\"#6e695f\" letter-spacing=\"3\">NILAI WAJAR</text><text x=\"-170\" y=\"52\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"54\" fill=\"#1f2233\">Rp</text><text id=\"fv\" x=\"10\" y=\"56\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"92\" fill=\"#0e8a63\">0</text></g></g><path d=\"M760 140 C 860 40 900 20 960 10\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"/><g transform=\"translate(860,520)\"><g id=\"usd\"><rect x=\"-130.0\" y=\"-65.0\" width=\"260\" height=\"130\" rx=\"14\" fill=\"#a8d5a2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-112.0\" y=\"-47.0\" width=\"224\" height=\"94\" rx=\"10\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"0\" r=\"33.800000000000004\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"13.0\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"33\" fill=\"#1f2233\">$1</text></g></g><text id=\"pd\" x=\"860\" y=\"640\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"30\" fill=\"#1f2233\">PER 1 DOLAR AS</text><g transform=\"translate(540,40)\"><g id=\"bl\"><rect x=\"-251.0\" y=\"-28\" width=\"502\" height=\"56\" rx=\"12\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"10.799999999999999\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"30\" fill=\"#fff\" letter-spacing=\"2\">BLOOMBERG · MODEL BEER</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#bl\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@0+.05);",
+     "tl.from(\"#tgp\",{y:80,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[rupiah]);",
+     "(()=>{const o={v:0};tl.to(o,{v:16392,duration:2.2,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"fv\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:0,maximumFractionDigits:0})+\"\"}},@[enam])})();",
+     "tl.from(\"#usd\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[per]);",
+     "tl.from(\"#pd\",{y:20,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[dolar.]);",
+     "tl.to(\"#tgp\",{rotation:-3,transformOrigin:\"90% 50%\",duration:.8,yoyo:true,repeat:3,ease:\"sine.inOut\"},@[dolar.]);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@0+.05",
+      0.5
+     ],
+     [
+      "swish.mp3",
+      "@[rupiah]",
+      0.5
+     ],
+     [
+      "levelup.mp3",
+      "@[enam]",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[per]",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "enam",
+     "pose": "nunjuk"
+    }
+   ],
+   "chapter": "wajarnya berapa"
+  },
+  {
+   "narration": "Kenyataannya? Senin, empat belas Desember, delapan belas ribu empat ratusan.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><path d=\"M120 560 L940 560\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"bF\" x=\"190\" y=\"260\" width=\"220\" height=\"300\" rx=\"14\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"bM\" x=\"560\" y=\"223\" width=\"220\" height=\"337\" rx=\"14\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"300\" y=\"610\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">WAJAR</text><text x=\"670\" y=\"610\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">PASAR</text><text x=\"300\" y=\"234\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#0e8a63\">16.392</text><text id=\"mv\" x=\"670\" y=\"197\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#e5484d\">0</text><path id=\"gapl\" d=\"M190 260 L800 260\" stroke=\"#0e8a63\" stroke-width=\"5\" stroke-dasharray=\"14 10\" fill=\"none\"/><g transform=\"translate(930,170)\"><g id=\"cal\"><rect x=\"-90\" y=\"-90\" width=\"180\" height=\"180\" rx=\"16\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-90\" y=\"-90\" width=\"180\" height=\"56\" rx=\"16\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-48\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"30\" fill=\"#fff\">SENIN</text><text x=\"0\" y=\"50\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"84\" fill=\"#1f2233\">14</text><text x=\"0\" y=\"82\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"20\" fill=\"#6e695f\">DES 2026</text></g></g><text x=\"880\" y=\"700\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">BLOOMBERG TECHNOZ</text><text x=\"880\" y=\"735\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">14 DES 2026</text></svg>",
+    "js": [
+     "tl.from(\"#bF\",{y:40,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.from(\"#cal\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[Senin,]);",
+     "tl.from(\"#bM\",{scaleY:0,transformOrigin:\"50% 100%\",duration:.8,ease:\"power3.out\"},@[delapan]);",
+     "(()=>{const o={v:0};tl.to(o,{v:18413,duration:1.2,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"mv\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:0,maximumFractionDigits:0})+\"\"}},@[delapan])})();",
+     "tl.from(\"#gapl\",{opacity:0,duration:.3},@[ratusan.]);",
+     "tl.fromTo(\"#bM\",{x:-6},{x:6,duration:.05,yoyo:true,repeat:5,immediateRender:false},@[ratusan.]+.2);tl.set(\"#bM\",{x:0},@[ratusan.]+.2+0.30);"
+    ],
+    "sfx": [
+     [
+      "swish.mp3",
+      "@[Kenyataannya?]",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[Senin,]",
+      0.6
+     ],
+     [
+      "levelup.mp3",
+      "@[delapan]",
+      0.5
+     ],
+     [
+      "hit.mp3",
+      "@[ratusan.]",
+      0.5
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "lirik"
+    },
+    {
+     "at": "delapan",
+     "pose": "kaget",
+     "shake": true
+    }
+   ]
+  },
+  {
+   "narration": "Angkanya dari model BEER. Bukan bir,",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(330,380)\"><g id=\"beer\"><text x=\"0\" y=\"0\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"150\" fill=\"#1f2233\">BEER</text></g></g><g transform=\"translate(780,380)\"><g id=\"mug\"><rect x=\"-90\" y=\"-110\" width=\"180\" height=\"230\" rx=\"18\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 -60 Q160 -60 160 0 Q160 60 90 60\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"14\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-100 -110 Q-110 -170 -50 -160 Q-30 -200 20 -175 Q60 -205 90 -160 Q130 -150 100 -110 Z\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-40 -60 L-40 80 M0 -60 L0 80 M40 -60 L40 80\" stroke=\"#c98a12\" stroke-width=\"8\" stroke-linecap=\"round\"/></g></g><g id=\"mx\"><path d=\"M650 200 L910 560 M910 200 L650 560\" stroke=\"#e5484d\" stroke-width=\"22\" stroke-linecap=\"round\"/></g></svg>",
+    "js": [
+     "tl.from(\"#beer\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[BEER.]);",
+     "tl.from(\"#mug\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[Bukan]);",
+     "tl.from(\"#mx\",{opacity:0,scale:1.6,transformOrigin:\"780px 380px\",duration:.2,ease:\"power4.in\"},@[bir,]);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[BEER.]",
+      0.6
+     ],
+     [
+      "swish.mp3",
+      "@[Bukan]",
+      0.5
+     ],
+     [
+      "stamp.wav",
+      "@[bir,]+.12",
+      0.8
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "Bukan",
+     "pose": "ngeledek"
+    }
+   ],
+   "chapter": "undervalued itu apa"
+  },
+  {
+   "narration": "tapi Behavioral Equilibrium Exchange Rate, nilai tukar wajar menurut fundamental ekonomi.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(200,60)\"><g id=\"ac0\"><rect x=\"-52\" y=\"-52\" width=\"104\" height=\"104\" rx=\"16\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"26\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"72\" fill=\"#fff\">B</text></g></g><text id=\"aw0\" x=\"280\" y=\"76\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#1f2233\">Behavioral</text><g transform=\"translate(200,180)\"><g id=\"ac1\"><rect x=\"-52\" y=\"-52\" width=\"104\" height=\"104\" rx=\"16\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"26\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"72\" fill=\"#fff\">E</text></g></g><text id=\"aw1\" x=\"280\" y=\"196\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#1f2233\">Equilibrium</text><g transform=\"translate(200,300)\"><g id=\"ac2\"><rect x=\"-52\" y=\"-52\" width=\"104\" height=\"104\" rx=\"16\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"26\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"72\" fill=\"#fff\">E</text></g></g><text id=\"aw2\" x=\"280\" y=\"316\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#1f2233\">Exchange</text><g transform=\"translate(200,420)\"><g id=\"ac3\"><rect x=\"-52\" y=\"-52\" width=\"104\" height=\"104\" rx=\"16\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"26\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"72\" fill=\"#1f2233\">R</text></g></g><text id=\"aw3\" x=\"280\" y=\"436\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#1f2233\">Rate</text><g transform=\"translate(830,120) scale(0.9)\"><g id=\"fe\"><rect x=\"-210\" y=\"-70\" width=\"420\" height=\"140\" rx=\"20\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-14\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"600\" font-size=\"34\" fill=\"#6e695f\" letter-spacing=\"2\">FUNDAMENTAL</text><text x=\"0\" y=\"44\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#1f2233\">EKONOMI</text></g></g><path id=\"fa\" d=\"M830 210 L830 400\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"200\" stroke-dashoffset=\"200\"/><path id=\"fah\" d=\"M806 376 L830 402 L854 376\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0\"/><g transform=\"translate(830,480) scale(0.9)\"><g id=\"nw\"><rect x=\"-190\" y=\"-56\" width=\"380\" height=\"112\" rx=\"56\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"18\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"46\" fill=\"#fff\">NILAI WAJAR</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#ac0\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[Behavioral]);",
+     "tl.from(\"#aw0\",{x:-40,opacity:0,duration:.3},@[Behavioral]+.05);",
+     "tl.from(\"#ac1\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[Equilibrium]);",
+     "tl.from(\"#aw1\",{x:-40,opacity:0,duration:.3},@[Equilibrium]+.05);",
+     "tl.from(\"#ac2\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[Exchange]);",
+     "tl.from(\"#aw2\",{x:-40,opacity:0,duration:.3},@[Exchange]+.05);",
+     "tl.from(\"#ac3\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[Rate,]);",
+     "tl.from(\"#aw3\",{x:-40,opacity:0,duration:.3},@[Rate,]+.05);",
+     "tl.from(\"#fe\",{y:40,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[fundamental]);",
+     "tl.to(\"#fa\",{strokeDashoffset:0,duration:0.4,ease:\"power2.out\"},@[fundamental]+.3);tl.to(\"#fah\",{opacity:1,duration:.05},@[fundamental]+.3+0.36);",
+     "tl.from(\"#nw\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[ekonomi.]);"
+    ],
+    "sfx": [
+     [
+      "tick.mp3",
+      "@[Behavioral]",
+      0.45
+     ],
+     [
+      "tick.mp3",
+      "@[Equilibrium]",
+      0.45
+     ],
+     [
+      "tick.mp3",
+      "@[Exchange]",
+      0.45
+     ],
+     [
+      "tick.mp3",
+      "@[Rate,]",
+      0.45
+     ],
+     [
+      "pop2.mp3",
+      "@[fundamental]",
+      0.5
+     ],
+     [
+      "ding.mp3",
+      "@[ekonomi.]",
+      0.5
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "nilai",
+     "pose": "nunjuk"
+    }
+   ]
+  },
+  {
+   "narration": "Akhir Oktober, rupiah sembilan koma enam persen di bawah nilai wajarnya, lebih dalam dari Agustus.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><text x=\"120\" y=\"50\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"30\" fill=\"#0e8a63\">NILAI WAJAR</text><path d=\"M120 170 L960 170\" stroke=\"#0e8a63\" stroke-width=\"8\" stroke-dasharray=\"20 12\" stroke-linecap=\"round\"/><rect id=\"b8\" x=\"230\" y=\"170\" width=\"200\" height=\"353\" rx=\"12\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"b9\" x=\"620\" y=\"170\" width=\"200\" height=\"403\" rx=\"12\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"v8\" x=\"330\" y=\"579\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"50\" fill=\"#b06d00\">−8,4%</text><text id=\"v9\" x=\"720\" y=\"629\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"56\" fill=\"#e5484d\">0</text><text x=\"330\" y=\"146\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"32\" fill=\"#1f2233\">AGUSTUS</text><text x=\"720\" y=\"146\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"32\" fill=\"#1f2233\">29 OKTOBER</text><g transform=\"translate(720,60)\"><g id=\"ud\"><rect x=\"-139.0\" y=\"-28\" width=\"278\" height=\"56\" rx=\"12\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"10.799999999999999\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"30\" fill=\"#fff\" letter-spacing=\"2\">UNDERVALUED</text></g></g><text x=\"880\" y=\"700\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">BLOOMBERG TECHNOZ</text><text x=\"880\" y=\"735\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">14 DES 2026</text></svg>",
+    "js": [
+     "tl.from(\"#b9\",{scaleY:0,transformOrigin:\"50% 0%\",duration:.8,ease:\"power3.out\"},@[sembilan]);",
+     "(()=>{const o={v:0};tl.to(o,{v:-9.6,duration:0.8,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"v9\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:1,maximumFractionDigits:1})+\"%\"}},@[sembilan])})();",
+     "tl.from(\"#ud\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[bawah]);",
+     "tl.from(\"#b8\",{scaleY:0,transformOrigin:\"50% 0%\",duration:.6,ease:\"power3.out\"},@[lebih]);",
+     "tl.from(\"#v8\",{y:20,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[Agustus.]);"
+    ],
+    "sfx": [
+     [
+      "levelup.mp3",
+      "@[sembilan]",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[bawah]",
+      0.6
+     ],
+     [
+      "swish.mp3",
+      "@[lebih]",
+      0.5
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "bawah",
+     "pose": "serius"
+    },
+    {
+     "at": "lebih",
+     "pose": "nunjuk"
+    }
+   ]
+  },
+  {
+   "narration": "Katanya juga, terburuk di dunia. Nah, ini lebay.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(540,330)\"><g id=\"gl\"><circle r=\"170\" fill=\"#bfe3f0\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-120 -80 Q-60 -120 -10 -90 Q20 -40 -40 -10 Q-90 10 -110 -30 Z\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 20 Q90 -10 130 40 Q120 110 60 120 Q20 80 30 20 Z\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-170 0 Q0 60 170 0\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"4\"/></g></g><g transform=\"translate(540,70)\"><g id=\"kb\"><path d=\"M-261.5 -42 Q-261.5 -60 -243.5 -60 L243.5 -60 Q261.5 -60 261.5 -42 L261.5 22 Q261.5 40 243.5 40 L-199.5 40 L-231.5 76 L-221.5 40 L-243.5 40 Q-261.5 40 -261.5 22 Z\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"46\" fill=\"#1f2233\">Terburuk di dunia?</text></g></g><g transform=\"translate(760,560) rotate(-8)\"><g id=\"lb\"><rect x=\"-150.5\" y=\"-46\" width=\"301\" height=\"92\" rx=\"14\" fill=\"rgba(255,255,255,.92)\" stroke=\"#e5484d\" stroke-width=\"8\"/><text x=\"0\" y=\"25.2\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"70\" fill=\"#e5484d\">LEBAY</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#gl\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.from(\"#kb\",{scale:0,opacity:0,transformOrigin:\"20% 100%\",duration:0.32,ease:\"back.out(2.2)\"},@[terburuk]);",
+     "tl.to(\"#gl\",{rotation:360,transformOrigin:\"50% 50%\",duration:2.2,ease:\"power1.inOut\"},@0);",
+     "tl.from(\"#lb\",{scale:2.2,opacity:0,transformOrigin:\"50% 50%\",duration:.2,ease:\"power4.in\"},@[lebay.]);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[terburuk]",
+      0.6
+     ],
+     [
+      "stamp.wav",
+      "@[lebay.]+.15",
+      0.8
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "lirik"
+    },
+    {
+     "at": "Nah,",
+     "pose": "ngeledek"
+    }
+   ],
+   "chapter": "terburuk sedunia?"
+  },
+  {
+   "narration": "Sejak awal tahun rupiah melemah hampir sepuluh persen, paling parah di Asia.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><text x=\"80\" y=\"60\" text-anchor=\"start\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">PELEMAHAN SEJAK AWAL 2026 · ASIA</text><text x=\"306\" y=\"180\" text-anchor=\"end\" font-family=\"Pop\" font-weight=\"800\" font-size=\"38\" fill=\"#1f2233\">RUPIAH</text><rect id=\"as0\" x=\"330\" y=\"130\" width=\"488\" height=\"76\" rx=\"14\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"asv0\" x=\"838\" y=\"184\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"46\" fill=\"#e5484d\">0</text><text x=\"306\" y=\"330\" text-anchor=\"end\" font-family=\"Pop\" font-weight=\"800\" font-size=\"38\" fill=\"#1f2233\">PESO FILIPINA</text><rect id=\"as1\" x=\"330\" y=\"280\" width=\"430\" height=\"76\" rx=\"14\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"asv1\" x=\"780\" y=\"334\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"46\" fill=\"#b06d00\">0</text><text x=\"306\" y=\"480\" text-anchor=\"end\" font-family=\"Pop\" font-weight=\"800\" font-size=\"38\" fill=\"#1f2233\">BAHT</text><rect id=\"as2\" x=\"330\" y=\"430\" width=\"367\" height=\"76\" rx=\"14\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"asv2\" x=\"717\" y=\"484\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"46\" fill=\"#1aa3a3\">0</text><g transform=\"translate(800,560)\"><g id=\"ja\"><rect x=\"-159.0\" y=\"-38.0\" width=\"318\" height=\"76.0\" rx=\"38.0\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"14.399999999999999\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#fff\">#1 DI ASIA</text></g></g><text x=\"880\" y=\"700\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">REUTERS VIA KONTAN</text><text x=\"880\" y=\"735\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">9 DES 2026</text></svg>",
+    "js": [
+     "tl.from(\"#as0\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.6,ease:\"power3.out\"},@[melemah]);",
+     "(()=>{const o={v:0};tl.to(o,{v:-9.4,duration:0.6,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"asv0\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:1,maximumFractionDigits:1})+\"%\"}},@[melemah])})();",
+     "tl.from(\"#as1\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.6,ease:\"power3.out\"},@[paling]);",
+     "(()=>{const o={v:0};tl.to(o,{v:-8.27,duration:0.6,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"asv1\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:2,maximumFractionDigits:2})+\"%\"}},@[paling])})();",
+     "tl.from(\"#as2\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.6,ease:\"power3.out\"},@[parah]);",
+     "(()=>{const o={v:0};tl.to(o,{v:-7.06,duration:0.6,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"asv2\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:2,maximumFractionDigits:2})+\"%\"}},@[parah])})();",
+     "tl.from(\"#ja\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[paling]+.3);"
+    ],
+    "sfx": [
+     [
+      "levelup.mp3",
+      "@[melemah]",
+      0.4
+     ],
+     [
+      "levelup.mp3",
+      "@[paling]",
+      0.4
+     ],
+     [
+      "levelup.mp3",
+      "@[parah]",
+      0.4
+     ],
+     [
+      "ding.mp3",
+      "@[paling]+.3",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "paling",
+     "pose": "nunjuk"
+    }
+   ]
+  },
+  {
+   "narration": "Tapi lira Turki anjlok delapan belas persen.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><text x=\"80\" y=\"60\" text-anchor=\"start\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">PELEMAHAN SEJAK AWAL 2026 · DUNIA</text><text x=\"356\" y=\"180\" text-anchor=\"end\" font-family=\"Pop\" font-weight=\"800\" font-size=\"38\" fill=\"#1f2233\">LIRA TURKI</text><rect id=\"wd0\" x=\"380\" y=\"130\" width=\"468\" height=\"76\" rx=\"14\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"wdv0\" x=\"868\" y=\"184\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"46\" fill=\"#e5484d\">0</text><text x=\"356\" y=\"330\" text-anchor=\"end\" font-family=\"Pop\" font-weight=\"800\" font-size=\"38\" fill=\"#1f2233\">POUND MESIR</text><rect id=\"wd1\" x=\"380\" y=\"280\" width=\"338\" height=\"76\" rx=\"14\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"wdv1\" x=\"738\" y=\"334\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"46\" fill=\"#b06d00\">0</text><text x=\"356\" y=\"480\" text-anchor=\"end\" font-family=\"Pop\" font-weight=\"800\" font-size=\"38\" fill=\"#1f2233\">RUPIAH</text><rect id=\"wd2\" x=\"380\" y=\"430\" width=\"268\" height=\"76\" rx=\"14\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"wdv2\" x=\"668\" y=\"484\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"46\" fill=\"#2d3a6b\">0</text><text x=\"880\" y=\"700\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">KATADATA</text><text x=\"880\" y=\"735\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">2 DES 2026</text></svg>",
+    "js": [
+     "tl.from(\"#wd0\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.6,ease:\"power3.out\"},@[lira]);",
+     "(()=>{const o={v:0};tl.to(o,{v:-18,duration:0.6,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"wdv0\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:0,maximumFractionDigits:0})+\"%\"}},@[lira])})();",
+     "tl.from(\"#wd1\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.6,ease:\"power3.out\"},@[anjlok]);",
+     "(()=>{const o={v:0};tl.to(o,{v:-13,duration:0.6,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"wdv1\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:0,maximumFractionDigits:0})+\"%\"}},@[anjlok])})();",
+     "tl.from(\"#wd2\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.6,ease:\"power3.out\"},@[persen.]);",
+     "(()=>{const o={v:0};tl.to(o,{v:-10.31,duration:0.6,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"wdv2\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:2,maximumFractionDigits:2})+\"%\"}},@[persen.])})();",
+     "tl.fromTo(\"#wd0\",{x:-6},{x:6,duration:.05,yoyo:true,repeat:5,immediateRender:false},@[delapan]);tl.set(\"#wd0\",{x:0},@[delapan]+0.30);"
+    ],
+    "sfx": [
+     [
+      "levelup.mp3",
+      "@[lira]",
+      0.4
+     ],
+     [
+      "levelup.mp3",
+      "@[anjlok]",
+      0.4
+     ],
+     [
+      "levelup.mp3",
+      "@[persen.]",
+      0.4
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "smug"
+    },
+    {
+     "at": "anjlok",
+     "pose": "kaget",
+     "shake": true
+    }
+   ]
+  },
+  {
+   "narration": "Juara Asia, bukan juara dunia. Tetap bukan prestasi.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(560,380)\"><g id=\"pd2\"><rect x=\"-330\" y=\"0\" width=\"300\" height=\"220\" rx=\"10\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"30\" y=\"60\" width=\"300\" height=\"160\" rx=\"10\" fill=\"#d9d3c7\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-180\" y=\"140\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"54\" fill=\"#1f2233\">ASIA</text><text x=\"180\" y=\"170\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"54\" fill=\"#8a857c\">DUNIA</text></g></g><g transform=\"translate(380,270)\"><g id=\"cup\"><path d=\"M-70 -110 L70 -110 L60 -20 Q50 30 0 36 Q-50 30 -60 -20 Z\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-66 -90 Q-120 -90 -110 -40 Q-100 -10 -60 -16 M66 -90 Q120 -90 110 -40 Q100 -10 60 -16\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-14\" y=\"36\" width=\"28\" height=\"34\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-50\" y=\"70\" width=\"100\" height=\"26\" rx=\"6\" fill=\"#1f2233\"/><text x=\"0\" y=\"-50\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">IDR</text></g></g><g transform=\"translate(740,350)\"><g id=\"nx\"><path d=\"M-50 -50 L50 50 M50 -50 L-50 50\" stroke=\"#e5484d\" stroke-width=\"18\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(560,120) rotate(-5)\"><g id=\"bp\"><rect x=\"-293.5\" y=\"-46\" width=\"587\" height=\"92\" rx=\"14\" fill=\"rgba(255,255,255,.92)\" stroke=\"#e5484d\" stroke-width=\"8\"/><text x=\"0\" y=\"20.16\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"56\" fill=\"#e5484d\">BUKAN PRESTASI</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#pd2\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.from(\"#cup\",{scale:0,opacity:0,transformOrigin:\"50% 100%\",duration:0.32,ease:\"back.out(2.2)\"},@[Juara]);",
+     "tl.from(\"#nx\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[dunia.]);",
+     "tl.from(\"#bp\",{scale:2.2,opacity:0,transformOrigin:\"50% 50%\",duration:.2,ease:\"power4.in\"},@[prestasi.]);"
+    ],
+    "sfx": [
+     [
+      "levelup.mp3",
+      "@[Juara]",
+      0.5
+     ],
+     [
+      "hit.mp3",
+      "@[dunia.]",
+      0.5
+     ],
+     [
+      "stamp.wav",
+      "@[prestasi.]+.15",
+      0.8
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "ngeledek"
+    },
+    {
+     "at": "Tetap",
+     "pose": "facepalm"
+    }
+   ]
+  },
+  {
+   "narration": "Kalau kata model kemurahan, kenapa pasar tetap jual?",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(300,220)\"><g id=\"lbl\"><path d=\"M-170 -80 L120 -80 L190 0 L120 80 L-170 80 Z\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"130\" cy=\"0\" r=\"14\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-30\" y=\"22\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"62\" fill=\"#0e8a63\">MURAH</text></g></g><text x=\"300\" y=\"360\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"28\" fill=\"#6e695f\" letter-spacing=\"2\">KATA MODEL</text><g transform=\"translate(650,500) scale(0.9)\"><g id=\"tr0\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/></g></g><g transform=\"translate(770,500) scale(0.9)\"><g id=\"tr1\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/></g></g><g transform=\"translate(890,500) scale(0.9)\"><g id=\"tr2\"><rect x=\"-15\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><rect x=\"2\" y=\"-46\" width=\"13\" height=\"46\" rx=\"6\" fill=\"#1f2233\"/><path d=\"M-30 -42 L-30 -100 Q-30 -122 -8 -122 L8 -122 Q30 -122 30 -100 L30 -42 Z\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-146\" r=\"26\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/><circle cx=\"9\" cy=\"-148\" r=\"3.5\" fill=\"#1f2233\"/></g></g><g transform=\"translate(770,160)\"><g id=\"jb\"><rect x=\"-150\" y=\"-60\" width=\"300\" height=\"120\" rx=\"30\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"22\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"64\" fill=\"#fff\">JUAL</text></g></g><text id=\"qq\" x=\"540\" y=\"640\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"120\" fill=\"#e5484d\">?</text></svg>",
+    "js": [
+     "tl.from(\"#lbl\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[model]);",
+     "tl.from(\"#tr0\",{y:40,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[pasar]);",
+     "tl.from(\"#tr1\",{y:40,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[pasar]+.1);",
+     "tl.from(\"#tr2\",{y:40,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[pasar]+.2);",
+     "tl.from(\"#jb\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[jual?]);",
+     "tl.to(\"#jb\",{scale:.9,transformOrigin:\"50% 50%\",duration:.1,yoyo:true,repeat:3},@[jual?]+.35);",
+     "tl.from(\"#qq\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[kenapa]);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[model]",
+      0.6
+     ],
+     [
+      "pop2.mp3",
+      "@[jual?]",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "mikir"
+    },
+    {
+     "at": "kenapa",
+     "pose": "what"
+    }
+   ],
+   "chapter": "kenapa pasar nggak percaya"
+  },
+  {
+   "narration": "Karena kurs itu soal kepercayaan.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(540,330)\"><g id=\"kpm\"><rect x=\"-290\" y=\"-80\" width=\"580\" height=\"160\" rx=\"24\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"kp0\" x=\"-260\" y=\"-50\" width=\"94\" height=\"100\" rx=\"12\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"kp1\" x=\"-154\" y=\"-50\" width=\"94\" height=\"100\" rx=\"12\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"kp2\" x=\"-48\" y=\"-50\" width=\"94\" height=\"100\" rx=\"12\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"kp3\" x=\"58\" y=\"-50\" width=\"94\" height=\"100\" rx=\"12\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"kp4\" x=\"164\" y=\"-50\" width=\"94\" height=\"100\" rx=\"12\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><text id=\"kpt\" x=\"540\" y=\"180\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"64\" fill=\"#1f2233\">KEPERCAYAAN</text><g transform=\"translate(540,560)\"><g id=\"kb2\"><g transform=\"translate(0,0)\"><g id=\"kc\"><circle r=\"80\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle r=\"62\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-dasharray=\"10 10\"/><text x=\"0\" y=\"17.6\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"49\" fill=\"#1f2233\">Rp</text></g></g></g></g></svg>",
+    "js": [
+     "tl.from(\"#kpt\",{y:30,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.from(\"#kpm\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[kurs]);",
+     "tl.to(\"#kp1\",{opacity:.15,duration:.15},@[kepercayaan.]+0.42);",
+     "tl.to(\"#kp2\",{opacity:.15,duration:.15},@[kepercayaan.]+0.28);",
+     "tl.to(\"#kp3\",{opacity:.15,duration:.15},@[kepercayaan.]+0.14);",
+     "tl.to(\"#kp4\",{opacity:.15,duration:.15},@[kepercayaan.]+0.00);",
+     "tl.to(\"#kb2\",{y:60,rotation:-20,duration:.6,ease:\"power2.in\"},@[kepercayaan.]+.5);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[kurs]",
+      0.5
+     ],
+     [
+      "tick.mp3",
+      "@[kepercayaan.]",
+      0.5
+     ],
+     [
+      "tick.mp3",
+      "@[kepercayaan.]+.28",
+      0.5
+     ],
+     [
+      "hit.mp3",
+      "@[kepercayaan.]+.9",
+      0.5
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "kepercayaan.",
+     "pose": "nunjuk"
+    }
+   ]
+  },
+  {
+   "narration": "Belanja negara naik enam belas persen, pajak diperkirakan meleset dari target, dan premi risiko utang kita tertinggi sejak April tahun lalu.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(90,80)\"><g id=\"r1\"><text x=\"0\" y=\"0\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">BELANJA NEGARA</text><rect x=\"0\" y=\"20\" width=\"560\" height=\"60\" rx=\"12\" fill=\"#ece8e0\"/><rect id=\"r1b\" x=\"0\" y=\"20\" width=\"482\" height=\"60\" rx=\"12\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"r1c\" x=\"482\" y=\"20\" width=\"78\" height=\"60\" rx=\"12\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"r1v\" x=\"580\" y=\"64\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"44\" fill=\"#e5484d\">+16,2%</text></g></g><g transform=\"translate(90,270)\"><g id=\"r2\"><text x=\"0\" y=\"0\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">PAJAK VS TARGET</text><rect x=\"0\" y=\"20\" width=\"560\" height=\"60\" rx=\"12\" fill=\"#ece8e0\"/><rect id=\"r2b\" x=\"0\" y=\"20\" width=\"549\" height=\"60\" rx=\"12\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M560 6 L560 94\" stroke=\"#e5484d\" stroke-width=\"8\" stroke-dasharray=\"10 8\"/><text id=\"r2v\" x=\"580\" y=\"64\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#e5484d\">MELESET</text></g></g><g transform=\"translate(90,460)\"><g id=\"r3\"><text x=\"0\" y=\"0\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">PREMI RISIKO UTANG (CDS 5TH)</text><rect x=\"0\" y=\"20\" width=\"560\" height=\"60\" rx=\"12\" fill=\"#ece8e0\"/><rect id=\"r3b\" x=\"0\" y=\"20\" width=\"520\" height=\"60\" rx=\"12\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"r3v\" x=\"580\" y=\"64\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"44\" fill=\"#e8457c\">109,39</text></g></g><g transform=\"translate(700,620)\"><g id=\"tg\"><rect x=\"-239.0\" y=\"-28\" width=\"478\" height=\"56\" rx=\"12\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"9.36\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#fff\" letter-spacing=\"2\">TERTINGGI SEJAK APR 2025</text></g></g><text x=\"880\" y=\"700\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">BLOOMBERG TECHNOZ</text><text x=\"880\" y=\"735\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">14 DES 2026</text></svg>",
+    "js": [
+     "tl.from(\"#r1\",{y:30,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[Belanja]);",
+     "tl.from(\"#r1c\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.5},@[enam]);",
+     "tl.from(\"#r1v\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[enam]);",
+     "tl.from(\"#r2\",{y:30,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[pajak]);",
+     "tl.from(\"#r2b\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.9,ease:\"power2.out\"},@[pajak]+.1);",
+     "tl.from(\"#r2v\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[meleset]);",
+     "tl.fromTo(\"#r2v\",{x:-5},{x:5,duration:.05,yoyo:true,repeat:5,immediateRender:false},@[meleset]+.3);tl.set(\"#r2v\",{x:0},@[meleset]+.3+0.30);",
+     "tl.from(\"#r3\",{y:30,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[premi]);",
+     "tl.from(\"#r3b\",{scaleX:0,transformOrigin:\"0% 50%\",duration:.9,ease:\"power2.out\"},@[premi]+.1);",
+     "tl.from(\"#r3v\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[tertinggi]);",
+     "tl.from(\"#tg\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[April]);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[enam]",
+      0.5
+     ],
+     [
+      "hit.mp3",
+      "@[meleset]",
+      0.5
+     ],
+     [
+      "levelup.mp3",
+      "@[premi]",
+      0.4
+     ],
+     [
+      "pop2.mp3",
+      "@[April]",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "pajak",
+     "pose": "facepalm"
+    },
+    {
+     "at": "premi",
+     "pose": "nunjuk"
+    }
+   ]
+  },
+  {
+   "narration": "BI sendiri ngaku rupiah undervalued,",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><text x=\"540\" y=\"40\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"28\" fill=\"#6e695f\" letter-spacing=\"2\">INDEKS NILAI TUKAR RIIL (REER)</text><rect x=\"220\" y=\"160\" width=\"640\" height=\"90\" rx=\"20\" fill=\"#ece8e0\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect id=\"rb\" x=\"220\" y=\"160\" width=\"556\" height=\"90\" rx=\"20\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M860 120 L860 290\" stroke=\"#0e8a63\" stroke-width=\"8\" stroke-dasharray=\"12 8\"/><text x=\"860\" y=\"330\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"30\" fill=\"#0e8a63\">100 = WAJAR</text><text id=\"rv\" x=\"540\" y=\"420\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"96\" fill=\"#e5484d\">0</text><g transform=\"translate(540,560)\"><g id=\"bi\"><rect x=\"-265.5\" y=\"-28\" width=\"531\" height=\"56\" rx=\"12\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"9.36\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#fff\" letter-spacing=\"2\">BANK INDONESIA · 7 DES 2026</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#rb\",{scaleX:0,transformOrigin:\"0% 50%\",duration:1,ease:\"power2.out\"},@[ngaku]);",
+     "(()=>{const o={v:0};tl.to(o,{v:86.89,duration:1,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"rv\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:2,maximumFractionDigits:2})+\"\"}},@[ngaku])})();",
+     "tl.from(\"#bi\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[ngaku]+.3);"
+    ],
+    "sfx": [
+     [
+      "levelup.mp3",
+      "@[ngaku]",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[undervalued,]",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "undervalued,",
+     "pose": "nunjuk"
+    }
+   ],
+   "chapter": "BI bilang apa"
+  },
+  {
+   "narration": "tapi bilang intervensi aja nggak cukup.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(620,340)\"><g id=\"rc\"><circle r=\"190\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle r=\"160\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-dasharray=\"12 10\"/><text x=\"0\" y=\"40\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"120\" fill=\"#1f2233\">Rp</text><path id=\"ck\" d=\"M-150 -110 L-60 -30 L-90 20 L10 90 L-10 140 L60 180\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"500\" stroke-dashoffset=\"500\"/></g></g><g transform=\"translate(560,300)\"><g id=\"bd\"><g transform=\"rotate(-35)\"><rect x=\"-150\" y=\"-40\" width=\"300\" height=\"80\" rx=\"40\" fill=\"#f3c9a5\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-50\" y=\"-40\" width=\"100\" height=\"80\" fill=\"#e8b48c\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g></g><text id=\"it\" x=\"870\" y=\"120\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#2d3a6b\">INTERVENSI</text><g transform=\"translate(620,620) rotate(-4)\"><g id=\"nc\"><rect x=\"-238.0\" y=\"-46\" width=\"476\" height=\"92\" rx=\"14\" fill=\"rgba(255,255,255,.92)\" stroke=\"#e5484d\" stroke-width=\"8\"/><text x=\"0\" y=\"20.16\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"56\" fill=\"#e5484d\">NGGAK CUKUP</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#rc\",{y:50,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.to(\"#ck\",{strokeDashoffset:0,duration:.6,ease:\"power2.out\"},@0+.3);",
+     "tl.from(\"#it\",{y:20,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[intervensi]);",
+     "tl.from(\"#bd\",{x:-300,y:-200,rotation:-40,opacity:0,duration:.4,ease:\"back.out(1.5)\"},@[intervensi]+.1);",
+     "tl.from(\"#nc\",{scale:2.2,opacity:0,transformOrigin:\"50% 50%\",duration:.2,ease:\"power4.in\"},@[cukup.]);"
+    ],
+    "sfx": [
+     [
+      "scratch2.mp3",
+      "@0+.3",
+      0.4
+     ],
+     [
+      "swish.mp3",
+      "@[intervensi]",
+      0.5
+     ],
+     [
+      "stamp.wav",
+      "@[cukup.]+.15",
+      0.8
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "lirik"
+    },
+    {
+     "at": "nggak",
+     "pose": "facepalm"
+    }
+   ]
+  },
+  {
+   "narration": "Malah ada yang ramal tahun depan sembilan belas ribu.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><text x=\"80\" y=\"50\" text-anchor=\"start\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">RAMALAN RUPIAH 2027 (RP/US$)</text><path d=\"M120 600 L960 600 M120 600 L120 120\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path id=\"fc\" d=\"M140 470 C 330 450 520 380 860 170\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-dasharray=\"820\" stroke-dashoffset=\"820\"/><path id=\"fch\" d=\"M828 160 L862 168 L846 202\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0\"/><circle id=\"d0\" cx=\"140\" cy=\"470\" r=\"16\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"140\" y=\"540\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"28\" fill=\"#2d3a6b\">SEKARANG 18.420</text><g transform=\"translate(640,210)\"><g id=\"u1\"><rect x=\"-140\" y=\"-44\" width=\"280\" height=\"88\" rx=\"16\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"16\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#1f2233\">UOB 19.000</text></g></g><g transform=\"translate(880,90)\"><g id=\"u2\"><rect x=\"-160\" y=\"-44\" width=\"320\" height=\"88\" rx=\"16\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"16\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#fff\">MIRAE 19.600</text></g></g><text x=\"880\" y=\"700\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">BLOOMBERG TECHNOZ</text><text x=\"880\" y=\"735\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">14–15 DES 2026</text></svg>",
+    "js": [
+     "tl.from(\"#d0\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@0+.05);",
+     "tl.to(\"#fc\",{strokeDashoffset:0,duration:0.9,ease:\"power2.out\"},@[ramal]);tl.to(\"#fch\",{opacity:1,duration:.05},@[ramal]+0.86);",
+     "tl.from(\"#u1\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[sembilan]);",
+     "tl.from(\"#u2\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[ribu.]);"
+    ],
+    "sfx": [
+     [
+      "swish.mp3",
+      "@[ramal]",
+      0.5
+     ],
+     [
+      "pop2.mp3",
+      "@[sembilan]",
+      0.6
+     ],
+     [
+      "pop2.mp3",
+      "@[ribu.]",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "kaget",
+     "shake": true
+    },
+    {
+     "at": "sembilan",
+     "pose": "shock"
+    }
+   ],
+   "chapter": "terus gimana"
+  },
+  {
+   "narration": "Jadi nilai wajar itu angka di kertas.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(620,330)\"><g id=\"pp\"><rect x=\"-230\" y=\"-260\" width=\"460\" height=\"520\" rx=\"12\" fill=\"#fffaf2\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"-170\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"600\" font-size=\"40\" fill=\"#6e695f\" letter-spacing=\"3\">NILAI WAJAR</text><text x=\"0\" y=\"-40\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"110\" fill=\"#0e8a63\">16.392</text><rect x=\"-180\" y=\"40\" width=\"360\" height=\"14\" rx=\"7\" fill=\"#d9d3c7\"/><rect x=\"-180\" y=\"80\" width=\"240\" height=\"14\" rx=\"7\" fill=\"#d9d3c7\"/><rect x=\"-180\" y=\"120\" width=\"360\" height=\"14\" rx=\"7\" fill=\"#d9d3c7\"/><rect x=\"-180\" y=\"160\" width=\"240\" height=\"14\" rx=\"7\" fill=\"#d9d3c7\"/><rect x=\"-180\" y=\"200\" width=\"360\" height=\"14\" rx=\"7\" fill=\"#d9d3c7\"/></g></g></svg>",
+    "js": [
+     "tl.from(\"#pp\",{y:80,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
+     "tl.to(\"#pp\",{rotation:6,y:20,transformOrigin:\"50% 0%\",duration:.5,yoyo:true,repeat:3,ease:\"sine.inOut\"},@[kertas.]);"
+    ],
+    "sfx": [
+     [
+      "swish.mp3",
+      "@0+.05",
+      0.5
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "smug"
+    },
+    {
+     "at": "kertas.",
+     "pose": "ngeledek"
+    }
+   ]
+  },
+  {
+   "narration": "Yang narik rupiah balik bukan model, tapi kepercayaan.",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(180,380)\"><g id=\"rp\"><circle r=\"110\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle r=\"92\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-dasharray=\"10 10\"/><text x=\"0\" y=\"24.2\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"68\" fill=\"#1f2233\">Rp</text></g></g><g id=\"rope\"><path d=\"M292 380 C 420 350 540 410 660 380\" fill=\"none\" stroke=\"#a5713b\" stroke-width=\"18\" stroke-linecap=\"round\"/></g><g transform=\"translate(830,380)\"><g id=\"kp\"><rect x=\"-170\" y=\"-56\" width=\"340\" height=\"112\" rx=\"56\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"18\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"42\" fill=\"#fff\">KEPERCAYAAN</text></g></g><g transform=\"translate(860,120)\"><g id=\"md\"><rect x=\"-120\" y=\"-44\" width=\"240\" height=\"88\" rx=\"16\" fill=\"#d9d3c7\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"16\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"44\" fill=\"#8a857c\">MODEL</text><path d=\"M-110 -34 L110 34\" stroke=\"#e5484d\" stroke-width=\"10\" stroke-linecap=\"round\"/></g></g></svg>",
+    "js": [
+     "tl.from(\"#rp\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[rupiah]);",
+     "tl.from(\"#rope\",{opacity:0,duration:.3},@[narik]);",
+     "tl.from(\"#md\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[model,]);",
+     "tl.from(\"#kp\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[kepercayaan.]);",
+     "tl.to(\"#rp\",{x:120,duration:.6,ease:\"power2.out\"},@[kepercayaan.]+.3);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@[rupiah]",
+      0.5
+     ],
+     [
+      "hit.mp3",
+      "@[model,]",
+      0.5
+     ],
+     [
+      "ding.mp3",
+      "@[kepercayaan.]",
+      0.6
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "serius"
+    },
+    {
+     "at": "kepercayaan.",
+     "pose": "nunjuk"
+    }
+   ]
+  },
+  {
+   "narration": "Menurut lu, yang dibenerin duluan apa?",
+   "illus": {
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><text id=\"bq\" x=\"700\" y=\"300\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"260\" fill=\"#e5484d\">?</text><g transform=\"translate(620,560)\"><g id=\"km\"><rect x=\"-330\" y=\"-62\" width=\"660\" height=\"124\" rx=\"62\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"20\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"54\" fill=\"#fff\">TULIS DI KOMENTAR</text></g></g></svg>",
+    "js": [
+     "tl.from(\"#bq\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@0+.05);",
+     "tl.from(\"#km\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[duluan]);",
+     "tl.to(\"#km\",{scale:1.06,transformOrigin:\"50% 50%\",duration:.3,yoyo:true,repeat:3},@[apa?]);"
+    ],
+    "sfx": [
+     [
+      "pop2.mp3",
+      "@0+.05",
+      0.6
+     ],
+     [
+      "ding.mp3",
+      "@[duluan]",
+      0.7
+     ]
+    ]
+   },
+   "poses": [
+    {
+     "at": "_start",
+     "pose": "tunjuk"
+    },
+    {
+     "at": "duluan",
+     "pose": "dadah2"
+    }
+   ]
+  }
+ ]
+}
