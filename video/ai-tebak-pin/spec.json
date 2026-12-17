@@ -110,7 +110,7 @@
   {
    "narration": "Kata tes yang lagi viral, AI tetap bisa nebak.",
    "illus": {
-    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(300,330) scale(0.85)\"><g id=\"ph2\"><rect x=\"-110\" y=\"-200\" width=\"220\" height=\"400\" rx=\"34\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-94\" y=\"-182\" width=\"188\" height=\"364\" rx=\"22\" fill=\"#cfe4f2\"/><rect x=\"-30\" y=\"-176\" width=\"60\" height=\"16\" rx=\"8\" fill=\"#1f2233\"/><rect x=\"-94\" y=\"-182\" width=\"188\" height=\"364\" rx=\"22\" fill=\"#2b2b33\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"10\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"120\" fill=\"#55556a\">?</text></g></g><g transform=\"translate(760,300)\"><g id=\"bot\"><rect x=\"-130\" y=\"-110\" width=\"260\" height=\"210\" rx=\"40\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-50\" cy=\"-20\" r=\"26\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"-20\" r=\"26\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle id=\"ey1\" cx=\"-44\" cy=\"-20\" r=\"11\" fill=\"#1f2233\"/><circle id=\"ey2\" cx=\"56\" cy=\"-20\" r=\"11\" fill=\"#1f2233\"/><path d=\"M-50 50 Q0 80 50 50\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M0 -110 L0 -150\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-160\" r=\"14\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"160\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"56\" fill=\"#1f2233\">AI</text></g></g><g transform=\"translate(760,40)\"><g id=\"bv\"><path d=\"M-186.5 -42 Q-186.5 -60 -168.5 -60 L168.5 -60 Q186.5 -60 186.5 -42 L186.5 22 Q186.5 40 168.5 40 L-124.5 40 L-156.5 76 L-146.5 40 L-168.5 40 Q-186.5 40 -186.5 22 Z\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"40\" fill=\"#1f2233\">PIN kamu: ••••</text></g></g><g transform=\"translate(540,650)\"><g id=\"vr\"><rect x=\"-248.0\" y=\"-28\" width=\"496\" height=\"56\" rx=\"12\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"9.36\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#fff\" letter-spacing=\"2\">VIRAL · 4 JUTA+ VIEW DI X</text></g></g></svg>",
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(300,330) scale(0.85)\"><g id=\"ph2\"><rect x=\"-110\" y=\"-200\" width=\"220\" height=\"400\" rx=\"34\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-94\" y=\"-182\" width=\"188\" height=\"364\" rx=\"22\" fill=\"#cfe4f2\"/><rect x=\"-30\" y=\"-176\" width=\"60\" height=\"16\" rx=\"8\" fill=\"#1f2233\"/><rect x=\"-94\" y=\"-182\" width=\"188\" height=\"364\" rx=\"22\" fill=\"#2b2b33\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"10\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"120\" fill=\"#55556a\">?</text></g></g><g transform=\"translate(760,300)\"><g id=\"bot\"><rect x=\"-130\" y=\"-110\" width=\"260\" height=\"210\" rx=\"40\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-50\" cy=\"-20\" r=\"26\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"-20\" r=\"26\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle id=\"ey1\" cx=\"-44\" cy=\"-20\" r=\"11\" fill=\"#1f2233\"/><circle id=\"ey2\" cx=\"56\" cy=\"-20\" r=\"11\" fill=\"#1f2233\"/><path d=\"M-50 50 Q0 80 50 50\" fill=\"none\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M0 -110 L0 -150\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-160\" r=\"14\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"160\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"56\" fill=\"#1f2233\">AI</text></g></g><g transform=\"translate(760,40)\"><g id=\"bv\"><path d=\"M-186.5 -42 Q-186.5 -60 -168.5 -60 L168.5 -60 Q186.5 -60 186.5 -42 L186.5 22 Q186.5 40 168.5 40 L-124.5 40 L-156.5 76 L-146.5 40 L-168.5 40 Q-186.5 40 -186.5 22 Z\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"40\" fill=\"#1f2233\">PIN kamu: ••••</text></g></g><g transform=\"translate(540,650)\"><g id=\"vr\"><rect x=\"-256.5\" y=\"-28\" width=\"513\" height=\"56\" rx=\"12\" fill=\"#e8457c\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"9.36\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#fff\" letter-spacing=\"2\">VIRAL · 18 JUTA+ VIEW DI X</text></g></g></svg>",
     "js": [
      "tl.from(\"#ph2\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
      "tl.from(\"#vr\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[viral,]);",
@@ -151,16 +151,10 @@
   {
    "narration": "GPT enam koma tiga Astra dari OpenAI benar di empat dari lima video.",
    "illus": {
-    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(540,60)\"><g id=\"gpt\"><rect x=\"-212.0\" y=\"-41.8\" width=\"424\" height=\"83.6\" rx=\"41.8\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"15.84\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"44\" fill=\"#fff\">GPT-6.3 ASTRA</text></g></g><text x=\"540\" y=\"150\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">OPENAI · RILIS 11 DES 2026</text><g transform=\"translate(150,300)\"><g id=\"vt0\"><rect x=\"-80\" y=\"-110\" width=\"160\" height=\"220\" rx=\"18\" fill=\"#2b2b33\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-18 -46 L22 -20 L-18 6 Z\" fill=\"#fff\"/><text x=\"0\" y=\"70\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#d9d3c7\">VIDEO 1</text><g transform=\"translate(0,-110)\"><g id=\"vt0b\"><circle r=\"40\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-26 2 L-6 22 L28 -18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></g></g></g><g transform=\"translate(345,300)\"><g id=\"vt1\"><rect x=\"-80\" y=\"-110\" width=\"160\" height=\"220\" rx=\"18\" fill=\"#2b2b33\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-18 -46 L22 -20 L-18 6 Z\" fill=\"#fff\"/><text x=\"0\" y=\"70\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#d9d3c7\">VIDEO 2</text><g transform=\"translate(0,-110)\"><g id=\"vt1b\"><circle r=\"40\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-26 2 L-6 22 L28 -18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></g></g></g><g transform=\"translate(540,300)\"><g id=\"vt2\"><rect x=\"-80\" y=\"-110\" width=\"160\" height=\"220\" rx=\"18\" fill=\"#2b2b33\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-18 -46 L22 -20 L-18 6 Z\" fill=\"#fff\"/><text x=\"0\" y=\"70\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#d9d3c7\">VIDEO 3</text><g transform=\"translate(0,-110)\"><g id=\"vt2b\"><circle r=\"40\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-26 2 L-6 22 L28 -18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></g></g></g><g transform=\"translate(735,300)\"><g id=\"vt3\"><rect x=\"-80\" y=\"-110\" width=\"160\" height=\"220\" rx=\"18\" fill=\"#2b2b33\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-18 -46 L22 -20 L-18 6 Z\" fill=\"#fff\"/><text x=\"0\" y=\"70\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#d9d3c7\">VIDEO 4</text><g transform=\"translate(0,-110)\"><g id=\"vt3b\"><circle r=\"40\" fill=\"#e5484d\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-20 -20 L20 20 M20 -20 L-20 20\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\"/></g></g></g></g><g transform=\"translate(930,300)\"><g id=\"vt4\"><rect x=\"-80\" y=\"-110\" width=\"160\" height=\"220\" rx=\"18\" fill=\"#2b2b33\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-18 -46 L22 -20 L-18 6 Z\" fill=\"#fff\"/><text x=\"0\" y=\"70\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#d9d3c7\">VIDEO 5</text><g transform=\"translate(0,-110)\"><g id=\"vt4b\"><circle r=\"40\" fill=\"#0e8a63\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-26 2 L-6 22 L28 -18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></g></g></g><text id=\"sc5\" x=\"540\" y=\"560\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"110\" fill=\"#0e8a63\">0/5</text><text x=\"880\" y=\"700\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">ANDROID AUTHORITY</text><text x=\"880\" y=\"735\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"24\" fill=\"#7d7a72\" letter-spacing=\"2\">16 DES 2026</text></svg>",
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(540,60)\"><g id=\"gpt\"><rect x=\"-212.0\" y=\"-41.8\" width=\"424\" height=\"83.6\" rx=\"41.8\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"15.84\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"44\" fill=\"#fff\">GPT-6.3 ASTRA</text></g></g><text x=\"540\" y=\"150\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">OPENAI · RILIS 11 DES 2026</text><text id=\"kr2\" x=\"1005\" y=\"800\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"22\" fill=\"#7d7a72\" letter-spacing=\"2\">VIDEO @INTELLIGENCE_AI</text></svg>",
     "js": [
      "tl.from(\"#gpt\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[GPT]);",
-     "tl.from(\"#vt0,#vt1,#vt2,#vt3,#vt4\",{y:60,opacity:0,stagger:.08,duration:.35,ease:\"back.out(1.6)\"},@[OpenAI]);",
-     "tl.from(\"#vt0b\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[empat]+0.00);",
-     "tl.from(\"#vt1b\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[empat]+0.18);",
-     "tl.from(\"#vt2b\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[empat]+0.36);",
-     "tl.from(\"#vt4b\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[empat]+0.54);",
-     "tl.from(\"#vt3b\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[lima]);",
-     "(()=>{const o={v:0};tl.to(o,{v:4,duration:0.7,ease:\"power2.out\",onUpdate:()=>{document.getElementById(\"sc5\").textContent=o.v.toLocaleString(\"id-ID\",{minimumFractionDigits:0,maximumFractionDigits:0})+\"/5\"}},@[empat])})();"
+     "tl.from(\"#kr2\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@0+.3);"
     ],
     "sfx": [
      [
@@ -169,34 +163,14 @@
       0.6
      ],
      [
-      "swish.mp3",
-      "@[OpenAI]",
-      0.5
-     ],
-     [
       "ding.mp3",
-      "@[empat]+0.00",
-      0.4
-     ],
-     [
-      "ding.mp3",
-      "@[empat]+0.18",
-      0.4
-     ],
-     [
-      "ding.mp3",
-      "@[empat]+0.36",
-      0.4
-     ],
-     [
-      "ding.mp3",
-      "@[empat]+0.54",
-      0.4
+      "@[empat]",
+      0.6
      ],
      [
       "hit.mp3",
       "@[lima]",
-      0.5
+      0.4
      ]
     ]
    },
@@ -254,37 +228,21 @@
   {
    "narration": "PIN-nya acak, empat digit, direkam webcam MacBook dari depan, kiri, dan kanan.",
    "illus": {
-    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(150,120)\"><g id=\"dg0\"><rect x=\"-50\" y=\"-60\" width=\"100\" height=\"120\" rx=\"16\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"dv0\" x=\"0\" y=\"26\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"72\" fill=\"#1f2233\">0</text></g></g><g transform=\"translate(270,120)\"><g id=\"dg1\"><rect x=\"-50\" y=\"-60\" width=\"100\" height=\"120\" rx=\"16\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"dv1\" x=\"0\" y=\"26\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"72\" fill=\"#1f2233\">0</text></g></g><g transform=\"translate(390,120)\"><g id=\"dg2\"><rect x=\"-50\" y=\"-60\" width=\"100\" height=\"120\" rx=\"16\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"dv2\" x=\"0\" y=\"26\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"72\" fill=\"#1f2233\">0</text></g></g><g transform=\"translate(510,120)\"><g id=\"dg3\"><rect x=\"-50\" y=\"-60\" width=\"100\" height=\"120\" rx=\"16\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text id=\"dv3\" x=\"0\" y=\"26\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"72\" fill=\"#1f2233\">0</text></g></g><text id=\"d4\" x=\"330\" y=\"250\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"32\" fill=\"#1f2233\">4 DIGIT · ACAK</text><g transform=\"translate(700,480) scale(0.9)\"><g id=\"mb\"><rect x=\"-170\" y=\"-150\" width=\"340\" height=\"220\" rx=\"16\" fill=\"#9aa3a0\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-150\" y=\"-130\" width=\"300\" height=\"180\" rx=\"8\" fill=\"#e8f1f6\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-140\" r=\"7\" fill=\"#1f2233\"/><path d=\"M-210 70 L210 70 L190 100 L-190 100 Z\" fill=\"#c7ccc9\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><path id=\"ar1\" d=\"M700 140 L700 230\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"100\" stroke-dashoffset=\"100\"/><path id=\"ar1h\" d=\"M680 210 L700 232 L720 210\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0\"/><path id=\"ar2\" d=\"M540 300 L610 340\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"100\" stroke-dashoffset=\"100\"/><path id=\"ar2h\" d=\"M584 344 L612 342 L600 316\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0\"/><path id=\"ar3\" d=\"M870 300 L800 340\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"100\" stroke-dashoffset=\"100\"/><path id=\"ar3h\" d=\"M808 316 L798 342 L826 344\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0\"/><text id=\"lD\" x=\"700\" y=\"120\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"28\" fill=\"#e5484d\">DEPAN</text><text id=\"lK\" x=\"520\" y=\"290\" text-anchor=\"end\" font-family=\"Pop\" font-weight=\"800\" font-size=\"28\" fill=\"#e5484d\">KIRI</text><text id=\"lN\" x=\"890\" y=\"290\" text-anchor=\"start\" font-family=\"Pop\" font-weight=\"800\" font-size=\"28\" fill=\"#e5484d\">KANAN</text><text x=\"700\" y=\"640\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">WEBCAM MACBOOK PRO</text></svg>",
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(540,70)\"><g id=\"rk\"><rect x=\"-270.5\" y=\"-38.0\" width=\"541\" height=\"76.0\" rx=\"38.0\" fill=\"#2d3a6b\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"14.399999999999999\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#fff\">REKAMAN ASLI TESNYA</text></g></g><text id=\"wm\" x=\"540\" y=\"165\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">4 DIGIT ACAK · WEBCAM MACBOOK</text><text id=\"kr4\" x=\"1005\" y=\"800\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"22\" fill=\"#7d7a72\" letter-spacing=\"2\">VIDEO @INTELLIGENCE_AI</text></svg>",
     "js": [
-     "tl.from(\"#dg0\",{y:40,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
-     "tl.from(\"#dg1\",{y:40,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.1);",
-     "tl.from(\"#dg2\",{y:40,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.15);",
-     "tl.from(\"#dg3\",{y:40,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.2);",
-     "(()=>{const o={v:0};tl.to(o,{v:1,duration:.6,ease:\"none\",onUpdate:()=>{document.getElementById(\"dv0\").textContent=Math.floor(o.v*37+0)%10}},@[acak,]+0.00)})();(()=>{const o={v:0};tl.to(o,{v:1,duration:.6,ease:\"none\",onUpdate:()=>{document.getElementById(\"dv1\").textContent=Math.floor(o.v*37+3)%10}},@[acak,]+0.05)})();(()=>{const o={v:0};tl.to(o,{v:1,duration:.6,ease:\"none\",onUpdate:()=>{document.getElementById(\"dv2\").textContent=Math.floor(o.v*37+6)%10}},@[acak,]+0.10)})();(()=>{const o={v:0};tl.to(o,{v:1,duration:.6,ease:\"none\",onUpdate:()=>{document.getElementById(\"dv3\").textContent=Math.floor(o.v*37+9)%10}},@[acak,]+0.15)})();",
-     "tl.set(\"#dv0\",{textContent:\"7\"},@[acak,]+.7);tl.set(\"#dv1\",{textContent:\"3\"},@[acak,]+.7);tl.set(\"#dv2\",{textContent:\"9\"},@[acak,]+.7);tl.set(\"#dv3\",{textContent:\"1\"},@[acak,]+.7);",
-     "tl.from(\"#d4\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[empat]);",
-     "tl.from(\"#mb\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@[webcam]);",
-     "tl.to(\"#ar1\",{strokeDashoffset:0,duration:0.3,ease:\"power2.out\"},@[depan,]);tl.to(\"#ar1h\",{opacity:1,duration:.05},@[depan,]+0.26);",
-     "tl.to(\"#ar2\",{strokeDashoffset:0,duration:0.3,ease:\"power2.out\"},@[kiri,]);tl.to(\"#ar2h\",{opacity:1,duration:.05},@[kiri,]+0.26);",
-     "tl.to(\"#ar3\",{strokeDashoffset:0,duration:0.3,ease:\"power2.out\"},@[kanan.]);tl.to(\"#ar3h\",{opacity:1,duration:.05},@[kanan.]+0.26);",
-     "tl.from(\"#lD\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[depan,]);",
-     "tl.from(\"#lK\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[kiri,]);",
-     "tl.from(\"#lN\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[kanan.]);"
+     "tl.from(\"#rk\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@0+.1);",
+     "tl.from(\"#wm\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[webcam]);",
+     "tl.from(\"#kr4\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@0+.3);"
     ],
     "sfx": [
      [
+      "pop2.mp3",
+      "@0+.1",
+      0.5
+     ],
+     [
       "tick.mp3",
       "@[acak,]",
-      0.5
-     ],
-     [
-      "tick.mp3",
-      "@[acak,]+.3",
-      0.5
-     ],
-     [
-      "pop2.mp3",
-      "@[empat]",
       0.5
      ],
      [
@@ -295,17 +253,17 @@
      [
       "pop2.mp3",
       "@[depan,]",
-      0.5
+      0.4
      ],
      [
       "pop2.mp3",
       "@[kiri,]",
-      0.5
+      0.4
      ],
      [
       "pop2.mp3",
       "@[kanan.]",
-      0.5
+      0.4
      ]
     ]
    },
@@ -323,21 +281,14 @@
   {
    "narration": "Layar ditutup penuh.",
    "illus": {
-    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(540,320)\"><g id=\"ph3\"><rect x=\"-110\" y=\"-200\" width=\"220\" height=\"400\" rx=\"34\" fill=\"#1f2233\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-94\" y=\"-182\" width=\"188\" height=\"364\" rx=\"22\" fill=\"#cfe4f2\"/><rect x=\"-30\" y=\"-176\" width=\"60\" height=\"16\" rx=\"8\" fill=\"#1f2233\"/></g></g><rect id=\"cv3\" x=\"446\" y=\"138\" width=\"188\" height=\"364\" rx=\"22\" fill=\"#2b2b33\" stroke=\"#1f2233\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g transform=\"translate(540,580) rotate(-5)\"><g id=\"lt\"><rect x=\"-258.0\" y=\"-46\" width=\"516\" height=\"92\" rx=\"14\" fill=\"rgba(255,255,255,.92)\" stroke=\"#2d3a6b\" stroke-width=\"8\"/><text x=\"0\" y=\"18.72\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"52\" fill=\"#2d3a6b\">LAYAR DITUTUP</text></g></g></svg>",
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(540,110) rotate(-4)\"><g id=\"lt\"><rect x=\"-258.0\" y=\"-46\" width=\"516\" height=\"92\" rx=\"14\" fill=\"rgba(255,255,255,.92)\" stroke=\"#2d3a6b\" stroke-width=\"8\"/><text x=\"0\" y=\"18.72\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"52\" fill=\"#2d3a6b\">LAYAR DITUTUP</text></g></g><text id=\"kr5\" x=\"1005\" y=\"800\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"22\" fill=\"#7d7a72\" letter-spacing=\"2\">VIDEO @INTELLIGENCE_AI</text></svg>",
     "js": [
-     "tl.from(\"#ph3\",{y:60,opacity:0,duration:0.4,ease:\"back.out(1.6)\"},@0+.05);",
-     "tl.from(\"#cv3\",{scaleY:0,transformOrigin:\"50% 0%\",duration:.4,ease:\"power3.out\"},@[ditutup]);",
-     "tl.from(\"#lt\",{scale:2.2,opacity:0,transformOrigin:\"50% 50%\",duration:.2,ease:\"power4.in\"},@[penuh.]);"
+     "tl.from(\"#lt\",{scale:2.2,opacity:0,transformOrigin:\"50% 50%\",duration:.2,ease:\"power4.in\"},@[ditutup]);"
     ],
     "sfx": [
      [
-      "swish.mp3",
-      "@[ditutup]",
-      0.5
-     ],
-     [
       "stamp.wav",
-      "@[penuh.]+.15",
+      "@[ditutup]+.15",
       0.8
      ]
     ]
@@ -352,11 +303,10 @@
   {
    "narration": "Tiap video, AI boleh kasih sepuluh tebakan sekaligus, tanpa tahu mana yang benar.",
    "illus": {
-    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><text x=\"450\" y=\"10\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">10 TEBAKAN · SEKALI JAWAB</text><g transform=\"translate(300,70)\"><g id=\"gs0\"><rect x=\"-120\" y=\"-36\" width=\"240\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-80\" y=\"12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"30\" fill=\"#8a857c\">1.</text><text x=\"30\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">• • • •</text></g></g><g transform=\"translate(300,162)\"><g id=\"gs1\"><rect x=\"-120\" y=\"-36\" width=\"240\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-80\" y=\"12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"30\" fill=\"#8a857c\">2.</text><text x=\"30\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">• • • •</text></g></g><g transform=\"translate(300,254)\"><g id=\"gs2\"><rect x=\"-120\" y=\"-36\" width=\"240\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-80\" y=\"12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"30\" fill=\"#8a857c\">3.</text><text x=\"30\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">• • • •</text></g></g><g transform=\"translate(300,346)\"><g id=\"gs3\"><rect x=\"-120\" y=\"-36\" width=\"240\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-80\" y=\"12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"30\" fill=\"#8a857c\">4.</text><text x=\"30\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">• • • •</text></g></g><g transform=\"translate(300,438)\"><g id=\"gs4\"><rect x=\"-120\" y=\"-36\" width=\"240\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-80\" y=\"12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"30\" fill=\"#8a857c\">5.</text><text x=\"30\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">• • • •</text></g></g><g transform=\"translate(600,70)\"><g id=\"gs5\"><rect x=\"-120\" y=\"-36\" width=\"240\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-80\" y=\"12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"30\" fill=\"#8a857c\">6.</text><text x=\"30\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">• • • •</text></g></g><g transform=\"translate(600,162)\"><g id=\"gs6\"><rect x=\"-120\" y=\"-36\" width=\"240\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-80\" y=\"12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"30\" fill=\"#8a857c\">7.</text><text x=\"30\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">• • • •</text></g></g><g transform=\"translate(600,254)\"><g id=\"gs7\"><rect x=\"-120\" y=\"-36\" width=\"240\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-80\" y=\"12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"30\" fill=\"#8a857c\">8.</text><text x=\"30\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">• • • •</text></g></g><g transform=\"translate(600,346)\"><g id=\"gs8\"><rect x=\"-120\" y=\"-36\" width=\"240\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-80\" y=\"12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"30\" fill=\"#8a857c\">9.</text><text x=\"30\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">• • • •</text></g></g><g transform=\"translate(600,438)\"><g id=\"gs9\"><rect x=\"-120\" y=\"-36\" width=\"240\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#1f2233\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"-80\" y=\"12\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"700\" font-size=\"30\" fill=\"#8a857c\">10.</text><text x=\"30\" y=\"14\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">• • • •</text></g></g><g transform=\"translate(860,300)\"><g id=\"nf\"><rect x=\"-120\" y=\"-120\" width=\"240\" height=\"240\" rx=\"30\" fill=\"#e0a526\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"50\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"150\" fill=\"#1f2233\">?</text></g></g><text x=\"860\" y=\"480\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">TANPA</text><text x=\"860\" y=\"520\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"34\" fill=\"#1f2233\">PETUNJUK</text></svg>",
+    "html": "<svg viewBox=\"0 0 1080 900\" style=\"left:0;top:480px;width:1080px;height:900px\"><g transform=\"translate(540,70)\"><g id=\"tb\"><rect x=\"-320.0\" y=\"-38.0\" width=\"640\" height=\"76.0\" rx=\"38.0\" fill=\"#1aa3a3\" stroke=\"#1f2233\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"0\" y=\"14.399999999999999\" text-anchor=\"middle\" font-family=\"Pop\" font-weight=\"800\" font-size=\"40\" fill=\"#fff\">10 TEBAKAN SEKALI JAWAB</text></g></g><text id=\"tp\" x=\"540\" y=\"165\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"500\" font-size=\"26\" fill=\"#6e695f\" letter-spacing=\"2\">TANPA PETUNJUK MANA YANG BENAR</text><text id=\"kr6\" x=\"1005\" y=\"800\" text-anchor=\"end\" font-family=\"Mono\" font-weight=\"500\" font-size=\"22\" fill=\"#7d7a72\" letter-spacing=\"2\">VIDEO @INTELLIGENCE_AI</text></svg>",
     "js": [
-     "tl.from(\"#gs0,#gs1,#gs2,#gs3,#gs4,#gs5,#gs6,#gs7,#gs8,#gs9\",{x:-40,opacity:0,stagger:.07,duration:.25},@[sepuluh]);",
-     "tl.from(\"#nf\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[tanpa]);",
-     "tl.fromTo(\"#nf\",{x:-6},{x:6,duration:.05,yoyo:true,repeat:5,immediateRender:false},@[benar.]);tl.set(\"#nf\",{x:0},@[benar.]+0.30);"
+     "tl.from(\"#tb\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[sepuluh]);",
+     "tl.from(\"#tp\",{scale:0,opacity:0,transformOrigin:\"50% 50%\",duration:0.32,ease:\"back.out(2.2)\"},@[tanpa]);"
     ],
     "sfx": [
      [
@@ -367,7 +317,7 @@
      [
       "pop2.mp3",
       "@[tanpa]",
-      0.6
+      0.5
      ]
     ]
    },
@@ -790,6 +740,33 @@
      "at": "digit?",
      "pose": "dadah2"
     }
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "vk1",
+   "src": "assets/klip-intelligence.mp4",
+   "from_scene": 2,
+   "media_start": 24.35,
+   "box": [
+    70,
+    690,
+    940,
+    538
+   ]
+  },
+  {
+   "id": "vk2",
+   "src": "assets/klip-intelligence.mp4",
+   "from_scene": 4,
+   "to_scene": 6,
+   "media_start": 0.0,
+   "box": [
+    70,
+    690,
+    940,
+    538
    ]
   }
  ]

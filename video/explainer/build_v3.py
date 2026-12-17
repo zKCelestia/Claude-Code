@@ -541,6 +541,17 @@ def build(spec_path: Path) -> Path:
             if p["pose"] not in spec["poses"]:
                 raise SystemExit(f"pose tak ada di spec.poses: {p['pose']}")
             pose_ev.append((t, p["pose"], p.get("jump", p["pose"] in JUMPY), p.get("shake", False)))
+    # klip video asli (mis. rekaman sumber), di atas lapisan adegan, di bawah karakter.
+    # spec "videos": [{"id","src","from_scene","to_scene","media_start","box":[x,y,w,h]}]
+    for v in spec.get("videos", []):
+        vsrc = copy_asset(proj, v["src"], Path(v["src"]).name)
+        vs, ve = starts[v["from_scene"]], ends[v.get("to_scene", v["from_scene"])]
+        x, y, w, h = v["box"]
+        scene_html.append(f'<video id="{v["id"]}" class="clip vclip" src="{vsrc}" muted playsinline data-start="{f3(vs)}" '
+                          f'data-duration="{f3(ve - vs)}" data-media-start="{f3(v.get("media_start", 0))}" data-track-index="3" '
+                          f'style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"></video>')
+        scene_js.append(f'tl.fromTo("#{v["id"]}",{{opacity:0}},{{opacity:1,duration:.25,ease:"power2.out"}},{f3(vs + .05)});')
+        scene_js.append(f'tl.to("#{v["id"]}",{{opacity:0,duration:.18,ease:"power2.in"}},{f3(ve - .18)});')
     moves[0] = moves[0].replace(f",{f3(0.05)});", ",0.7);") if "big" not in moves[0] else moves[0]
     pose_ev.sort(key=lambda e: e[0])
     if not pose_ev or pose_ev[0][0] > 0.01:
@@ -600,6 +611,7 @@ TEMPLATE = """<!doctype html>
 *{{box-sizing:border-box;margin:0;padding:0}}
 #root{{position:relative;width:1080px;height:1920px;overflow:hidden;background:#eef2f1;font-family:"Pop",sans-serif;color:var(--ink)}}
 .full{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
+.vclip{{position:absolute;object-fit:cover;border:10px solid #121614;border-radius:30px;background:#121614;box-shadow:0 30px 60px rgba(20,50,40,.22)}}
 .pt{{position:absolute;border-radius:2px}} .pt.m{{background:#5fd9a8}} .pt.g{{background:#b9c3c0}}
 #hdr{{position:absolute;top:92px;left:0;width:1080px;display:flex;justify-content:center}}
 .pill{{display:flex;align-items:center;gap:16px;padding:10px 30px 10px 10px;background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.06);border-radius:60px;box-shadow:0 10px 30px rgba(20,40,35,.08);font-weight:600;font-size:30px}}

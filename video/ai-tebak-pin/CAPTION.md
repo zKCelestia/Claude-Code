@@ -15,4 +15,6 @@ Biar aman: pakai PIN 6 digit atau sandi huruf, dan tutup tangan pas buka HP di t
 
 Lu masih pakai PIN 4 digit? Jujur di komentar 👇
 
+🎥 Rekaman tes: @Intelligence_ai di X
+
 #AI #keamanandigital #PIN #privasi #OpenAI #teknologi #arsyacassano

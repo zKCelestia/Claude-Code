@@ -29,6 +29,10 @@ def src2(a, b):
     return mono(880, 700, a, 24, "#7d7a72", "end") + mono(880, 735, b, 24, "#7d7a72", "end")
 
 
+def kredit(idn):
+    return mono(1005, 800, "VIDEO @INTELLIGENCE_AI", 22, "#7d7a72", "end", idn=idn)
+
+
 def stamp(idn, s, x, y, color=RED, size=54, rot=-8):
     w = int(len(s) * size * 0.66 + 70)
     inner = (f'<rect x="{-w / 2}" y="-46" width="{w}" height="92" rx="14" fill="rgba(255,255,255,.92)" stroke="{color}" stroke-width="8"/>'
@@ -100,23 +104,17 @@ S("Kata tes yang lagi viral, AI tetap bisa nebak.",
       f'<path d="M-50 50 Q0 80 50 50" fill="none" {ol(6)}/><path d="M0 -110 L0 -150" {ol(6)}/><circle cx="0" cy="-160" r="14" fill="{MUST}" {OL}/>'
       + text(0, 160, "AI", 56, INK, 800))
   + bubble("bv", 760, 40, "PIN kamu: ••••", size=40, tail="left")
-  + tag("vr", "VIRAL · 4 JUTA+ VIEW DI X", PINK, 540, 650, size=26),
+  + tag("vr", "VIRAL · 18 JUTA+ VIEW DI X", PINK, 540, 650, size=26),
   [rise("ph2", "@0+.05", 60), pop("vr", "@[viral,]"), rise("bot", "@[AI]", 60),
    'tl.to(["#ey1","#ey2"],{x:-14,duration:.3,yoyo:true,repeat:3,ease:"sine.inOut"},@[AI]+.3);',
    pop("bv", "@[nebak.]", origin="20% 100%")],
   [("pop2.mp3", "@[viral,]", .6), ("swish.mp3", "@[AI]", .5), ("ding.mp3", "@[nebak.]", .6)],
   [("_start", "lirik"), ("nebak.", "kaget", 1)])
 
-tiles = "".join(clip_tile(f"vt{i}", 150 + i * 195, 300, i + 1, i != 3) for i in range(5))
 S("GPT enam koma tiga Astra dari OpenAI benar di empat dari lima video.",
-  pill("gpt", "GPT-6.3 ASTRA", NAVY, 540, 60, 44) + mono(540, 150, "OPENAI · RILIS 11 DES 2026", 26)
-  + tiles + text(540, 560, "0/5", 110, GREEN, 800, idn="sc5")
-  + src2("ANDROID AUTHORITY", "16 DES 2026"),
-  [pop("gpt", "@[GPT]"), 'tl.from("#vt0,#vt1,#vt2,#vt3,#vt4",{y:60,opacity:0,stagger:.08,duration:.35,ease:"back.out(1.6)"},@[OpenAI]);']
-  + [pop(f"vt{i}b", f"@[empat]+{k * .18:.2f}") for k, i in enumerate([0, 1, 2, 4])] + [pop("vt3b", "@[lima]")]
-  + [count("sc5", "@[empat]", 4, 0, .7, "/5")],
-  [("pop2.mp3", "@[GPT]", .6), ("swish.mp3", "@[OpenAI]", .5)] + [("ding.mp3", f"@[empat]+{k * .18:.2f}", .4) for k in range(4)]
-  + [("hit.mp3", "@[lima]", .5)],
+  pill("gpt", "GPT-6.3 ASTRA", NAVY, 540, 60, 44) + mono(540, 150, "OPENAI · RILIS 11 DES 2026", 26) + kredit("kr2"),
+  [pop("gpt", "@[GPT]"), pop("kr2", "@0+.3")],
+  [("pop2.mp3", "@[GPT]", .6), ("ding.mp3", "@[empat]", .6), ("hit.mp3", "@[lima]", .4)],
   [("_start", "serius"), ("empat", "shock", 1)])
 
 # ======================= BAB 2 — tesnya gimana =======================
@@ -132,44 +130,23 @@ S("Yang ngetes startup AI bernama Intelligence, enam belas Desember.",
   [("swish.mp3", "@[startup]", .5), ("pop2.mp3", "@[Intelligence,]", .5), ("pop2.mp3", "@[enam]", .6)],
   [("_start", "serius"), ("Intelligence,", "nunjuk")], chapter="tesnya gimana")
 
-digs = "".join(g(f"dg{i}", 150 + i * 120, 120, f'<rect x="-50" y="-60" width="100" height="120" rx="16" fill="#fff" {OL}/>'
-                 + text(0, 26, "0", 72, INK, 800, idn=f"dv{i}")) for i in range(4))
-cams = (arrow("ar1", "M700 140 L700 230", "M680 210 L700 232 L720 210", RED, 8, 100)
-        + arrow("ar2", "M540 300 L610 340", "M584 344 L612 342 L600 316", RED, 8, 100)
-        + arrow("ar3", "M870 300 L800 340", "M808 316 L798 342 L826 344", RED, 8, 100)
-        + text(700, 120, "DEPAN", 28, RED, 800, idn="lD") + text(520, 290, "KIRI", 28, RED, 800, anchor="end", idn="lK") + text(890, 290, "KANAN", 28, RED, 800, anchor="start", idn="lN"))
-rnd = "".join(f'(()=>{{const o={{v:0}};tl.to(o,{{v:1,duration:.6,ease:"none",onUpdate:()=>{{document.getElementById("dv{i}").textContent=Math.floor(o.v*37+{i * 3})%10}}}},@[acak,]+{i * .05:.2f})}})();' for i in range(4))
-final = "".join(f'tl.set("#dv{i}",{{textContent:"{d}"}},@[acak,]+.7);' for i, d in enumerate("7391"))
 S("PIN-nya acak, empat digit, direkam webcam MacBook dari depan, kiri, dan kanan.",
-  digs + text(330, 250, "4 DIGIT · ACAK", 32, INK, 800, idn="d4")
-  + laptop("mb", 700, 480, .9) + cams + mono(700, 640, "WEBCAM MACBOOK PRO", 26),
-  [rise("dg0", "@0+.05", 40), rise("dg1", "@0+.1", 40), rise("dg2", "@0+.15", 40), rise("dg3", "@0+.2", 40), rnd, final,
-   pop("d4", "@[empat]"), rise("mb", "@[webcam]", 60),
-   draw("ar1", "@[depan,]", .3), draw("ar2", "@[kiri,]", .3), draw("ar3", "@[kanan.]", .3),
-   pop("lD", "@[depan,]"), pop("lK", "@[kiri,]"), pop("lN", "@[kanan.]")],
-  [("tick.mp3", "@[acak,]", .5), ("tick.mp3", "@[acak,]+.3", .5), ("pop2.mp3", "@[empat]", .5), ("swish.mp3", "@[webcam]", .5),
-   ("pop2.mp3", "@[depan,]", .5), ("pop2.mp3", "@[kiri,]", .5), ("pop2.mp3", "@[kanan.]", .5)],
+  pill("rk", "REKAMAN ASLI TESNYA", NAVY, 540, 70, 40) + mono(540, 165, "4 DIGIT ACAK · WEBCAM MACBOOK", 26, idn="wm") + kredit("kr4"),
+  [pop("rk", "@0+.1"), pop("wm", "@[webcam]"), pop("kr4", "@0+.3")],
+  [("pop2.mp3", "@0+.1", .5), ("tick.mp3", "@[acak,]", .5), ("swish.mp3", "@[webcam]", .5),
+   ("pop2.mp3", "@[depan,]", .4), ("pop2.mp3", "@[kiri,]", .4), ("pop2.mp3", "@[kanan.]", .4)],
   [("_start", "mikir"), ("webcam", "nunjuk")])
 
 S("Layar ditutup penuh.",
-  phone("ph3", 540, 320, 1.0, cover=False)
-  + f'<rect id="cv3" x="446" y="138" width="188" height="364" rx="22" fill="#2b2b33" {ol(4)}/>'
-  + stamp("lt", "LAYAR DITUTUP", 540, 580, NAVY, 52, rot=-5),
-  [rise("ph3", "@0+.05", 60), 'tl.from("#cv3",{scaleY:0,transformOrigin:"50% 0%",duration:.4,ease:"power3.out"},@[ditutup]);',
-   slam("lt", "@[penuh.]")],
-  [("swish.mp3", "@[ditutup]", .5), ("stamp.wav", "@[penuh.]+.15", .8)],
+  stamp("lt", "LAYAR DITUTUP", 540, 110, NAVY, 52, rot=-4) + kredit("kr5"),
+  [slam("lt", "@[ditutup]")],
+  [("stamp.wav", "@[ditutup]+.15", .8)],
   [("_start", "serius")])
 
-rows = "".join(g(f"gs{k}", 300 + (k // 5) * 300, 70 + (k % 5) * 92,
-                 f'<rect x="-120" y="-36" width="240" height="72" rx="14" fill="#fff" {ol(5)}/>'
-                 + text(-80, 12, f"{k + 1}.", 30, "#8a857c", 700) + text(30, 14, "• • • •", 34, INK, 800)) for k in range(10))
 S("Tiap video, AI boleh kasih sepuluh tebakan sekaligus, tanpa tahu mana yang benar.",
-  mono(450, 10, "10 TEBAKAN · SEKALI JAWAB", 26) + rows
-  + g("nf", 860, 300, f'<rect x="-120" y="-120" width="240" height="240" rx="30" fill="{MUST}" {OL}/>' + text(0, 50, "?", 150, INK, 800))
-  + text(860, 480, "TANPA", 34, INK, 800) + text(860, 520, "PETUNJUK", 34, INK, 800),
-  ['tl.from("#gs0,#gs1,#gs2,#gs3,#gs4,#gs5,#gs6,#gs7,#gs8,#gs9",{x:-40,opacity:0,stagger:.07,duration:.25},@[sepuluh]);',
-   pop("nf", "@[tanpa]"), shake("nf", "@[benar.]", 6, 5)],
-  [("levelup.mp3", "@[sepuluh]", .5), ("pop2.mp3", "@[tanpa]", .6)],
+  pill("tb", "10 TEBAKAN SEKALI JAWAB", TEAL, 540, 70, 40) + mono(540, 165, "TANPA PETUNJUK MANA YANG BENAR", 26, idn="tp") + kredit("kr6"),
+  [pop("tb", "@[sepuluh]"), pop("tp", "@[tanpa]")],
+  [("levelup.mp3", "@[sepuluh]", .5), ("pop2.mp3", "@[tanpa]", .5)],
   [("_start", "mikir"), ("tanpa", "what")])
 
 # ======================= BAB 3 — pembanding =======================
@@ -307,6 +284,7 @@ S("Dan tutup tangan pas buka HP di tempat umum. Lu masih pakai empat digit?",
 
 NUM = ["enam", "koma", "tiga", "empat", "lima", "lima.", "belas", "sepuluh", "satu", "dua", "puluh", "delapan", "sembilan",
        "persen.", "kali,", "kesepuluh,", "jam.", "seratus", "digit,", "digit?"]
+VBOX = [70, 690, 940, 538]
 spec = {
     "style": "v3", "look": "gabungan",
     "audio": "assets/narasi.mp3", "audio_duration": DUR, "words": "data/whisper.json",
@@ -315,6 +293,11 @@ spec = {
     "music": {"src": "../yt-ai-monetisasi/assets/music.mp3", "volume": 0.06, "fade_out": 2.0},
     "accent": {"red": ["nolak", "gratis.", "nunggu.", "dibuka."], "green": ["benar"], "num": NUM},
     "scenes": scenes,
+    # rekaman asli tes Intelligence (post X @Intelligence_ai 16 Des 2026, dikirim bos 17 Des), dibisukan
+    "videos": [
+        {"id": "vk1", "src": "assets/klip-intelligence.mp4", "from_scene": 2, "media_start": 24.35, "box": VBOX},
+        {"id": "vk2", "src": "assets/klip-intelligence.mp4", "from_scene": 4, "to_scene": 6, "media_start": 0.0, "box": VBOX},
+    ],
 }
 (HERE / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1))
 print(f"spec.json: {len(scenes)} adegan")
