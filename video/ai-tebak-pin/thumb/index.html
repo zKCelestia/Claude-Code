@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Pop";src:url(assets/fonts/poppins-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:"Pop";src:url(assets/fonts/poppins-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:"Mono";src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2);font-weight:500}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#eef2f1}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Pop",sans-serif;color:#1f2233}
+.clip{position:absolute;inset:0}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.chp{position:absolute;left:70px;top:300px;font-family:"Mono",monospace;font-size:34px;color:#6e695f}
+.head{position:absolute;left:60px;top:360px;width:960px;font-weight:800;line-height:1.0;letter-spacing:-0.035em}
+.head .a{font-size:150px}
+.head .b{font-size:136px;color:#e5484d;position:relative;display:inline-block;padding:0 14px}
+.sel{position:absolute;inset:-6px -4px;border:4px solid #4d8af0;background:rgba(77,138,240,.10)}
+.sel i,.sel b{position:absolute;width:18px;height:18px;background:#fff;border:4px solid #4d8af0;border-radius:50%}
+.sel i{left:-11px;top:-11px}.sel b{right:-11px;bottom:-11px}
+.q{font-size:64px;font-weight:700;color:#6e695f;margin-top:26px;letter-spacing:-0.02em}
+.card{position:absolute;left:60px;width:470px;background:#fff;border:6px solid #1f2233;border-radius:26px;box-shadow:10px 10px 0 #1f2233;padding:20px 28px 22px}
+.card .v{font-size:110px;font-weight:800;line-height:1;letter-spacing:-0.03em}
+.card .k{font-family:"Mono",monospace;font-size:30px;margin-top:10px;color:#6e695f}
+#c1{top:830px;transform:rotate(-2.5deg)} #c1 .v{color:#1f9d6b}
+#c2{top:1110px;transform:rotate(2deg)} #c2 .v{color:#e5484d}
+#chr{position:absolute;left:470px;top:820px;width:680px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.3))}
+.src{position:absolute;left:62px;top:1400px;font-family:"Mono",monospace;font-size:26px;color:#7d7a72}
+.handle{position:absolute;left:50%;top:92px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 30px 10px 10px;background:rgba(255,255,255,.85);border-radius:60px;box-shadow:0 10px 30px rgba(20,40,35,.08);font-weight:700;font-size:30px}
+.handle img{width:58px;height:58px;border-radius:50%}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+ <div id="scene" class="clip" data-start="0" data-duration="1" data-track-index="0">
+  <img id="bg" src="assets/bg.png" alt="">
+  <div class="handle"><img src="assets/avatar.png" alt=""><span>@arsyacassano</span></div>
+  <div class="chp">// tes viral GPT-6.3 Astra</div>
+  <div class="head"><div class="a">AI tebak</div><div class="b"><span class="sel"><i></i><b></b></span>PIN HP lu</div>
+   <div class="q">padahal layar ditutup?</div></div>
+  <img id="chr" src="assets/pose.png" alt="">
+  <div id="c1" class="card"><div class="v">4/5</div><div class="k">VIDEO KETEBAK</div></div>
+  <div id="c2" class="card"><div class="v">5</div><div class="k">VIDEO DOANG. HMM</div></div>
+  <div class="src">Tes Intelligence · 16 Des 2026</div>
+ </div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});tl.fromTo("#chr",{y:0},{y:-2,duration:1,ease:"none"},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script>
+</body></html>
